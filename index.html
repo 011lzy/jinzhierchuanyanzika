@@ -120,8 +120,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.3.8.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.3.8.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.3.9.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.3.9.js" fetchpriority="high"></script>
 
    
   <script>
@@ -381,7 +381,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.3.8.css','dist/app.v34.3.8.js'];
+      var BOOT_FILES = ['dist/app.v34.3.9.css','dist/app.v34.3.9.js'];
 
 
 
@@ -1780,9 +1780,9 @@
         <button type="button" class="card-seg-btn" data-cs="syscards" role="tab" aria-selected="false">系统预设字卡</button>
         <button type="button" class="card-seg-btn" data-cs="cards-public" role="tab" aria-selected="false">公用字卡</button>
         <button type="button" class="card-seg-btn on" data-cs="cards-own" role="tab" aria-selected="true">专属字卡</button>
-        <button type="button" class="card-seg-btn" data-cs="presetown" role="tab" aria-selected="false">其他功能</button>
         <button type="button" class="card-seg-btn" data-cs="cardtidy" role="tab" aria-selected="false">整理</button>
       </div>
+      <div class="cards-pctbar" data-cards-pctbar></div>
        
       <div class="group-search-wrap" id="cardsSearchRow"><input id="groupSearchInput" class="group-search" placeholder="搜索字卡" autocomplete="off"><span class="cards-count-badge" id="cardsCountBadge"></span><button type="button" class="home-add cards-plus" id="newCardGroup" aria-label="管理分组或导入字卡"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
        
@@ -1828,9 +1828,9 @@
           <button type="button" class="card-seg-btn" data-cs="syscards" role="tab" aria-selected="false">系统预设字卡</button>
           <button type="button" class="card-seg-btn" data-cs="cards-public" role="tab" aria-selected="false">公用字卡</button>
           <button type="button" class="card-seg-btn" data-cs="cards-own" role="tab" aria-selected="false">专属字卡</button>
-          <button type="button" class="card-seg-btn" data-cs="presetown" role="tab" aria-selected="false">其他功能</button>
           <button type="button" class="card-seg-btn on" data-cs="cardtidy" role="tab" aria-selected="true">整理</button>
         </div>
+      <div class="cards-pctbar" data-cards-pctbar></div>
         <div class="ct-tabs" id="ctTabs">
           <button type="button" class="scope-chip on" data-ct-tab="dup">重复与相近</button>
           <button type="button" class="scope-chip" data-ct-tab="group">重新分组</button>
@@ -1871,9 +1871,10 @@
         <button type="button" class="card-seg-btn on" data-cs="syscards" role="tab" aria-selected="true">系统预设字卡</button>
         <button type="button" class="card-seg-btn" data-cs="cards-public" role="tab" aria-selected="false">公用字卡</button>
         <button type="button" class="card-seg-btn" data-cs="cards-own" role="tab" aria-selected="false">专属字卡</button>
-        <button type="button" class="card-seg-btn" data-cs="presetown" role="tab" aria-selected="false">其他功能</button>
         <button type="button" class="card-seg-btn" data-cs="cardtidy" role="tab" aria-selected="false">整理</button>
       </div>
+      <div class="cards-pctbar" data-cards-pctbar></div>
+      <div class="group-search-wrap" id="sysCardsSearchRow"><input id="sysCardSearchInput" class="group-search" placeholder="搜索系统预设字卡" autocomplete="off"><span class="cards-count-badge" id="sysCardsCountBadge"></span></div>
       <div class="group-list" id="sysCardList"></div>
        
       <div class="emo-pane" id="sysEmoPane" hidden>
@@ -3897,7 +3898,7 @@
         <div class="silent-brand">
           <h2>主动消息</h2>
           <div class="silent-sub">
-            <span class="silent-en">SILENT · 谁不再主动说话</span>
+            <span class="silent-en">谁不再主动说话</span>
             <span class="silent-nums" id="silentStat"></span>
           </div>
         </div>
@@ -3916,7 +3917,7 @@
         <div class="sc-brand">
           <h2>快捷方式</h2>
           <div class="sc-sub">
-            <span class="sc-en">LONG PRESS · 长按去哪儿</span>
+            <span class="sc-en">长按去哪儿</span>
             <span class="sc-nums" id="scStat"></span>
           </div>
         </div>
@@ -3956,7 +3957,6 @@
         <div class="mate-grp" data-mate-grp="profile">
          
         <div class="mate-hero">
-          <span class="mate-hero-k">PROFILE</span>
           <h2 class="mate-hero-t">TA 的形象</h2>
           <p class="mate-hero-p">名字、头像、称呼与「我」在这一位这里的形象；改完立刻生效，只影响当前这一位。</p>
         </div>
@@ -4044,7 +4044,6 @@
 
         <div class="mate-grp" data-mate-grp="look" hidden>
         <div class="mate-hero">
-          <span class="mate-hero-k">APPEARANCE</span>
           <h2 class="mate-hero-t">聊天外观</h2>
           <p class="mate-hero-p">气泡、时间、背景、两栏与版式。点下方分类药丸，只展开要改的那一节；改完去聊天页看真实效果。</p>
         </div>
@@ -4436,7 +4435,6 @@
         </div>
         <div class="mate-grp" data-mate-grp="reply" hidden id="behaviorCard">
           <div class="mate-hero">
-            <span class="mate-hero-k">REPLY</span>
             <h2 class="mate-hero-t">TA 怎么回话</h2>
             <p class="mate-hero-p">回复快慢与条数、已读不回、表达方式、打分与卡片玩法，统一在独立页里按这一位调整。</p>
           </div>
@@ -4450,7 +4448,6 @@
 
         <div class="mate-grp" data-mate-grp="proactive" hidden>
           <div class="mate-hero">
-            <span class="mate-hero-k">PROACTIVE</span>
             <h2 class="mate-hero-t">TA 主动找你</h2>
             <p class="mate-hero-p">什么时候开口、多久开口一次、发什么卡片，以及信箱与收藏里 TA 会不会自己动手。</p>
           </div>
@@ -4541,7 +4538,6 @@
 
         <div class="mate-grp" data-mate-grp="sound" hidden>
           <div class="mate-hero">
-            <span class="mate-hero-k">VOICE</span>
             <h2 class="mate-hero-t">声音与提示音</h2>
             <p class="mate-hero-p">这一位的音色、全站一份的 MiniMax 账户，以及发消息与来电的提示音。</p>
           </div>
@@ -4593,7 +4589,6 @@
 
         <div class="mate-grp" data-mate-grp="call" hidden>
           <div class="mate-hero">
-            <span class="mate-hero-k">CALL</span>
             <h2 class="mate-hero-t">通话</h2>
             <p class="mate-hero-p">通话参数、语音与视频权限、通话美化；群聊没有通话，这一档在群里会自动收起。</p>
           </div>
@@ -4610,7 +4605,6 @@
          
         <div class="mate-grp" data-mate-grp="log" hidden>
           <div class="mate-hero">
-            <span class="mate-hero-k">LOG</span>
             <h2 class="mate-hero-t">聊天记录</h2>
             <p class="mate-hero-p">导出、导入、搜索与清空；只处理当前这一个会话，别的会话一个字都不动。</p>
           </div>
@@ -4636,7 +4630,6 @@
          
         <div class="mate-grp" data-mate-grp="my" hidden>
         <div class="mate-hero">
-          <span class="mate-hero-k">MY SETTINGS</span>
           <h2 class="mate-hero-t">我的设置</h2>
           <p class="mate-hero-p">全站通用：界面布局、全屏模式、长按快捷方式，以及输入栏与消息操作的开关。</p>
         </div>
@@ -4682,7 +4675,7 @@
 <section class="view" id="replyHelpView">
       <div class="rh-page">
         <div class="rh-head">
-          <span class="rh-en mono">REPLY RHYTHM · 两枚概率</span>
+          <span class="rh-en mono">两枚概率</span>
           <h2>已读不回 &amp; 话没挤过来</h2>
           <p class="rh-lead">每一轮回复前，TA 先抽两枚骰子：一枚叫「话没挤过来」，一枚叫「已读不回」。哪一枚中了，这一轮就不发正文；两枚都没中，才回你。</p>
           <p class="rh-lead rh-lead-sub">聊天里出现居中小字，不是卡住；也不是要等哪句话出现才解锁——下一轮会重新抽。</p>
@@ -4760,7 +4753,7 @@
         </section>
 
         <p class="rh-sum">一句话：小字不是解锁，是同一轮的另一枚骰子；想每轮都有正文，把两枚总闸都关掉。</p>
-        <div class="rh-foot mono">言字卡 · REPLY RHYTHM</div>
+        <div class="rh-foot mono">言字卡 · 回复节奏</div>
       </div>
     </section>
 </template>
@@ -4769,7 +4762,7 @@
 <section class="view" id="onboardView">
       <div class="rh-page">
         <div class="rh-head">
-          <span class="rh-en mono">WELCOME · 第一次用</span>
+          <span class="rh-en mono">第一次用</span>
           <h2>欢迎来到言字卡</h2>
           <p class="rh-lead">这是你和 TA 的私人聊天，全部数据只存在这台设备上。开始只有三步——做完前两步就能聊起来了。</p>
            
@@ -4831,7 +4824,7 @@
         <button type="button" class="ob-done" data-ob-act="done">开始使用</button>
          
         <p class="rh-note ob-tailnote">这一页只会自动弹出一次；想再看，到「更多」里的【新手引导】，或会话页空态里那枚「新手引导」。</p>
-        <div class="rh-foot mono">言字卡 · WELCOME</div>
+        <div class="rh-foot mono">言字卡 · 首次使用</div>
       </div>
     </section>
 </template>
@@ -4839,7 +4832,7 @@
 <section class="view" id="updateView">
   <div class="upd-page">
     <div class="upd-head">
-      <span class="upd-en mono">UPDATES · 一路记下</span>
+      <span class="upd-en mono">一路记下</span>
       <h2>更新公告</h2>
       <p class="upd-lead">最新一条展开在最上面；之前发过的折在下面，点一下再展开。标了「首次使用必读」的那条，没读完之前不收折。</p>
     </div>
@@ -4855,7 +4848,7 @@
       </ol>
     </div>
     <div class="upd-list" id="updList"></div>
-    <div class="upd-foot mono">言字卡 · UPDATES</div>
+    <div class="upd-foot mono">言字卡 · 更新公告</div>
   </div>
 </section>
 
@@ -5819,7 +5812,7 @@
     <section class="view" id="divineView" data-dv-stage="form">
       <div class="dv-head">
         <div class="dv-brand">
-          <span class="dv-en">TAROT ∶ LENORMAND · 两副牌</span><h2>占卜</h2>
+          <span class="dv-en">雷诺曼 · 塔罗 · 两副牌</span><h2>占卜</h2>
           <div class="dv-sub"><span class="dv-nums" id="dvStat"></span></div>
         </div>
          
@@ -5926,7 +5919,7 @@
 <section class="view" id="divineDexView" data-dx-mode="grid">
       <div class="dx-head">
         <div class="dx-brand">
-          <span class="dx-en">CARD INDEX · 全部牌面与释义</span><h2>牌面图鉴</h2>
+          <span class="dx-en">全部牌面与释义</span><h2>牌面图鉴</h2>
           <div class="dx-sub"><span class="dx-nums" id="dxStat"></span></div>
         </div>
       </div>
@@ -7967,7 +7960,7 @@
 <section class="view" id="hubView">
       <div class="hub-page">
         <div class="hub-head">
-          <div><span class="hub-en mono">FEATURES · 目录与检测</span><h2>使用大全</h2></div>
+          <div><span class="hub-en mono">功能目录与检测</span><h2>使用大全</h2></div>
           <div class="hub-stat" id="hubStat"></div>
         </div>
         <div class="fchips ha-tabs">
@@ -7983,7 +7976,7 @@
           </div>
           <div class="fchips hub-tags" id="hubTags"></div>
           <div id="hubBody"></div>
-          <div class="hub-foot mono">言字卡 · FEATURES</div>
+          <div class="hub-foot mono">言字卡 · 使用大全</div>
         </div>
          
         <div class="ha-pane ckx-page" data-ha-pane="check" hidden>
