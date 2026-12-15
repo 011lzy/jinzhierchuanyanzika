@@ -19,7 +19,7 @@
   
 
 
-  #ageGate{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:#fff;flex-direction:column}
+  #ageGate{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:#fff;color:#1c1917;flex-direction:column}
 
 
 
@@ -50,6 +50,10 @@
 
 
   .ag-bar>i{display:block;height:100%;width:0;background:#575652}
+  .ag-failbar{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:#1c1917;color:#fff;font-size:12.5px;line-height:1.45}
+  .ag-failbar[hidden]{display:none}
+  .ag-failbar-tx{flex:1 1 auto;min-width:0}
+  .ag-failbar-btn{flex:none;border:0;border-radius:10px;padding:7px 12px;background:#fff;color:#1c1917;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 
 
 
@@ -120,8 +124,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.4.4.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.4.4.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.4.5.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.4.5.js" fetchpriority="high"></script>
 
    
   <script>
@@ -199,7 +203,9 @@
        
        
        
-      var _spSkip = localStorage.getItem(AGE_GATE_KEY_EARLY) !== null;        
+      var _spSkip = false;
+      try { _spSkip = localStorage.getItem(AGE_GATE_KEY_EARLY) !== null; } catch (eSp) { _spSkip = false; }    
+
        
        
        
@@ -386,7 +392,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.4.4.css','dist/app.v34.4.4.js'];
+      var BOOT_FILES = ['dist/app.v34.4.5.css','dist/app.v34.4.5.js'];
 
 
 
@@ -431,6 +437,10 @@
 
 
             var en = es[k];
+
+
+
+            if (!(en.decodedBodySize > 0) && !(en.responseStatus >= 200 && en.responseStatus < 300)) continue;    
 
 
 
@@ -532,6 +542,27 @@
 
 
 
+        var fb = _bfQ('ageGateFailBar'), ftx = _bfQ('ageGateFailTxt');
+
+
+        if (fb) {
+
+
+          if (_bfState === 'fail') { fb.hidden = false; if (ftx) ftx.textContent = '载入没完成（' + n + '/' + total + ' 件）· 网络慢或断了'; }
+
+
+          else if (n >= total) fb.hidden = true;
+
+
+          else if (ms > SLOW_MS) { fb.hidden = false; if (ftx) ftx.textContent = '还在载入 ' + Math.round(_bfPct) + '%（网络有点慢）'; }
+
+
+          else fb.hidden = true;
+
+
+        }
+
+
         if (_bfState === 'fail') { tt.textContent = '载入没完成（' + n + '/' + total + ' 件）· 网络慢或断了'; return; }
 
 
@@ -616,7 +647,7 @@
          
          
          
-        if (_bfT && _bfDone >= BOOT_FILES.length && window.__ageGateBound) { clearInterval(_bfT); _bfT = 0; }
+        if (_bfT && _bfDone >= BOOT_FILES.length && (window.__yzkBooted === true || _bfState === 'fail')) { clearInterval(_bfT); _bfT = 0; }
 
 
         _bfPaint();
@@ -692,6 +723,9 @@
 
 
         if (sc) sc.addEventListener('scroll', unlock, { passive: true });
+         
+         
+        try { unlock(); if (typeof requestAnimationFrame === 'function') requestAnimationFrame(unlock); setTimeout(unlock, 150); } catch (eU) {}
 
 
 
@@ -739,6 +773,14 @@
 
 
 
+        var fr = _bfQ('ageGateFailRetry');
+
+
+
+        if (fr) fr.addEventListener('click', function () { _bfRefetch(); });
+
+
+
       }
 
 
@@ -776,6 +818,14 @@
 
 
         var rt = _bfQ('ageGateLoadRetry'); if (rt) rt.hidden = false;
+
+
+
+        var fb = _bfQ('ageGateFailBar'), ftx = _bfQ('ageGateFailTxt');
+
+
+
+        if (fb) { if (ftx) ftx.textContent = '载入没完成（' + _bfDone + '/' + BOOT_FILES.length + ' 件）· 网络慢或断了'; fb.hidden = false; }
 
 
 
@@ -868,6 +918,10 @@
 
 
           if (rt) rt.textContent = '正在重新载入…';
+
+
+
+          var fr = _bfQ('ageGateFailRetry'); if (fr) fr.textContent = '正在重新载入…';
 
 
 
@@ -968,7 +1022,9 @@
 
         waited += STEP_MS;
 
-        if (window.__ageGateBound) { clearInterval(timer); return; }
+         
+         
+        if (window.__yzkBooted === true) { clearInterval(timer); return; }
 
          
 
@@ -990,7 +1046,7 @@
           clearInterval(timer); _bfFail('脚本没下全或执行中途报错'); return;
         }
 
-        if (waited >= DEAD_MS && document.readyState === 'complete') { clearInterval(timer); _bfFail('网络到齐而公告未接管'); return; }
+        if (waited >= DEAD_MS && document.readyState === 'complete' && !window.__ageGateBound) { clearInterval(timer); _bfFail('网络到齐而公告未接管'); return; }
 
          
 
@@ -1051,6 +1107,11 @@
   <div id="ageGate" aria-hidden="true">
      
     <div class="ag-bar" id="ageGateBar"><i id="ageGateBarIn"></i></div>
+     
+    <div class="ag-failbar" id="ageGateFailBar" hidden role="status">
+      <span class="ag-failbar-tx" id="ageGateFailTxt">载入没完成</span>
+      <button type="button" class="ag-failbar-btn" id="ageGateFailRetry">重新载入</button>
+    </div>
     <div class="ag-scroll">
       <div class="ag-inner">
          
@@ -1415,7 +1476,7 @@
                
               <button type="button" class="more-duo-btn" id="moreLookEntry" data-view="look" data-ico="look">
                 <span class="more-duo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="14.5" cy="7.2" r="1"/></svg></span>
-                <span class="more-tx2"><b>外观</b><small>壁纸 · 气泡 · 字体</small></span>
+                <span class="more-tx2"><b>外观</b><small>主题颜色 · 背景图 · 卡片玻璃</small></span>
               </button>
             </div>
              
@@ -2930,7 +2991,7 @@
                 <div class="ds-pv-label">会话</div>
                 <div class="ds-pv-card">
                   <div class="ds-pv-row"><i class="ds-pv-av"></i><div class="ds-pv-line"><b>宝宝</b><span>最近的聊天记录</span></div><em>进入聊天</em></div>
-                  <div class="ds-pv-bubs"><span class="ds-pv-bub">壁纸透上来多少，拖「卡片浓度」看看</span><span class="ds-pv-bub mine">好</span></div>
+                  <div class="ds-pv-bubs"><span class="ds-pv-bub">壁纸从这里透出来</span><span class="ds-pv-bub mine">好</span></div>
                 </div>
               </div>
               <span class="ds-preview-tag">预览</span></div>
@@ -2962,9 +3023,19 @@
 
          
 
-        <div class="setting-card fold" data-tab="desk" data-fold="light">
-          <button type="button" class="fold-hd"><span class="fold-ti">卡片通透</span><span class="fold-sum" id="sumLight"></span><i class="fold-ar">›</i></button>
-          <div class="fold-bd"><div class="ap-row"><span>卡片毛玻璃</span><div class="contact-chip-row" style="margin:0" data-ap-set="frost" data-sum="sumLight"><button type="button" class="contact-chip" data-v="off">关</button><button type="button" class="contact-chip" data-v="on">开</button></div></div><div class="ap-frost-demo" aria-hidden="true"><span class="ap-fd-cell"><b class="ap-fd-tag">关</b><i class="ap-fd-c"></i></span><span class="ap-fd-cell ap-fd-on"><b class="ap-fd-tag">开</b><i class="ap-fd-c"></i></span></div><div id="frostOpts" hidden><div class="ap-row"><span>列表磨砂</span><div class="contact-chip-row" style="margin:0" data-ap-set="frostList"><button type="button" class="contact-chip" data-v="off">关</button><button type="button" class="contact-chip" data-v="on">开</button></div></div><div class="ap-row"><span>磨砂强度</span><input type="range" id="frostBlurRange" min="0" max="24" step="1" value="14" style="flex:1;min-width:0"><span id="frostBlurOut" style="flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums">14px</span></div><div class="ap-row"><span>磨砂浓度</span><input type="range" id="frostAlphaRange" min="30" max="100" step="2" value="82" style="flex:1;min-width:0"><span id="frostAlphaOut" style="flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums">82%</span></div><div class="ap-row"><span>卡片浓度</span><input type="range" id="frostFillRange" min="30" max="100" step="2" value="94" style="flex:1;min-width:0"><span id="frostFillOut" style="flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums">94%</span></div></div><p class="data-note">开＝全站卡片面（设置卡∶首页会话行∶字卡库∶关于TA∶统计∶信箱∶播放器…）变半透白＋磨砂玻璃边；关＝实心白。这是<b>中性无彩</b>的磨砂（不发蓝）。磨砂感来自「后面的东西被糊透上来」，所以配<b>桌面背景</b>里自传的壁纸最立体（可在壁纸那一卡把图“铺到→所有页面”）；纯色底上则读作卡片浮在一层柔光上。点一下当场生效、重启仍记得；默认关。聊天气泡的磨砂不在这管，在【TA 设置 → 外观 → 聊天外观】里单开。</p><p class="data-note"><b>列表磨砂</b>管的是列表里那些一张一张的卡片（首页会话行∶字卡库卡∶设置卡∶收藏卡）要不要也做<b>真·实时</b>的磨砂。开＝每帧要把卡片背后那层实时采样十几到几十遍（真玻璃的代价：安卓上滚动会掉帧、发热）；关＝它们只做半透、<b>不实时采样</b>（观感与 iPhone 上那一副一样，滚动彻底稳）。单枚大面（关于TA 页头∶通话胶囊∶使用大全列表∶播放器条…）两种档都<b>保留真磨砂</b>。这一枚<b>默认关</b>（＝省电那一档）；想要满屏真玻璃、或在电脑上要那副质感，拨到「开」。</p><p class="data-note">三根杆各管一层，别互相顶：<b>磨砂强度</b>＝糊得有多开（px，只有真磨砂那批面吃它）；<b>磨砂浓度</b>＝真磨砂那批面的白底有多浓（拖低＝更透、壁纸透得多）；<b>卡片浓度</b>＝<b>不糊</b>的那批面（列表省电档∶iPhone∶弱机档）的底有多浓（拖到 100＝实心白卡、字最稳；拖低＝更透、更有玻璃味）。</p></div>
+        <div class="setting-card fold flat" data-tab="desk" data-fold="light" id="frostCard">
+          <div class="fold-hd"><span class="fold-ti">卡片玻璃</span><span class="fold-sum" id="sumLight"></span></div>
+          <div class="fold-bd">
+            <div class="ap-row"><span>卡片毛玻璃</span><div class="contact-chip-row" style="margin:0" data-ap-set="frost" data-sum="sumLight"><button type="button" class="contact-chip" data-v="off">关</button><button type="button" class="contact-chip" data-v="on">开</button></div></div>
+            <div class="ap-frost-demo" aria-hidden="true"><span class="ap-fd-cell"><b class="ap-fd-tag">关</b><i class="ap-fd-c"></i></span><span class="ap-fd-cell ap-fd-on"><b class="ap-fd-tag">开</b><i class="ap-fd-c"></i></span></div>
+            <div id="frostOpts" hidden>
+              <div class="ap-row"><span>列表磨砂</span><div class="contact-chip-row" style="margin:0" data-ap-set="frostList"><button type="button" class="contact-chip" data-v="off">关</button><button type="button" class="contact-chip" data-v="on">开</button></div></div>
+              <div class="ap-row look-frost-real"><span>磨砂强度</span><input type="range" id="frostBlurRange" min="0" max="24" step="1" value="14" style="flex:1;min-width:0"><span id="frostBlurOut" style="flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums">14px</span></div>
+              <div class="ap-row look-frost-real"><span>磨砂浓度</span><input type="range" id="frostAlphaRange" min="30" max="100" step="2" value="82" style="flex:1;min-width:0"><span id="frostAlphaOut" style="flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums">82%</span></div>
+              <div class="ap-row look-frost-fill"><span>卡片浓度</span><input type="range" id="frostFillRange" min="30" max="100" step="2" value="94" style="flex:1;min-width:0"><span id="frostFillOut" style="flex:none;min-width:40px;text-align:right;font-variant-numeric:tabular-nums">94%</span></div>
+            </div>
+            <p class="data-note">开＝卡片变成半透明白玻璃，背后的图案透出来并被糊开；关＝实心白卡。列表磨砂关时调「卡片浓度」（省电、不实时糊）；打开后调「磨砂强度」「磨砂浓度」（列表卡片实时磨砂，更耗电）。</p>
+          </div>
         </div>
 
          
@@ -3079,6 +3150,17 @@
         <div class="set-sec" data-tab="func"><span>TA 的世界</span><small>世界感知怎么掷、哪些读给你看</small></div>
         <div class="setting-card set-entry" data-tab="func">
           <button type="button" class="set-entry-row" id="cjSetEntry"><span class="set-entry-tx"><strong>世界感知设置</strong><small>TA 那边的时间 · 状态暂隐 · 感知卡 · 开口换状态 · 概率手感</small><small>按这一位 TA 各记各的；读数与卡片本身仍在世界感知页，这里只调「怎么来、露不露」。</small></span></button>
+        </div>
+
+         
+        <div class="set-sec" data-tab="func"><span>开屏连接留言</span><small>打开网站时抽不抽、抽字卡还是抽牌</small></div>
+        <div class="setting-card fold flat" data-tab="func" id="connectDrawCard">
+          <div class="fold-bd">
+            <div class="ap-row"><span>开屏自动抽一手<small class="cd-sub">关＝开屏不抽牌、不播放抽卡动画、也不发送连接留言</small></span><input type="checkbox" id="cdOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>抽字卡<small class="cd-sub">从主字卡里抽 2~5 张</small></span><input type="checkbox" id="cdWord" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>抽塔罗牌 / 雷诺曼<small class="cd-sub">按这位 TA 的牌面设置抽，与聊天里的「TA 发牌面」开关互不影响</small></span><input type="checkbox" id="cdDv" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <p class="data-note">只想抽字卡、不要牌：把「抽塔罗牌 / 雷诺曼」关掉即可。两类都关或总闸关掉＝开屏不抽；聊天里已有的记录一条不动。</p>
+          </div>
         </div>
 
       </div>
@@ -4191,12 +4273,12 @@
         </div>
          
         <div class="setting-card fold" data-fold="aptext">
-          <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">气泡里的字</span><span class="fold-sum" id="sumApText"></span></span><i class="fold-ar">›</i></button>
+          <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">气泡字号</span><span class="fold-sum" id="sumApText"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
             <div class="ap-sec">
-              <div class="ap-row"><span>气泡字体</span><div class="contact-chip-row" style="margin:0" id="apChatFont"><button type="button" class="contact-chip" data-v="inherit">跟随全局</button><button type="button" class="contact-chip" data-v="custom">字体文件</button><button type="button" class="contact-chip" data-v="system">系统</button><button type="button" class="contact-chip" data-v="serif">衬线</button><button type="button" class="contact-chip" data-v="round">圆体</button></div></div>
+                            <div class="ap-row" id="apChatFontLegacy" hidden><span>气泡字体</span><div class="contact-chip-row" style="margin:0" id="apChatFont"><button type="button" class="contact-chip" data-v="inherit">跟随全局</button><button type="button" class="contact-chip" data-v="custom">字体文件</button><button type="button" class="contact-chip" data-v="system">系统</button><button type="button" class="contact-chip" data-v="serif">衬线</button><button type="button" class="contact-chip" data-v="round">圆体</button></div></div>
               <div class="ap-row"><span>气泡字号</span><div class="contact-chip-row" style="margin:0" id="apChatFontSize"><button type="button" class="contact-chip" data-v="small">小</button><button type="button" class="contact-chip" data-v="medium">标准</button><button type="button" class="contact-chip" data-v="large">大</button></div></div>
-              <p class="data-note">只管<b>这一位 TA 聊天气泡里的字</b>：别的页面、顶栏与输入栏、别位 TA 都不动。「跟随全局」＝沿用设置 → 外观里的全站字族，选别的字族只覆盖这一个会话。字号标准＝出厂，小 13px、大 17px。全站文字整体缩放在设置 → 外观的「字号」里。</p>
+              <p class="data-note">只管<b>这一位 TA 聊天气泡里的字号</b>：别的页面、顶栏与输入栏、别位 TA 都不动。标准＝出厂，小 13px、大 17px。要换字体请去「更多 → 外观 → 全站字体」上传自己的字体；全站文字整体缩放在「更多 → 外观 → 字号」。</p>
             </div>
           </div>
         </div>
@@ -4310,9 +4392,10 @@
               <div class="ap-row"><span>显示</span><div class="contact-chip-row" style="margin:0" id="apHeadMode"><button type="button" class="contact-chip" data-v="keep">保持原状</button><button type="button" class="contact-chip" data-v="clear">透出背景</button><button type="button" class="contact-chip" data-v="hide">收起整条</button></div></div>
               <p class="data-note">「透出背景」＝栏底/边框/模糊让开、名字图标还在；「收起整条」＝连名字与右排一起收，左上留一枚浮动返回键。「保持原状」不退图标/外框/字色。</p>
               <div class="ap-row"><span>材质</span><div class="contact-chip-row" style="margin:0" id="apHeadSkin"><button type="button" class="contact-chip" data-v="off">原状</button><button type="button" class="contact-chip" data-v="liquid">液态玻璃</button><button type="button" class="contact-chip" data-v="clear">清透</button><button type="button" class="contact-chip" data-v="frost">磨砂</button><button type="button" class="contact-chip" data-v="solid">素色</button></div></div>
-              <div class="ap-color-row"><span>底色</span><input type="color" class="ap-color" id="apHeadTint" value="#ffffff" aria-label="顶部栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadTintRst" title="恢复白">×</span></div>
-              <label class="ap-knob"><span>透出</span><input type="range" id="apHeadVeil" min="0" max="100" step="1" value="0" aria-label="顶部栏透出"><output id="apHeadVeilOut">0%</output></label>
-              <details class="bc-more">
+              <p class="data-note bc-head-hint">先选一款材质（液态玻璃／清透／磨砂／素色）后，「底色」「透出」与下面的模糊／圆角等细节才可调。</p>
+<div class="ap-color-row bc-head-only"><span>底色</span><input type="color" class="ap-color" id="apHeadTint" value="#ffffff" aria-label="顶部栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadTintRst" title="恢复白">×</span></div>
+              <label class="ap-knob bc-head-only"><span>透出</span><input type="range" id="apHeadVeil" min="0" max="100" step="1" value="0" aria-label="顶部栏透出"><output id="apHeadVeilOut">0%</output></label>
+              <details class="bc-more bc-head-only">
                 <summary>细节 · 模糊 / 饱和 / 高光 / 边光 / 圆角 / 栏高 / 外影</summary>
                 <label class="ap-knob"><span>模糊</span><input type="range" id="apHeadBlur" min="0" max="40" step="1" value="22" aria-label="顶部栏模糊"><output id="apHeadBlurOut">22px</output></label>
                 <label class="ap-knob"><span>饱和度</span><input type="range" id="apHeadSat" min="100" max="200" step="1" value="165" aria-label="顶部栏饱和度"><output id="apHeadSatOut">165%</output></label>
@@ -4332,9 +4415,10 @@
               <div class="ap-sec-t">底部栏 · 输入栏</div>
               <div class="ap-row"><span>显示</span><div class="contact-chip-row" style="margin:0" id="apCompMode"><button type="button" class="contact-chip" data-v="keep">保持原状</button><button type="button" class="contact-chip" data-v="clear">透出背景</button></div></div>
               <div class="ap-row"><span>材质</span><div class="contact-chip-row" style="margin:0" id="apCompSkin"><button type="button" class="contact-chip" data-v="off">原状</button><button type="button" class="contact-chip" data-v="liquid">液态玻璃</button><button type="button" class="contact-chip" data-v="clear">清透</button><button type="button" class="contact-chip" data-v="frost">磨砂</button><button type="button" class="contact-chip" data-v="solid">素色</button></div></div>
-              <div class="ap-color-row"><span>底色</span><input type="color" class="ap-color" id="apCompTint" value="#ffffff" aria-label="输入栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompTintRst" title="恢复白">×</span></div>
-              <label class="ap-knob"><span>透出</span><input type="range" id="apCompVeil" min="0" max="100" step="1" value="0" aria-label="输入栏透出"><output id="apCompVeilOut">0%</output></label>
-              <details class="bc-more">
+              <p class="data-note bc-comp-hint">先选一款材质（液态玻璃／清透／磨砂／素色）后，「底色」「透出」与下面的模糊／圆角等细节才可调。</p>
+<div class="ap-color-row bc-comp-only"><span>底色</span><input type="color" class="ap-color" id="apCompTint" value="#ffffff" aria-label="输入栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompTintRst" title="恢复白">×</span></div>
+              <label class="ap-knob bc-comp-only"><span>透出</span><input type="range" id="apCompVeil" min="0" max="100" step="1" value="0" aria-label="输入栏透出"><output id="apCompVeilOut">0%</output></label>
+              <details class="bc-more bc-comp-only">
                 <summary>细节 · 模糊 / 饱和 / 高光 / 边光 / 圆角 / 外影</summary>
                 <label class="ap-knob"><span>模糊</span><input type="range" id="apCompBlur" min="0" max="40" step="1" value="22" aria-label="输入栏模糊"><output id="apCompBlurOut">22px</output></label>
                 <label class="ap-knob"><span>饱和度</span><input type="range" id="apCompSat" min="100" max="200" step="1" value="165" aria-label="输入栏饱和度"><output id="apCompSatOut">165%</output></label>
@@ -4424,16 +4508,16 @@
           <div class="fold-bd"><div class="ap-row"><span>气泡形状</span><div class="contact-chip-row" style="margin:0" data-ap-set="bubbleShape"><button type="button" class="contact-chip" data-v="round">圆角</button><button type="button" class="contact-chip" data-v="tail">带尾</button><button type="button" class="contact-chip" data-v="square">方角</button><button type="button" class="contact-chip" data-v="sharp">直角</button><button type="button" class="contact-chip" data-v="imsg">iMessage</button><button type="button" class="contact-chip" data-v="outline">线框</button><button type="button" class="contact-chip" data-v="sticker">贴纸</button><button type="button" class="contact-chip" data-v="fold">折角</button></div></div><div class="ap-row"><span>头像对齐</span><div class="contact-chip-row" style="margin:0" data-ap-set="alignMode"><button type="button" class="contact-chip" data-v="top">顶部对齐</button><button type="button" class="contact-chip" data-v="bottom">底部对齐</button></div></div> 
 <div class="ap-row"><span>头像形状</span><div class="avatar-shape-row" data-shape-scope="chat" style="margin:0"><button type="button" class="shape-btn" data-shape="circle" aria-label="圆形" title="圆形"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="rounded" aria-label="圆角" title="圆角"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="square" aria-label="方形" title="方形"><i aria-hidden="true"></i></button></div></div> 
 <div class="ap-row"><span>我的头像形状</span><div class="avatar-shape-row" data-shape-scope="mine" style="margin:0"><button type="button" class="shape-btn" data-shape="circle" aria-label="圆形" title="圆形"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="rounded" aria-label="圆角" title="圆角"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="square" aria-label="方形" title="方形"><i aria-hidden="true"></i></button></div></div><div class="ap-row"><span>小头像</span><div class="contact-chip-row" style="margin:0" data-ap-set="avatarShow"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏通栏</button></div></div><div class="ap-row"><span>日期签</span><div class="contact-chip-row" style="margin:0" data-ap-set="dayPos"><button type="button" class="contact-chip" data-v="flow">消息流里</button><button type="button" class="contact-chip" data-v="head">钉在顶栏</button></div></div><div class="ap-row"><span>行距疏密</span><div class="contact-chip-row" style="margin:0" data-ap-set="density"><button type="button" class="contact-chip" data-v="cozy">舒适</button><button type="button" class="contact-chip" data-v="compact">紧凑</button></div></div> 
-<div class="ap-row"><span>消息时间</span><div class="contact-chip-row" style="margin:0" data-ap-set="showTime"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div></div></div><div class="setting-card fold" data-fold="apdim"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">气泡尺寸 · 所有会话共用</span><span class="fold-sum" id="sumApDim"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"><div class="ap-row"><span>全站字族</span><div class="contact-chip-row" style="margin:0" data-ap-set="fontFamily"><button type="button" class="contact-chip" data-v="system">系统</button><button type="button" class="contact-chip" data-v="serif">衬线</button><button type="button" class="contact-chip" data-v="round">圆体</button></div></div><div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div><label class="ap-knob4"><span>圆角</span><input type="range" id="apBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="apBubRadiusOut">跟随形状</output><span class="ap-color-reset" id="apBubRadiusRst" title="跟随气泡形状">×</span></label><label class="ap-knob"><span>留白</span><input type="range" id="apBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="apBubPadOut">10px</output></label><label class="ap-knob"><span>不透明度</span><input type="range" id="apBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="apBubAlphaOut">100%</output></label><p class="data-note">圆角拖过就整体覆盖四角，点 × 交回「气泡形状」那四档（mochi 同款连续圆角）；留白是气泡内边距，左右自动比上下多 4px；不透明度只掺底色，文字不跟着淡。</p></div><p class="data-note">「头像对齐」管头像贴气泡的上沿还是下沿；「小头像」隐藏后气泡通栏，点头像开面板也不可用；「日期签＝钉在顶栏」时往下滚会自动换成当天。上传过自定义字体文件时，「全站字族」以文件为准。</p><p class="data-note">「头像形状」＝会话列表（首页那几行）、TA 气泡旁、头像库的头像一起换形状：圆形／圆角／方形，点一下立即生效、重启仍在。「我的头像形状」只管**你自己气泡旁那枚小脸**，与上面那行各改各的。朋友圈那一页的头像也有自己一份，在朋友圈设置里改——三边各改各的，互不牵动。</p></div>
+<div class="ap-row"><span>消息时间</span><div class="contact-chip-row" style="margin:0" data-ap-set="showTime"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div></div></div><div class="setting-card fold" data-fold="apdim"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">气泡尺寸 · 所有会话共用</span><span class="fold-sum" id="sumApDim"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"><div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div><label class="ap-knob4"><span>圆角</span><input type="range" id="apBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="apBubRadiusOut">跟随形状</output><span class="ap-color-reset" id="apBubRadiusRst" title="跟随气泡形状">×</span></label><label class="ap-knob"><span>留白</span><input type="range" id="apBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="apBubPadOut">10px</output></label><label class="ap-knob"><span>不透明度</span><input type="range" id="apBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="apBubAlphaOut">100%</output></label><p class="data-note">圆角拖过就整体覆盖四角，点 × 交回「气泡形状」那四档（mochi 同款连续圆角）；留白是气泡内边距，左右自动比上下多 4px；不透明度只掺底色，文字不跟着淡。</p></div><p class="data-note">「头像对齐」管头像贴气泡的上沿还是下沿；「小头像」隐藏后气泡通栏，点头像开面板也不可用；「日期签＝钉在顶栏」时往下滚会自动换成当天。想在哪个会话里换字体，去「更多 → 外观 → 全站字体」上传自己的字体即可。</p><p class="data-note">「头像形状」＝会话列表（首页那几行）、TA 气泡旁、头像库的头像一起换形状：圆形／圆角／方形，点一下立即生效、重启仍在。「我的头像形状」只管**你自己气泡旁那枚小脸**，与上面那行各改各的。朋友圈那一页的头像也有自己一份，在朋友圈设置里改——三边各改各的，互不牵动。</p></div>
         </div>
 
         <div class="setting-card fold" data-fold="chatfx">
-          <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">按钮与磨砂</span><span class="fold-sum" id="sumChatFx"></span></span><i class="fold-ar">›</i></button>
+          <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">按钮</span><span class="fold-sum" id="sumChatFx"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd"> 
 <div class="ap-row"><span>发送按钮</span><div class="contact-chip-row" style="margin:0" data-ap-set="sendBtn"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
  
 <div class="ap-row"><span>回底按钮</span><div class="contact-chip-row" style="margin:0" data-ap-set="scrollBtn"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div> 
-<div class="ap-row"><span>发送键外框</span><div class="contact-chip-row" style="margin:0" data-ap-set="sendRing"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">去掉</button></div></div><div class="ap-row"><span>顶栏与输入栏</span><div class="contact-chip-row" style="margin:0" data-ap-set="glass"><button type="button" class="contact-chip" data-v="on">磨砂玻璃</button><button type="button" class="contact-chip" data-v="off">完全透出</button></div></div><div class="ap-row"><span>省电磨砂</span><div class="contact-chip-row" style="margin:0" data-ap-set="glassLite"><button type="button" class="contact-chip" data-v="on">开</button><button type="button" class="contact-chip" data-v="off">关</button></div></div><p class="data-note">「省电磨砂」＝顶栏与输入栏不再做实时采样（手机发烫的大头），观感是底纱更实。觉得烫或滚动掉帧时开。</p></div></div><div class="setting-card fold" data-fold="apbtns"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">栏位与按钮颜色</span><span class="fold-sum" id="sumApBtns"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"> <div class="ap-sec"><div class="ap-sec-t">栏位位置</div><label class="ap-knob"><span>顶栏</span><input type="range" id="apHeadDy" min="0" max="40" step="1" value="0" aria-label="顶栏位置"><output id="apHeadDyOut">0px</output></label><label class="ap-knob"><span>输入栏</span><input type="range" id="apCompDy" min="-40" max="0" step="1" value="0" aria-label="输入栏位置"><output id="apCompDyOut">0px</output></label><p class="data-note">顶栏只许往下挪、输入栏只许往上挪（往外那一半会把这条栏自己推出屏幕）。只挪这两条栏本身，消息区大小不变。</p></div><div class="ap-sec"><div class="ap-sec-t">按钮颜色</div><div class="ap-color-row" id="apSendBgRow"><span>发送键底</span><input type="color" id="apSendBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apSendBgRst" title="清除">×</span></div><div class="ap-color-row"><span>发送键字</span><input type="color" id="apSendFg" class="ap-color" value="#ffffff"><span class="ap-color-reset" id="apSendFgRst" title="清除">×</span></div><div class="ap-color-row" id="apScrollBgRow"><span>回底键底</span><input type="color" id="apScrollBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apScrollBgRst" title="清除">×</span></div><div class="ap-color-row" id="apScrollFgRow"><span>回底键图</span><input type="color" id="apScrollFg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apScrollFgRst" title="清除">×</span></div><label class="ap-knob"><span>透明度</span><input type="range" id="apBtnAlpha" min="10" max="100" step="1" value="100" aria-label="按钮透明度"><output id="apBtnAlphaOut">100%</output></label><p class="data-note">点色块选颜色，点 × 恢复默认（不覆盖）。透明度同时作用于两枚钮。「发送键外框」选「去掉」后发送键只剩一枚箭头，发送键底那行跟着收起（开回来就回来）。</p><div class="ap-color-row"><span>正在输入</span><input type="color" id="apTypingInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apTypingInkRst" title="清除">×</span></div><div class="ap-color-row"><span>提示文字</span><input type="color" id="apPhInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apPhInkRst" title="清除">×</span></div><p class="data-note">「正在输入」是 TA 写字那行小字（含三个跳动点）；「提示文字」是输入框里空着时那句灰字。点 × 交回主题灰。</p></div><p class="data-note">发送钮关掉后仍可用回车或输入法上的发送键。</p></div>
+<div class="ap-row"><span>发送键外框</span><div class="contact-chip-row" style="margin:0" data-ap-set="sendRing"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">去掉</button></div></div></div></div><div class="setting-card fold" data-fold="apbtns"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">栏位与按钮颜色</span><span class="fold-sum" id="sumApBtns"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"> <div class="ap-sec"><div class="ap-sec-t">栏位位置</div><label class="ap-knob"><span>顶栏</span><input type="range" id="apHeadDy" min="0" max="40" step="1" value="0" aria-label="顶栏位置"><output id="apHeadDyOut">0px</output></label><label class="ap-knob"><span>输入栏</span><input type="range" id="apCompDy" min="-40" max="0" step="1" value="0" aria-label="输入栏位置"><output id="apCompDyOut">0px</output></label><p class="data-note">顶栏只许往下挪、输入栏只许往上挪（往外那一半会把这条栏自己推出屏幕）。只挪这两条栏本身，消息区大小不变。</p></div><div class="ap-sec"><div class="ap-sec-t">按钮颜色</div><div class="ap-color-row" id="apSendBgRow"><span>发送键底</span><input type="color" id="apSendBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apSendBgRst" title="清除">×</span></div><div class="ap-color-row"><span>发送键字</span><input type="color" id="apSendFg" class="ap-color" value="#ffffff"><span class="ap-color-reset" id="apSendFgRst" title="清除">×</span></div><div class="ap-color-row" id="apScrollBgRow"><span>回底键底</span><input type="color" id="apScrollBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apScrollBgRst" title="清除">×</span></div><div class="ap-color-row" id="apScrollFgRow"><span>回底键图</span><input type="color" id="apScrollFg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apScrollFgRst" title="清除">×</span></div><label class="ap-knob"><span>透明度</span><input type="range" id="apBtnAlpha" min="10" max="100" step="1" value="100" aria-label="按钮透明度"><output id="apBtnAlphaOut">100%</output></label><p class="data-note">点色块选颜色，点 × 恢复默认（不覆盖）。透明度同时作用于两枚钮。「发送键外框」选「去掉」后发送键只剩一枚箭头，发送键底那行跟着收起（开回来就回来）。</p><div class="ap-color-row"><span>正在输入</span><input type="color" id="apTypingInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apTypingInkRst" title="清除">×</span></div><div class="ap-color-row"><span>提示文字</span><input type="color" id="apPhInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apPhInkRst" title="清除">×</span></div><p class="data-note">「正在输入」是 TA 写字那行小字（含三个跳动点）；「提示文字」是输入框里空着时那句灰字。点 × 交回主题灰。</p></div><p class="data-note">发送钮关掉后仍可用回车或输入法上的发送键。</p></div>
         </div>
           </div>
         </div>
@@ -7535,6 +7619,7 @@
         <span class="pl-f-bargap"></span>
         <button type="button" class="pl-tlink" id="plfLrcBtn" data-on="0">歌词</button>
          
+        <span class="pl-f-fgrp" role="group" aria-label="悬浮窗">
         <button type="button" class="pl-tlink pl-tlink-ico" id="plfFloatBtn" data-on="0" aria-pressed="false" aria-label="悬浮窗开关" title="悬浮窗">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><rect x="12" y="10.5" width="6.5" height="5" rx="1.4"></rect></svg>
         </button>
@@ -7542,6 +7627,7 @@
         <button type="button" class="pl-tlink pl-tlink-ico" id="plfSzBtn" aria-label="悬浮窗样式" title="悬浮窗样式">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5"></path><path d="M9 4 4 9M15 20l5-5"></path></svg>
         </button>
+        </span>
          
         <span class="pl-f-div" aria-hidden="true"></span>
         <button type="button" class="pl-tlink pl-tlink-fav" id="plfFav" data-on="0" aria-label="收藏这一首" aria-pressed="false">

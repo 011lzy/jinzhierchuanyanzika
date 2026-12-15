@@ -12,6 +12,9 @@
 const STATIC_CACHE = 'ordinal-static';
 const CODE_CACHE = 'ordinal-code';
 const NAV_CACHE = 'ordinal-nav';
+// 代码件的「已验完整」小标记（2026-12-15，开屏卡死·主屏幕 PWA）：只存一枚 tiny '1'，键＝canon(代码件 URL)；
+// 命中缓存时只认这枚标记（不读 2.5MB 正文去查收尾标记＝不把整份文件拉进 SW 内存）。
+const CODE_META = 'ordinal-code-meta';
 
 // ===== BUGS #3072 备份落盘通道：把文件放进这本账，用一条普通 http 地址交出去 =====
 // 旧路只有一条 blob: ＋ <a download>：Chromium 系正常；但 Via 这类直接骑在系统 WebView 上的壳，
@@ -200,7 +203,7 @@ async function sweepCode() {
       (gens[m[1]] = gens[m[1]] || []).push(rq);
     }
     const names = Object.keys(gens).sort(verDesc);
-    for (const n of names.slice(2)) for (const rq of gens[n]) { try { await code.delete(rq); } catch (e) {} }
+    for (const n of names.slice(2)) for (const rq of gens[n]) { try { await code.delete(rq); } catch (e) {} try { await codeMetaDel(rq.url); } catch (e) {} }
   } catch (e) {}
 }
 function verDesc(a, b) { return verNum(b) - verNum(a); }
@@ -257,7 +260,7 @@ self.addEventListener('fetch', (event) => {
   //   ② 拿不到就是真没有，如实给 503——页面那一屏按它显示「载入没完成」并给出重载入口，
   //      而不是拿个空壳糊过去。
   if (/\.(css|js|html)$/.test(url.pathname)) {
-    event.respondWith(codeCacheFirst(event.request));
+    event.respondWith(codeCacheFirst(event.request, event));
     return;
   }
 
@@ -351,7 +354,10 @@ async function navWithBundle(event) {
         }
       }
       await navVerSave(nav, key, fresh.clone(), text);
-      event.waitUntil(syncNew(key, fresh.clone(), refs, text));
+      // 2026-12-15：这里原先是 `event.waitUntil(syncNew(key, fresh.clone(), refs, text))`——页面自己马上
+      // 就要用 codeCacheFirst 拉同一对 CSS∶JS（2.5MB），后台再起 syncNew 又拉一遍＝同一秒里两条 2.5MB 并发，
+      // iOS 主屏幕 PWA 的 SW 内存/带宽直接被挤爆。现在 page 自己那两发会把 ordinal-code 补满（带 meta 标记），
+      // 下一次导航 codeHas 就成套；syncNew 只在「回旧页、页面不会请求新件」那一条分支里才跑。
       return fresh;
     }
     await navVerSave(nav, key, fresh.clone(), text);
@@ -412,12 +418,8 @@ async function syncNew(key, freshRes, refs, text) {
       const abs = new URL(r, self.registration.scope).href;
       return fetch(abs).then((res) => {
         if (!res || !res.ok) return false;
-        return res.clone().text().then((t) => {
-          if (t.length < SYNC_MIN) return false;   // 截断的不许落盘（mochi #134 同族）
-          if (!coreJsComplete(abs, t)) return false;   // #4806：核心主件没跑到底＝没下全，别落盘、也别当「成套」
-          try { code.put(canon(abs), res); } catch (e) {}
-          return true;
-        });
+        // 2026-12-15：流式校验＋落盘（不再整份 res.clone().text() 转成 2.5MB 字符串压在 SW 堆上）
+        return streamValidatePut(code, canon(abs), res, SYNC_MIN);
       }).catch(() => false);
     }));
     if (got.length && got.every(Boolean)) {
@@ -452,32 +454,117 @@ function needsBootMark(u) {
 function coreJsComplete(u, text) {
   return !needsBootMark(u) || String(text || '').indexOf('__BOOT_OK__') >= 0;
 }
+// 只保留最后 cap 字节（流式校验用）：内存恒 ≤1KB，不把整份 2.5MB 转成字符串
+function _tailKeep(prev, chunk, cap) {
+  const keep = Math.min(cap, prev.byteLength + chunk.byteLength);
+  const out = new Uint8Array(keep);
+  const fromChunk = Math.min(chunk.byteLength, keep);
+  out.set(chunk.subarray(chunk.byteLength - fromChunk), keep - fromChunk);
+  const fromPrev = keep - fromChunk;
+  if (fromPrev > 0) out.set(prev.subarray(prev.byteLength - fromPrev), 0);
+  return out;
+}
+async function codeMetaHas(key) {
+  try { const m = await caches.open(CODE_META); return !!(await m.match(key)); } catch (e) { return false; }
+}
+async function codeMetaPut(key) {
+  try { const m = await caches.open(CODE_META); await m.put(key, new Response('1')); } catch (e) {}
+}
+async function codeMetaDel(key) {
+  try { const m = await caches.open(CODE_META); await m.delete(key); } catch (e) {}
+}
+// 流式校验＋落盘（2026-12-15）：一边把响应流交给 Cache API 写盘，一边只记总字节数与尾部 1KB；
+// 不在 JS 堆里囤全文、不 clone 成字符串——iOS 主屏幕 PWA 的 SW 堆很小，旧写法那份 2.5MB 文本＋克隆
+// 会把 SW 撑死（SW 一等死，页面那发 <script> 永远 pending＝「卡在开屏 74%，划不动」）。
+// 读完才判：长度 ≥ minLen 且核心件尾部带 __BOOT_OK__；不完整把刚写的缓存格删掉并回 false，完整写 meta 标记。
+function streamValidatePut(code, key, res, minLen) {
+  return new Promise((resolve) => {
+    let done = false;
+    const fin = (v) => { if (!done) { done = true; resolve(v); } };
+    try {
+      if (!res || !res.ok || !res.body) { fin(false); return; }
+      const reader = res.body.getReader();
+      let total = 0, tail = new Uint8Array(0), guard = 0;
+      const stream = new ReadableStream({
+        pull(ctrl) {
+          return reader.read().then((r) => {
+            if (r.done) {
+              const tailTxt = new TextDecoder('utf-8').decode(tail);
+              guard = (total >= minLen && coreJsComplete(key, tailTxt)) ? 1 : 0;
+              ctrl.close();
+              return;
+            }
+            const u8 = (r.value instanceof Uint8Array) ? r.value : new Uint8Array(r.value);
+            total += u8.byteLength;
+            tail = _tailKeep(tail, u8, 1024);
+            ctrl.enqueue(u8);
+          }, (err) => { guard = 0; try { ctrl.error(err); } catch (e) {} });
+        },
+        cancel(reason) { guard = 0; try { reader.cancel(reason); } catch (e) {} }
+      });
+      code.put(key, new Response(stream, { status: res.status, statusText: res.statusText, headers: res.headers }))
+        .then(() => {
+          if (guard === 1) return codeMetaPut(key).then(() => true);
+          return code.delete(key).catch(() => {}).then(() => false);
+        }, () => code.delete(key).catch(() => {}).then(() => false))
+        .then((v) => fin(v === true), () => fin(false));
+    } catch (e) { fin(false); }
+  });
+}
 
-async function codeCacheFirst(request) {
+// 页面那一侧也要守住 #4806：流式转发的同时同样只留尾部 1KB；读完发现不是完整件＝把流 error 掉
+// （浏览器把这一发资源当失败，head.html 那条 _bfFail 才会说话），不把半截主件喂给脚本解析。
+// 只对「带收尾标记那一族」严格（needsBootMark）：小 css/开发逐件 js 不拿 50KB 下限去拦。
+function pageGuardResponse(res, key, minLen) {
+  try {
+    if (!res || !res.body) return res;
+    const strict = needsBootMark(key);
+    const reader = res.body.getReader();
+    let total = 0, tail = new Uint8Array(0);
+    const stream = new ReadableStream({
+      pull(ctrl) {
+        return reader.read().then((r) => {
+          if (r.done) {
+            if (!strict) { ctrl.close(); return; }
+            const tailTxt = new TextDecoder('utf-8').decode(tail);
+            if (total >= minLen && coreJsComplete(key, tailTxt)) ctrl.close();
+            else { try { ctrl.error(new Error('Incomplete')); } catch (e) {} }
+            return;
+          }
+          const u8 = (r.value instanceof Uint8Array) ? r.value : new Uint8Array(r.value);
+          total += u8.byteLength;
+          tail = _tailKeep(tail, u8, 1024);
+          ctrl.enqueue(u8);
+        }, (err) => { try { ctrl.error(err); } catch (e) {} });
+      },
+      cancel(reason) { try { reader.cancel(reason); } catch (e) {} }
+    });
+    return new Response(stream, { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch (e) { return res; }
+}
+
+async function codeCacheFirst(request, event) {
   const key = canon(request.url);
   const code = await caches.open(CODE_CACHE);
   try {
     const cached = await code.match(key);
     if (cached) {
-      // #4806 读侧自愈：旧 SW 可能已经把一份残缺主件落了盘。这一份命中就删掉、改走网络，
-      // 否则它会被原样喂给页面——用户那一屏连「载入没完成」都等不到。
-      // 只查带标记的那一版起（needsBootMark）：迁移窗口里合法的旧版主件照常放行。
-      if (needsBootMark(key)) {
-        const ct = await cached.clone().text();
-        if (!coreJsComplete(key, ct)) { try { await code.delete(key); } catch (e) {} }
-        else return cached;
-      } else return cached;
+      // #4806 读侧自愈（2026-12-15 改）：核心件只认落盘成功时写的小标记（不读 2.5MB 正文）；
+      // 没有标记＝旧 SW 留下的（可能残缺）缓存，删掉改走网络重下，绝不把残件喂给页面。
+      if (!needsBootMark(key) || (await codeMetaHas(key))) return cached;
+      try { await code.delete(key); } catch (e) {}
+      await codeMetaDel(key);
     }
   } catch (e) {}
   try {
     const res = await fetch(request);
     if (res && res.ok) {
-      const t = await res.clone().text();
       const minLen = /\/lazy\.v[^/]+\./.test(key) ? 8000 : SYNC_MIN;   // 分片本来就小：50KB 那条下限会把它们全判成截断
-      const complete = t.length >= minLen && coreJsComplete(key, t);
-      if (complete) { try { code.put(key, res.clone()); } catch (e) {} }
-      else if (!coreJsComplete(key, t)) return new Response('Incomplete', { status: 503 });   // #4806：残缺主件如实报失败，不喂给页面
-      return res;
+      // 流式透传（不 clone 成字符串、不等全文）：页面那发立刻能收字节；校验/写盘在背后跑
+      const copy = res.clone();
+      const job = streamValidatePut(code, key, copy, minLen);
+      if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(job); } catch (e) {} }
+      return pageGuardResponse(res, key, minLen);
     }
   } catch (e) {}
   return new Response('Offline', { status: 503 });
@@ -602,17 +689,21 @@ self.addEventListener('message', (e) => {
       // 真字节：优先读 Content-Length（部署侧都给），没有才退回文本长度（JS 字符串对中文是码元数，会略少）。
       let _cl = 0;
       try { _cl = Number(res.headers.get('Content-Length')) || 0; } catch (x) { _cl = 0; }
+      // 2026-12-15：代码件不再整份 clone().text()（2.5MB 字符串压 SW 堆，iOS 主屏幕会撑死 SW）；
+      // 流式校验＋写盘只留尾部 1KB 判 __BOOT_OK__，写完写 meta 标记。导航 HTML 仍按文本判 </html>。
+      // #4818 三批：分片本来就小，8KB 起算（与 codeCacheFirst 同一把尺）。
+      if (!isNav) {
+        const minLen = /\/lazy\.v[^/]+\./.test(new URL(u, self.registration.scope).pathname) ? 8000 : SYNC_MIN;
+        return streamValidatePut(code, canon(u), res, minLen)
+          .then((ok) => (ok ? { ok: true, len: _cl || sizeOf(u) } : { ok: false, len: 0 }));
+      }
       // 完整性校验（mochi #134 同理）：把截断的新版固化进缓存＝用户永远卡残缺版。
       // #431 体积闸从 500KB 降到 50KB：入口从 2.7MB 单文件瘦成 ~0.25MB，旧阈值会把合法新入口误判成截断。
       return res.clone().text().then(async (t) => {
-        // #4818 三批：分片本来就小（最小的 lstats 只有 ~10KB）——50KB 那条闸会把六七片合法分片
-        // 全判成截断＝每次更新都报 failed、那几页永远不预取。与 codeCacheFirst 同一把尺：分片 8KB 起算。
-        const minLen = /\/lazy\.v[^/]+\./.test(new URL(u, self.registration.scope).pathname) ? 8000 : SYNC_MIN;
+        const minLen = SYNC_MIN;
         if (t.length < minLen) return { ok: false, len: 0 };
-        if (!coreJsComplete(u, t)) return { ok: false, len: 0 };   // #4806：核心主件没收尾＝残缺，不许落盘（三处同一把尺）
-        if (isNav && !/<\/html>\s*$/i.test(t.trim())) return { ok: false, len: 0 };
-        if (isNav) { await navVerSave(nav, canon(u), res, t); return { ok: true, len: _cl || t.length }; }   // #614 与导航同一写手
-        try { code.put(canon(u), res); } catch (x) {}
+        if (!/<\/html>\s*$/i.test(t.trim())) return { ok: false, len: 0 };
+        await navVerSave(nav, canon(u), res, t);   // #614 与导航同一写手
         return { ok: true, len: _cl || t.length };
       });
     }).catch(() => ({ ok: false, len: 0 }));
@@ -628,8 +719,8 @@ self.addEventListener('message', (e) => {
             const isCore = /\/dist\/app\.v[^/]+\.(?:css|js)$/.test(new URL(u, self.registration.scope).pathname);
             let good = true;
             if (isCore) {
-              const ct = await hit.clone().text();
-              good = ct.length >= SYNC_MIN && coreJsComplete(u, ct);
+              // 2026-12-15：不整份读成字符串；只认落盘成功时写的小标记（旧 SW 留下的无标记缓存一律重下）
+              good = await codeMetaHas(canon(u));
             }
             if (good) { done++; okN++; okMap[u] = true; bytes += sizeOf(u); tick(); return true; }
           }
