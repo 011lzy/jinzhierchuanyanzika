@@ -875,14 +875,14 @@ const k = String(id || '');
 for (let i = 0; i < LL_BUB_PRESETS.length; i++) if (LL_BUB_PRESETS[i].id === k) return LL_BUB_PRESETS[i];
 return null;
 }
-var LL_TABS = ['plan', 'bg', 'bub', 'font', 'quote', 'stk', 'rand'];
+var LL_TABS = ['plan', 'bg', 'bub', 'quote', 'stk', 'rand'];
 var LL_TAB_KEY = 'ordinal-looklib-tab';
 var _llTab = 'plan';
 function _llWhoSync() {
 const who = $('#llRandOwners');
 if (!who) return;
 const n = (data && Array.isArray(data.contacts)) ? _apRandContacts().length : 0;
-who.hidden = (_llTab === 'font') || n < 2;
+who.hidden = n < 2;
 }
 function _llTabApply() {
 const row = $('#llTags');
@@ -1060,7 +1060,7 @@ if (tab === 'plan') {
 if (typeof _apPvRender === 'function') _apPvRender();
 } else if (tab === 'bg') {
 _llRenderBg();
-} else if (tab === 'bub' || tab === 'font') {
+} else if (tab === 'bub') {
 _llRenderCss(tab);
 } else if (tab === 'quote') {
 _llRenderQuote();
@@ -1070,6 +1070,7 @@ _llRenderStk();
 _apRandRender();
 _dressRender();
 }
+if ($('#llFontList')) _llRenderCss('font');
 _llPaintEdit();
 _llMarkCur();
 _llSum();
@@ -1111,10 +1112,9 @@ const np = (data && data.apPresets && typeof data.apPresets === 'object') ? Obje
 if (np) bits.push(np + ' 套方案');
 if (n('bg')) bits.push(n('bg') + ' 张图');
 if (n('bub')) bits.push(n('bub') + ' 份气泡');
-if (n('font')) bits.push(n('font') + ' 份字体');
 if (n('quote')) bits.push(n('quote') + ' 套引用框');
 if (n('stk')) bits.push(n('stk') + ' 枚贴纸');
-const txt = bits.length ? bits.join(' · ') : '整套方案 · 背景图 · 气泡样式 · 字体样式 · 引用框样式 · 贴纸';
+const txt = bits.length ? bits.join(' · ') : '整套方案 · 背景图 · 气泡样式 · 引用框样式 · 贴纸';
 if (el) el.textContent = txt;
 if (el2) el2.textContent = txt;
 }
@@ -2045,9 +2045,10 @@ function renderLookLibPage() {
 const c = (typeof currentContact === 'function') ? currentContact() : null;
 const nm = (c && typeof chatNameOf === 'function') ? chatNameOf(c) : 'TA';
 const lead = $('#looklibLead');
-if (lead) lead.textContent = '正在改「' + (nm || 'TA') + '」 · 方案存整套外观，五本素材库各换一样；点一下就换上';
+if (lead) lead.textContent = '正在改「' + (nm || 'TA') + '」 · 方案存整套外观，四本素材库各换一样；点一下就换上';
 _llRender();
 _llTabApply();
+_apRandRender();
 _dzPaintTaTg();
 if (typeof renderApSettings === 'function') renderApSettings();
 else if (typeof _apPvRender === 'function') _apPvRender();
@@ -2066,6 +2067,62 @@ shellBind('apcssView', _llBindOuter);
 shellBind('settingsView', _llBindOuter);
 }
 _llBindOuter();
+function _llBindFontPanel() {
+const view = document.getElementById('fontcssView');
+if (!view || view.dataset.llFontBound === '1') return;
+const list = $('#llFontList');
+if (!list) return;
+view.dataset.llFontBound = '1';
+list.addEventListener('click', e => {
+const row = e.target.closest('[data-id]');
+if (!row) return;
+if (_llBulk.font) { _llSelToggle('font', row.dataset.id); _llRender(); return; }
+const act = e.target.closest('[data-act]');
+if (act) {
+if (act.dataset.act === 'rename') _llRename('font', row.dataset.id);
+else if (act.dataset.act === 'del') _llDel('font', row.dataset.id);
+return;
+}
+_llApply('font', row.dataset.id);
+});
+const editRow = $('#llFontEditRow');
+if (editRow) editRow.addEventListener('click', e => {
+const actEl = e.target.closest('[data-act]');
+if (!actEl) return;
+const act = actEl.dataset.act;
+if (act === 'savecur') _llSaveCur('font');
+else if (act === 'bulk') { _llBulk.font = true; _llSel.font = {}; _llRender(); }
+else if (act === 'bulkcancel') { _llBulk.font = false; _llSel.font = {}; _llRender(); }
+else if (act === 'bulkdel') _llBulkDel('font');
+else if (act === 'sweep') _llSweep('font');
+});
+const editBtn = $('#llFontEdit');
+if (editBtn) editBtn.addEventListener('click', () => {
+_llEdit.font = !_llEdit.font;
+if (!_llEdit.font) { _llBulk.font = false; _llSel.font = {}; }
+_llRender();
+});
+const q = $('#llFontQ');
+if (q) q.addEventListener('input', () => {
+_llQ.font.q = String(q.value || '').trim().toLowerCase();
+_llRenderCss('font');
+_llMarkCur();
+});
+const upBtn = $('#llFontUpload'), upInp = $('#llFontInput');
+if (upBtn && upInp) upBtn.addEventListener('click', () => upInp.click());
+if (upInp) upInp.addEventListener('change', async e => {
+const files = [].slice.call(e.target.files || []);
+e.target.value = '';
+await _llUploadCss('font', files);
+});
+}
+_llBindFontPanel();
+function renderFontLibPage() {
+_llBindFontPanel();
+_llRenderCss('font');
+_llPaintEdit();
+_llMarkCur();
+}
 function _llBind() {
 const _llHost = document.getElementById('looklibView');
 if (!_llHost) return;
@@ -2080,7 +2137,7 @@ const act = e.target.closest('[data-act]');
 if (act) { if (act.dataset.act === 'del') _llDel('bg', cell.dataset.id); return; }
 _llApply('bg', cell.dataset.id);
 });
-[['bub', '#llBubList'], ['font', '#llFontList'], ['quote', '#llQuoteList']].forEach(([kind, sel]) => {
+[['bub', '#llBubList'], ['quote', '#llQuoteList']].forEach(([kind, sel]) => {
 const host = $(sel);
 if (!host) return;
 host.addEventListener('click', e => {
@@ -2097,7 +2154,7 @@ return;
 _llApply(kind, row.dataset.id);
 });
 });
-[['bg', '#llBgEditRow'], ['bub', '#llBubEditRow'], ['font', '#llFontEditRow'], ['quote', '#llQuoteEditRow'], ['stk', '#llStkEditRow']].forEach(([kind, sel]) => {
+[['bg', '#llBgEditRow'], ['bub', '#llBubEditRow'], ['quote', '#llQuoteEditRow'], ['stk', '#llStkEditRow']].forEach(([kind, sel]) => {
 const host = $(sel);
 if (!host) return;
 host.addEventListener('click', e => {
@@ -2111,7 +2168,7 @@ else if (act === 'bulkdel') _llBulkDel(kind);
 else if (act === 'sweep') _llSweep(kind);
 });
 });
-[['plan', '#apPvEdit'], ['bg', '#llBgEdit'], ['bub', '#llBubEdit'], ['font', '#llFontEdit'], ['quote', '#llQuoteEdit'], ['stk', '#llStkEdit']].forEach(([kind, sel]) => {
+[['plan', '#apPvEdit'], ['bg', '#llBgEdit'], ['bub', '#llBubEdit'], ['quote', '#llQuoteEdit'], ['stk', '#llStkEdit']].forEach(([kind, sel]) => {
 const b = $(sel);
 if (b) b.addEventListener('click', () => {
 _llEdit[kind] = !_llEdit[kind];
@@ -2129,7 +2186,6 @@ _llMarkCur();
 });
 };
 _qbind('#llBubQ', 'bub');
-_qbind('#llFontQ', 'font');
 _qbind('#llQuoteQ', 'quote');
 _qbind('#llStkQ', 'stk');
 [['bub', '#llBubF'], ['stk', '#llStkF']].forEach(([kind, sel]) => {
@@ -2167,7 +2223,6 @@ await fn(files);
 };
 up('#llBgUpload', '#llBgInput', files => _llUploadBg(files));
 up('#llBubUpload', '#llBubInput', files => _llUploadCss('bub', files));
-up('#llFontUpload', '#llFontInput', files => _llUploadCss('font', files));
 up('#llStkUpload', '#llStkInput', files => _llUploadStk(files));
 const _rrSave = () => { save(); if (typeof flushSave === 'function') flushSave(); };
 const _rrRe = () => { _apRandRender(); _dressRender(); _rrSave(); };

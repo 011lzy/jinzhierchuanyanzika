@@ -437,7 +437,7 @@ const n = k => Object.keys((A[k] && typeof A[k] === 'object') ? A[k] : {}).lengt
 out.push('图片去重层: ' + ((typeof imkDedupOn === 'function' && imkDedupOn())
 ? '已启用（大图住本机库，树里存短指针）'
 : '未启用（?imk=off，或这一版没有去重层）'));
-out.push('美化库份数: 背景图 ' + n('bg') + ' ∶ 气泡样式 ' + n('bub') + ' ∶ 字体样式 ' + n('font')
+out.push('美化库份数: 背景图 ' + n('bg') + ' ∶ 气泡样式 ' + n('bub') + ' ∶ 字体样式(全站字体) ' + n('font')
 + ' ∶ 引用框 ' + n('quote') + ' ∶ 贴纸 ' + n('stk') + '（份数 > 0＝库没丢）');
 let libTok = 0;
 ['bg', 'stk'].forEach(k => {

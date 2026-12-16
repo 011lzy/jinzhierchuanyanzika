@@ -80,15 +80,23 @@
   
 
 
-  .ag-toc-row{display:block;width:100%;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+  .ag-sec-btn{display:block;width:100%;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
 
-  .ag-toc-lead{display:none}
+  .ag-sec-lead{display:none}
+
+  .ag-sec-ind{display:none}
 
   .ag-toc-no{margin-right:6px}
 
-  .ag-toc-t{margin-right:6px}
+  .ag-sec-t{margin-right:6px}
 
   .ag-toc-r{float:right}
+
+  .ag-sec.is-folded .ag-sec-bd{display:none}
+
+  .ag-fold{display:block;padding:4px 0;border:0;background:none;color:inherit;font:inherit}
+
+  .ag-fold[hidden]{display:none}
 
   
 
@@ -126,8 +134,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.5.7.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.5.7.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.6.8.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.6.8.js" fetchpriority="high"></script>
 
    
   <script>
@@ -394,7 +402,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.5.7.css','dist/app.v34.5.7.js'];
+      var BOOT_FILES = ['dist/app.v34.6.8.css','dist/app.v34.6.8.js'];
 
 
 
@@ -975,13 +983,19 @@
                  
                 var _isCoreJs = /\.js$/.test(u);
                 if (tx.length >= (isNav ? 20000 : 50000) && (!_isCoreJs || tx.indexOf('__BOOT_OK__') >= 0)) {
-
-
-
-                  caches.open(isNav ? 'ordinal-nav' : 'ordinal-code').then(function (c) { c.put(u, r); }).then(one, one);
-
-
-
+                   
+                   
+                  var _bh = {};
+                  try {
+                    r.headers.forEach(function (v, k) {
+                      if (k !== 'content-encoding' && k !== 'content-length' && k !== 'transfer-encoding') _bh[k] = v;
+                    });
+                  } catch (_bhe) {}
+                  var _clean = new Response(tx, { status: r.status, statusText: r.statusText, headers: _bh });
+                  caches.open(isNav ? 'ordinal-nav' : 'ordinal-code').then(function (c) { return c.put(u, _clean); }).then(function () {
+                    if (isNav) return;
+                    return caches.open('ordinal-code-meta').then(function (m) { return m.put(u, new Response('1')); });
+                  }).then(one, one);
                 } else { one(); }
 
 
@@ -1133,104 +1147,134 @@
         <div class="ag-flag" role="note"><p>字卡传讯网站本质只是工具，建议根据个人习惯调整概率和适应使用</p></div>
          
          
-        <div class="ag-toc-k">目录 · 六节 17 条</div>
-        <nav class="ag-toc" aria-label="目录">
-          <button type="button" class="ag-toc-row" data-ag-sec="1"><span class="ag-toc-no">一</span><span class="ag-toc-t">红线</span><span class="ag-toc-lead" aria-hidden="true"></span><span class="ag-toc-r">第 01–04 条</span></button>
-          <button type="button" class="ag-toc-row" data-ag-sec="2"><span class="ag-toc-no">二</span><span class="ag-toc-t">内容与使用</span><span class="ag-toc-lead" aria-hidden="true"></span><span class="ag-toc-r">第 05–07 条</span></button>
-          <button type="button" class="ag-toc-row" data-ag-sec="3"><span class="ag-toc-no">三</span><span class="ag-toc-t">责任</span><span class="ag-toc-lead" aria-hidden="true"></span><span class="ag-toc-r">第 08–10 条</span></button>
-          <button type="button" class="ag-toc-row" data-ag-sec="4"><span class="ag-toc-no">四</span><span class="ag-toc-t">数据与素材</span><span class="ag-toc-lead" aria-hidden="true"></span><span class="ag-toc-r">第 11–12 条</span></button>
-          <button type="button" class="ag-toc-row" data-ag-sec="5"><span class="ag-toc-no">五</span><span class="ag-toc-t">门槛与边界</span><span class="ag-toc-lead" aria-hidden="true"></span><span class="ag-toc-r">第 13–14 条</span></button>
-          <button type="button" class="ag-toc-row" data-ag-sec="6"><span class="ag-toc-no">六</span><span class="ag-toc-t">出处与条款</span><span class="ag-toc-lead" aria-hidden="true"></span><span class="ag-toc-r">第 15–17 条</span></button>
-        </nav>
+        <div class="ag-toc-hd">
+          <div class="ag-toc-k">目录 · 六节 17 条</div>
+           
+          <button type="button" class="ag-fold" id="ageGateFold" hidden>折叠公告</button>
+        </div>
         <div class="ag-upd" id="ageGateUpd" hidden>
           <button type="button" class="ag-update" id="ageGateUpdate"></button>
           <div class="ag-upd-note">刷完还是这一版＝这次没拿到新包（网络慢），彻底关掉浏览器再重开一次</div>
         </div>
-         
-        <button type="button" class="ag-fold" id="ageGateFold" hidden>折叠公告</button>
         <div class="ag-list">
 
           <section class="ag-sec" id="agSec1">
-            <div class="ag-sec-h">
-              <div class="ag-sec-top"><span class="ag-sec-t">红线</span></div>
-              <p class="ag-sec-d">未满 18 禁入 · 禁止二传链接与商用</p>
-            </div>
-            <div class="ag-warn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-              <div>
-                <div class="ag-warn-t">未满 18 周岁，禁止使用本站</div>
-                <p><strong>点击「确认进入」即视为你确认已年满 18 周岁</strong>，并已阅读、理解并同意本页全文。这份确认只在你本次打开里有效，下次进入会再请你读一遍；它不会上传，不属于数据收集。</p>
+            <h3 class="ag-sec-h">
+              <button type="button" class="ag-sec-btn" data-ag-sec-fold aria-expanded="true" aria-controls="agSec1Bd">
+                <span class="ag-sec-top"><span class="ag-toc-no" aria-hidden="true">一</span><span class="ag-sec-t">红线</span><span class="ag-sec-lead" aria-hidden="true"></span><span class="ag-toc-r">第 01–04 条</span><span class="ag-sec-ind" aria-hidden="true"></span></span>
+                <span class="ag-sec-d">未满 18 禁入 · 禁止二传链接与商用</span>
+              </button>
+            </h3>
+            <div class="ag-sec-bd" id="agSec1Bd">
+
+              <div class="ag-warn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <div>
+                  <div class="ag-warn-t">未满 18 周岁，禁止使用本站</div>
+                  <p><strong>点击「确认进入」即视为你确认已年满 18 周岁</strong>，并已阅读、理解并同意本页全文。这份确认只在你本次打开里有效，下次进入会再请你读一遍；它不会上传，不属于数据收集。</p>
+                </div>
               </div>
+              <div class="ag-row"><span class="ag-no">01</span><div class="ag-rowc"><h4>未成年人使用的责任</h4><p>本站禁止未满 18 周岁的未成年人使用；未成年人违规使用的，相关责任由其本人及监护人承担。</p></div></div>
+              <div class="ag-row hot ban"><span class="ag-no">02</span><div class="ag-rowc"><h4>禁止二传链接</h4><p>本站链接、本站代码库链接与公开二改版的链接，一律<strong>禁止二传</strong>。任何形式的传播都算二传，包括把链接分享到抖音、小红书等公开平台、转发到群聊或给第三人。链接请自己留着、自己用；从作者本人主页（公开二改版则从二改者本人主页）进入、在站内正常浏览、自己收藏，都不违反这一条。</p></div></div>
+              <div class="ag-row hot ban"><span class="ag-no">03</span><div class="ag-rowc"><h4>公开二改版需先经作者同意</h4><p>本站代码已<strong>完全开源</strong>：自己拿代码改、部署给自己私人使用，不用经过作者同意。但<strong>公开二改版</strong>（部署到公网给别人用、发帖公开、公开代码仓库、提供给第三人使用）之前，必须先取得作者同意：在作者主页留言或私信说明「改了什么、给谁用、放在哪里公开」；二改请保留作者署名。公开的二改版<strong>只能从二改者本人的主页获取</strong>，由二改者自己维护，出了问题与作者无关。<strong>禁止一比一整体照搬</strong>：把大量功能、文案、交互原样复制，换个名字或换套 UI 就当成自己的作品＝抄袭；单独借鉴思路、单独复刻某一个功能、自己从零写的新站不在禁止范围内，但用了本站代码或借鉴了功能的，必须标注借鉴来源与作者署名。AI 洗一遍洗不掉来源：喂过本站代码就不算从零写，说不清来源的按同源处理。云存储可自加自用，但不得公开给他人使用。接受不了这些条件的，就不要用本站的代码做二改。</p></div></div>
+              <div class="ag-row hot ban"><span class="ag-no">04</span><div class="ag-rowc"><h4>禁止商用</h4><p>本站<strong>完全免费</strong>，作者未因任何人的使用收取过费用。以盈利为目的使用本站内容、收费出售本站或本站链接、出售所谓「付费版」，均属侵权，请勿购买并举报。</p></div></div>
+          
             </div>
-            <div class="ag-row"><span class="ag-no">01</span><div class="ag-rowc"><h4>未成年人使用的责任</h4><p>本站禁止未满 18 周岁的未成年人使用；未成年人违规使用的，相关责任由其本人及监护人承担。</p></div></div>
-            <div class="ag-row hot ban"><span class="ag-no">02</span><div class="ag-rowc"><h4>禁止二传链接</h4><p>本站链接、本站代码库链接与公开二改版的链接，一律<strong>禁止二传</strong>。任何形式的传播都算二传，包括把链接分享到抖音、小红书等公开平台、转发到群聊或给第三人。链接请自己留着、自己用；从作者本人主页（公开二改版则从二改者本人主页）进入、在站内正常浏览、自己收藏，都不违反这一条。</p></div></div>
-            <div class="ag-row hot ban"><span class="ag-no">03</span><div class="ag-rowc"><h4>公开二改版需先经作者同意</h4><p>本站代码已<strong>完全开源</strong>：自己拿代码改、部署给自己私人使用，不用经过作者同意。但<strong>公开二改版</strong>（部署到公网给别人用、发帖公开、公开代码仓库、提供给第三人使用）之前，必须先取得作者同意：在作者主页留言或私信说明「改了什么、给谁用、放在哪里公开」；二改请保留作者署名。公开的二改版<strong>只能从二改者本人的主页获取</strong>，由二改者自己维护，出了问题与作者无关。<strong>禁止一比一整体照搬</strong>：把大量功能、文案、交互原样复制，换个名字或换套 UI 就当成自己的作品＝抄袭；单独借鉴思路、单独复刻某一个功能、自己从零写的新站不在禁止范围内，但用了本站代码或借鉴了功能的，必须标注借鉴来源与作者署名。AI 洗一遍洗不掉来源：喂过本站代码就不算从零写，说不清来源的按同源处理。云存储可自加自用，但不得公开给他人使用。接受不了这些条件的，就不要用本站的代码做二改。</p></div></div>
-            <div class="ag-row hot ban"><span class="ag-no">04</span><div class="ag-rowc"><h4>禁止商用</h4><p>本站<strong>完全免费</strong>，作者未因任何人的使用收取过费用。以盈利为目的使用本站内容、收费出售本站或本站链接、出售所谓「付费版」，均属侵权，请勿购买并举报。</p></div></div>
           </section>
 
-          <section class="ag-sec" id="agSec2">
-            <div class="ag-sec-h">
-              <div class="ag-sec-top"><span class="ag-sec-t">内容与使用</span></div>
-              <p class="ag-sec-d">字卡传讯 · 纯代码随机回复 · 虚构娱乐</p>
+          <section class="ag-sec is-folded" id="agSec2">
+            <h3 class="ag-sec-h">
+              <button type="button" class="ag-sec-btn" data-ag-sec-fold aria-expanded="false" aria-controls="agSec2Bd">
+                <span class="ag-sec-top"><span class="ag-toc-no" aria-hidden="true">二</span><span class="ag-sec-t">内容与使用</span><span class="ag-sec-lead" aria-hidden="true"></span><span class="ag-toc-r">第 05–07 条</span><span class="ag-sec-ind" aria-hidden="true"></span></span>
+                <span class="ag-sec-d">字卡传讯 · 纯代码随机回复 · 虚构娱乐</span>
+              </button>
+            </h3>
+            <div class="ag-sec-bd" id="agSec2Bd">
+
+              <div class="ag-row"><span class="ag-no">05</span><div class="ag-rowc"><h4>这是字卡传讯，不是 AI 聊天</h4><p>本站是字卡传讯：回复由<strong>纯代码</strong>完成——从系统内置字卡和你自己上传的字卡里挑一张随机发出来，<strong>不是 AI 回答的</strong>。在公开平台发帖时，<strong>禁止带与字卡传讯无关的 tag</strong>（比如 #AI聊天、#人工智能 这类）——本站不是 AI 聊天，挂上这些标签就是把性质说错了。</p></div></div>
+              <div class="ag-row"><span class="ag-no">06</span><div class="ag-rowc"><h4>不好用怎么办：自己调</h4><p>字卡传讯网站本质只是一个工具。按你自己的习惯去调回复概率、适应度与字卡池即可，不必迁就任何人，也不必接受任何未经你同意的改动。</p></div></div>
+              <div class="ag-row"><span class="ag-no">07</span><div class="ag-rowc"><h4>虚构娱乐，不构成承诺</h4><p>所有对话与来信均为<strong>你保存的字卡随机触发</strong>，纯属虚构娱乐，不代表任何真实人物，不构成任何承诺、建议或专业意见，不产生任何法律效力。</p></div></div>
+          
             </div>
-            <div class="ag-row"><span class="ag-no">05</span><div class="ag-rowc"><h4>这是字卡传讯，不是 AI 聊天</h4><p>本站是字卡传讯：回复由<strong>纯代码</strong>完成——从系统内置字卡和你自己上传的字卡里挑一张随机发出来，<strong>不是 AI 回答的</strong>。在公开平台发帖时，<strong>禁止带与字卡传讯无关的 tag</strong>（比如 #AI聊天、#人工智能 这类）——本站不是 AI 聊天，挂上这些标签就是把性质说错了。</p></div></div>
-            <div class="ag-row"><span class="ag-no">06</span><div class="ag-rowc"><h4>不好用怎么办：自己调</h4><p>字卡传讯网站本质只是一个工具。按你自己的习惯去调回复概率、适应度与字卡池即可，不必迁就任何人，也不必接受任何未经你同意的改动。</p></div></div>
-            <div class="ag-row"><span class="ag-no">07</span><div class="ag-rowc"><h4>虚构娱乐，不构成承诺</h4><p>所有对话与来信均为<strong>你保存的字卡随机触发</strong>，纯属虚构娱乐，不代表任何真实人物，不构成任何承诺、建议或专业意见，不产生任何法律效力。</p></div></div>
           </section>
 
-          <section class="ag-sec" id="agSec3">
-            <div class="ag-sec-h">
-              <div class="ag-sec-top"><span class="ag-sec-t">责任</span></div>
-              <p class="ag-sec-d">后果自担 · 按「现状」提供 · 违法违规自负</p>
+          <section class="ag-sec is-folded" id="agSec3">
+            <h3 class="ag-sec-h">
+              <button type="button" class="ag-sec-btn" data-ag-sec-fold aria-expanded="false" aria-controls="agSec3Bd">
+                <span class="ag-sec-top"><span class="ag-toc-no" aria-hidden="true">三</span><span class="ag-sec-t">责任</span><span class="ag-sec-lead" aria-hidden="true"></span><span class="ag-toc-r">第 08–10 条</span><span class="ag-sec-ind" aria-hidden="true"></span></span>
+                <span class="ag-sec-d">后果自担 · 按「现状」提供 · 违法违规自负</span>
+              </button>
+            </h3>
+            <div class="ag-sec-bd" id="agSec3Bd">
+
+              <div class="ag-row"><span class="ag-no">08</span><div class="ag-rowc"><h4>不替代真实关系与专业帮助</h4><p>情绪困境请及时求助家人朋友，或拨打心理援助热线 12356；<strong>如遇紧急或危险情形，请立即拨打 110 / 120</strong>。</p></div></div>
+              <div class="ag-row"><span class="ag-no">09</span><div class="ag-rowc"><h4>自愿使用，后果自担</h4><p>使用本站的一切后果（包括但不限于情绪影响、时间消耗、数据丢失、设备问题、纠纷与损失）均由使用者本人自行承担；本站完全免费，作者未因你的使用收取任何费用，在法律法规允许的最大范围内不承担任何直接、间接、附带或后果性的责任。</p></div></div>
+              <div class="ag-row"><span class="ag-no">10</span><div class="ag-rowc"><h4>按「现状」提供 · 违法违规自负</h4><p>本站不作任何形式的明示或默示保证；因网络、设备、系统或浏览器等非作者可控原因导致的无法访问、显示异常或损失，作者亦不承担责任。禁止利用本站从事任何违法违规活动，包括但不限于骚扰、辱骂、诈骗、传播违法信息等，违者自行承担全部法律责任。</p></div></div>
+          
             </div>
-            <div class="ag-row"><span class="ag-no">08</span><div class="ag-rowc"><h4>不替代真实关系与专业帮助</h4><p>情绪困境请及时求助家人朋友，或拨打心理援助热线 12356；<strong>如遇紧急或危险情形，请立即拨打 110 / 120</strong>。</p></div></div>
-            <div class="ag-row"><span class="ag-no">09</span><div class="ag-rowc"><h4>自愿使用，后果自担</h4><p>使用本站的一切后果（包括但不限于情绪影响、时间消耗、数据丢失、设备问题、纠纷与损失）均由使用者本人自行承担；本站完全免费，作者未因你的使用收取任何费用，在法律法规允许的最大范围内不承担任何直接、间接、附带或后果性的责任。</p></div></div>
-            <div class="ag-row"><span class="ag-no">10</span><div class="ag-rowc"><h4>按「现状」提供 · 违法违规自负</h4><p>本站不作任何形式的明示或默示保证；因网络、设备、系统或浏览器等非作者可控原因导致的无法访问、显示异常或损失，作者亦不承担责任。禁止利用本站从事任何违法违规活动，包括但不限于骚扰、辱骂、诈骗、传播违法信息等，违者自行承担全部法律责任。</p></div></div>
           </section>
 
-          <section class="ag-sec" id="agSec4">
-            <div class="ag-sec-h">
-              <div class="ag-sec-top"><span class="ag-sec-t">数据与素材</span></div>
-              <p class="ag-sec-d">纯本地存储 · 导入素材版权自负</p>
+          <section class="ag-sec is-folded" id="agSec4">
+            <h3 class="ag-sec-h">
+              <button type="button" class="ag-sec-btn" data-ag-sec-fold aria-expanded="false" aria-controls="agSec4Bd">
+                <span class="ag-sec-top"><span class="ag-toc-no" aria-hidden="true">四</span><span class="ag-sec-t">数据与素材</span><span class="ag-sec-lead" aria-hidden="true"></span><span class="ag-toc-r">第 11–12 条</span><span class="ag-sec-ind" aria-hidden="true"></span></span>
+                <span class="ag-sec-d">纯本地存储 · 导入素材版权自负</span>
+              </button>
+            </h3>
+            <div class="ag-sec-bd" id="agSec4Bd">
+
+              <div class="ag-row"><span class="ag-no">11</span><div class="ag-rowc"><h4>纯本地数据，请定期备份</h4><p>无后端服务器、无账号体系，所有数据仅保存在你自己的设备浏览器中，<strong>不会上传至任何网络</strong>。清除浏览器数据即丢失，请务必定期导出备份，作者无法找回。</p></div></div>
+              <div class="ag-row"><span class="ag-no">12</span><div class="ag-rowc"><h4>导入素材版权自负</h4><p>你自行导入或保存的音乐、图片、表情、字卡等素材，其版权与合法性由你本人负责。</p></div></div>
+          
             </div>
-            <div class="ag-row"><span class="ag-no">11</span><div class="ag-rowc"><h4>纯本地数据，请定期备份</h4><p>无后端服务器、无账号体系，所有数据仅保存在你自己的设备浏览器中，<strong>不会上传至任何网络</strong>。清除浏览器数据即丢失，请务必定期导出备份，作者无法找回。</p></div></div>
-            <div class="ag-row"><span class="ag-no">12</span><div class="ag-rowc"><h4>导入素材版权自负</h4><p>你自行导入或保存的音乐、图片、表情、字卡等素材，其版权与合法性由你本人负责。</p></div></div>
           </section>
 
-          <section class="ag-sec" id="agSec5">
-            <div class="ag-sec-h">
-              <div class="ag-sec-top"><span class="ag-sec-t">门槛与边界</span></div>
-              <p class="ag-sec-d">不拉踩 · 双向选择</p>
+          <section class="ag-sec is-folded" id="agSec5">
+            <h3 class="ag-sec-h">
+              <button type="button" class="ag-sec-btn" data-ag-sec-fold aria-expanded="false" aria-controls="agSec5Bd">
+                <span class="ag-sec-top"><span class="ag-toc-no" aria-hidden="true">五</span><span class="ag-sec-t">门槛与边界</span><span class="ag-sec-lead" aria-hidden="true"></span><span class="ag-toc-r">第 13–14 条</span><span class="ag-sec-ind" aria-hidden="true"></span></span>
+                <span class="ag-sec-d">不拉踩 · 双向选择</span>
+              </button>
+            </h3>
+            <div class="ag-sec-bd" id="agSec5Bd">
+
+              <div class="ag-row"><span class="ag-no">13</span><div class="ag-rowc"><h4>不与其他同类站点对比拉踩</h4><p>不将本站与其他站点进行<strong>对比与拉踩</strong>——不点名、不比较谁好谁坏、不替别家下结论。聊自己用得顺不顺手即可。</p></div></div>
+              <div class="ag-row"><span class="ag-no">14</span><div class="ag-rowc"><h4>门槛是为了保护正常使用的环境</h4><p>本站是个人维护的免费站点，规则与门槛是为了保护正常使用者的环境，不是为了为难谁。如果你觉得规矩多、嫌麻烦，<strong>双向选择</strong>——说明这里可能不适合自己，不玩也完全可以，无需发帖抱怨，也不需要绕过任何门槛。</p></div></div>
+          
             </div>
-            <div class="ag-row"><span class="ag-no">13</span><div class="ag-rowc"><h4>不与其他同类站点对比拉踩</h4><p>不将本站与其他站点进行<strong>对比与拉踩</strong>——不点名、不比较谁好谁坏、不替别家下结论。聊自己用得顺不顺手即可。</p></div></div>
-            <div class="ag-row"><span class="ag-no">14</span><div class="ag-rowc"><h4>门槛是为了保护正常使用的环境</h4><p>本站是个人维护的免费站点，规则与门槛是为了保护正常使用者的环境，不是为了为难谁。如果你觉得规矩多、嫌麻烦，<strong>双向选择</strong>——说明这里可能不适合自己，不玩也完全可以，无需发帖抱怨，也不需要绕过任何门槛。</p></div></div>
           </section>
 
-          <section class="ag-sec" id="agSec6">
-            <div class="ag-sec-h">
-              <div class="ag-sec-top"><span class="ag-sec-t">出处与条款</span></div>
-              <p class="ag-sec-d">署名与参考 · 条款效力</p>
-            </div>
-            <div class="ag-row"><span class="ag-no">15</span><div class="ag-rowc"><h4>署名 · 设计与参考</h4>
-            <div class="ag-ref">
-              <div class="ag-ref-item"><div class="ag-ref-k">设计与制作</div><div class="ag-ref-v">小红书 @言序（1842523578）· 抖音 @言序（58334080131）。</div></div>
-              <div class="ag-ref-item"><div class="ag-ref-k">原创说明</div><div class="ag-ref-v">本站虽然看起来是个简易字卡，有些功能看起来像大众功能，但其实这个字卡里堆叠的机制非常多。标注了灵感与借鉴的地方是注明来源，核心功能和机制均为我自己的原创，大部分功能也是我灵感做的，心讯和时讯也都是完全原创的功能。做功能时基本不参考其他网站，玩过的网站有参考的，已注明灵感来源。</div></div>
-              <div class="ag-ref-item"><div class="ag-ref-k">前作</div><div class="ag-ref-v">言字卡是作者自己两件前作的续作：7 月做的字卡「星言」、8 月做的字卡「mochi」。以下机制与前作相同（两作同为作者本人作品）：<ul class="ag-ref-list"><li><b class="ag-ref-n">聊天情绪字卡</b>：三级标签链（情绪 → 心意 → 交流意图）<span class="ag-ref-s">来自「星言」</span></li><li><b class="ag-ref-n">逻辑连接词</b>：<span class="ag-ref-s">来自「mochi」</span>，在「系统预设字卡」里有单独一档</li><li><b class="ag-ref-n">聊天内联系人单独撤回某几个字卡</b>：<span class="ag-ref-s">来自「mochi」</span></li><li><b class="ag-ref-n">世界感知里的世界感知时间</b>：<span class="ag-ref-s">来自「mochi」的「此间」与「星言」的联系人顶部栏</span></li><li><b class="ag-ref-n">朋友圈贴纸</b>：<span class="ag-ref-s">来自「mochi」，在动态配图上贴一张贴纸</span></li><li><b class="ag-ref-n">联系人收藏消息</b>：<span class="ag-ref-s">来自「mochi」，联系人按概率把你发出的消息、信件、朋友圈动态收进「TA 的收藏」</span></li><li><b class="ag-ref-n">问问TA</b>：<span class="ag-ref-s">来自「mochi」</span></li><li><b class="ag-ref-n">播放器的邀请听歌与控制歌单</b>：<span class="ag-ref-s">来自「星言」和「mochi」的音乐功能</span></li></ul></div>
-                <p class="ag-ref-note">注：以上是能明确对上的部分，可能还有没写全的；言字卡中仍有功能是在前作基础上的优化。</p>
+          <section class="ag-sec is-folded" id="agSec6">
+            <h3 class="ag-sec-h">
+              <button type="button" class="ag-sec-btn" data-ag-sec-fold aria-expanded="false" aria-controls="agSec6Bd">
+                <span class="ag-sec-top"><span class="ag-toc-no" aria-hidden="true">六</span><span class="ag-sec-t">出处与条款</span><span class="ag-sec-lead" aria-hidden="true"></span><span class="ag-toc-r">第 15–17 条</span><span class="ag-sec-ind" aria-hidden="true"></span></span>
+                <span class="ag-sec-d">署名与参考 · 条款效力</span>
+              </button>
+            </h3>
+            <div class="ag-sec-bd" id="agSec6Bd">
+
+              <div class="ag-row"><span class="ag-no">15</span><div class="ag-rowc"><h4>署名 · 设计与参考</h4>
+              <div class="ag-ref">
+                <div class="ag-ref-item"><div class="ag-ref-k">设计与制作</div><div class="ag-ref-v">小红书 @言序（1842523578）· 抖音 @言序（58334080131）。</div></div>
+                <div class="ag-ref-item"><div class="ag-ref-k">原创说明</div><div class="ag-ref-v">本站虽然看起来是个简易字卡，有些功能看起来像大众功能，但其实这个字卡里堆叠的机制非常多。标注了灵感与借鉴的地方是注明来源，核心功能和机制均为我自己的原创，大部分功能也是我灵感做的，心讯和时讯也都是完全原创的功能。做功能时基本不参考其他网站，玩过的网站有参考的，已注明灵感来源。</div></div>
+                <div class="ag-ref-item"><div class="ag-ref-k">前作</div><div class="ag-ref-v">言字卡是作者自己两件前作的续作：7 月做的字卡「星言」、8 月做的字卡「mochi」。以下机制与前作相同（两作同为作者本人作品）：<ul class="ag-ref-list"><li><b class="ag-ref-n">聊天情绪字卡</b>：三级标签链（情绪 → 心意 → 交流意图）<span class="ag-ref-s">来自「星言」</span></li><li><b class="ag-ref-n">逻辑连接词</b>：<span class="ag-ref-s">来自「mochi」</span>，在「系统预设字卡」里有单独一档</li><li><b class="ag-ref-n">聊天内联系人单独撤回某几个字卡</b>：<span class="ag-ref-s">来自「mochi」</span></li><li><b class="ag-ref-n">世界感知里的世界感知时间</b>：<span class="ag-ref-s">来自「mochi」的「此间」与「星言」的联系人顶部栏</span></li><li><b class="ag-ref-n">朋友圈贴纸</b>：<span class="ag-ref-s">来自「mochi」，在动态配图上贴一张贴纸</span></li><li><b class="ag-ref-n">联系人收藏消息</b>：<span class="ag-ref-s">来自「mochi」，联系人按概率把你发出的消息、信件、朋友圈动态收进「TA 的收藏」</span></li><li><b class="ag-ref-n">问问TA</b>：<span class="ag-ref-s">来自「mochi」</span></li><li><b class="ag-ref-n">播放器的邀请听歌与控制歌单</b>：<span class="ag-ref-s">来自「星言」和「mochi」的音乐功能</span></li></ul></div>
+                  <p class="ag-ref-note">注：以上是能明确对上的部分，可能还有没写全的；言字卡中仍有功能是在前作基础上的优化。</p>
+                </div>
+                <div class="ag-ref-item"><div class="ag-ref-k">灵感</div><div class="ag-ref-v">除随机回复的基础逻辑、基础框架外，灵感来源为 milk 字卡 · 小红书 @milk（2777299956）。</div></div>
+                <div class="ag-ref-item"><div class="ag-ref-k">借鉴</div><div class="ag-ref-v"><ul class="ag-ref-list"><li><b class="ag-ref-n">公用字卡＋专享字卡模式</b>，<span class="ag-ref-s">借鉴自小红书 @默玉（8012400317）</span></li><li><b class="ag-ref-n">需正确回答问卷才能进入使用网站的模式</b>，<span class="ag-ref-s">借鉴自小红书 @小狗咖啡猫（5435843310）</span></li><li><b class="ag-ref-n">「问问TA」的单选题与多选题的选答案机制</b>，<span class="ag-ref-s">借鉴自小红书 @FelixFelicis（9416318007）的「帮我决定」「多人决定」功能</span></li></ul></div></div>
+                <div class="ag-ref-item"><div class="ag-ref-k">网络已有想法</div><div class="ag-ref-v">以下功能源于网络上已有的类似想法，但设计均由我独立完成：<ul class="ag-ref-list"><li><b class="ag-ref-n">情绪字卡这个形式</b>，早期网络上已有人提过（有人建议在聊天中加入情绪字卡以方便交流，小红书 @心汋是颗彩虹多宝糖（9725312970）也提过这个模式）；本站实际使用的机制来自作者前作，见上方「前作」那一条</li><li><b class="ag-ref-n">换头像</b>，灵感来自看到网络上有人提议小手机想要 chat 自己换头像</li></ul></div></div>
               </div>
-              <div class="ag-ref-item"><div class="ag-ref-k">灵感</div><div class="ag-ref-v">除随机回复的基础逻辑、基础框架外，灵感来源为 milk 字卡 · 小红书 @milk（2777299956）。</div></div>
-              <div class="ag-ref-item"><div class="ag-ref-k">借鉴</div><div class="ag-ref-v"><ul class="ag-ref-list"><li><b class="ag-ref-n">公用字卡＋专享字卡模式</b>，<span class="ag-ref-s">借鉴自小红书 @默玉（8012400317）</span></li><li><b class="ag-ref-n">需正确回答问卷才能进入使用网站的模式</b>，<span class="ag-ref-s">借鉴自小红书 @小狗咖啡猫（5435843310）</span></li><li><b class="ag-ref-n">「问问TA」的单选题与多选题的选答案机制</b>，<span class="ag-ref-s">借鉴自小红书 @FelixFelicis（9416318007）的「帮我决定」「多人决定」功能</span></li></ul></div></div>
-              <div class="ag-ref-item"><div class="ag-ref-k">网络已有想法</div><div class="ag-ref-v">以下功能源于网络上已有的类似想法，但设计均由我独立完成：<ul class="ag-ref-list"><li><b class="ag-ref-n">情绪字卡这个形式</b>，早期网络上已有人提过（有人建议在聊天中加入情绪字卡以方便交流，小红书 @心汋是颗彩虹多宝糖（9725312970）也提过这个模式）；本站实际使用的机制来自作者前作，见上方「前作」那一条</li><li><b class="ag-ref-n">换头像</b>，灵感来自看到网络上有人提议小手机想要 chat 自己换头像</li></ul></div></div>
+              </div></div>
+               
+              <div class="ag-row"><span class="ag-no">16</span><div class="ag-rowc"><h4>原版认定 · 本人原作，本人部署</h4>
+                <p>使用网站 <a class="ag-url" href="https://yanxu233.github.io/jinzhierchuanyanzika/" target="_blank" rel="noopener noreferrer">https://yanxu233.github.io/<wbr>jinzhierchuanyanzika/</a></p>
+                <p>GitHub 库 <a class="ag-url" href="https://github.com/yanxu233/jinzhierchuanyanzika" target="_blank" rel="noopener noreferrer">https://github.com/<wbr>yanxu233/<wbr>jinzhierchuanyanzika</a></p>
+                <p>上面两个地址只用于确认原版、自己收藏自用：<strong>禁止二传</strong>（不要分享到公开平台、群聊，也不要转给他人），需要链接请从作者主页获取。</p>
+                <p>除这两个地址（本人原作、本人部署）外，其他非作者本人发布的版本，均是因本作开源、由他人自行二改而产生的二传/二改版，<strong>并非本站原版</strong>，特此说明。</p>
+              </div></div>
+              <div class="ag-row"><span class="ag-no">17</span><div class="ag-rowc"><h4>条款可分割 · 最后更新 2026-10-30</h4><p>本页任何条款被认定全部或部分无效的，不影响其余条款的效力，其余条款继续有效。</p></div></div>
+          
             </div>
-            </div></div>
-             
-            <div class="ag-row"><span class="ag-no">16</span><div class="ag-rowc"><h4>原版认定 · 本人原作，本人部署</h4>
-              <p>使用网站 <a class="ag-url" href="https://yanxu233.github.io/jinzhierchuanyanzika/" target="_blank" rel="noopener noreferrer">https://yanxu233.github.io/<wbr>jinzhierchuanyanzika/</a></p>
-              <p>GitHub 库 <a class="ag-url" href="https://github.com/yanxu233/jinzhierchuanyanzika" target="_blank" rel="noopener noreferrer">https://github.com/<wbr>yanxu233/<wbr>jinzhierchuanyanzika</a></p>
-              <p>上面两个地址只用于确认原版、自己收藏自用：<strong>禁止二传</strong>（不要分享到公开平台、群聊，也不要转给他人），需要链接请从作者主页获取。</p>
-              <p>除这两个地址（本人原作、本人部署）外，其他非作者本人发布的版本，均是因本作开源、由他人自行二改而产生的二传/二改版，<strong>并非本站原版</strong>，特此说明。</p>
-            </div></div>
-            <div class="ag-row"><span class="ag-no">17</span><div class="ag-rowc"><h4>条款可分割 · 最后更新 2026-10-30</h4><p>本页任何条款被认定全部或部分无效的，不影响其余条款的效力，其余条款继续有效。</p></div></div>
           </section>
 
         </div>
@@ -1473,12 +1517,12 @@
             <div class="more-duo">
               <button type="button" class="more-duo-btn" id="moreDataEntry" data-view="data" data-ico="data">
                 <span class="more-duo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.2" ry="3"/><path d="M4.8 6v6c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3V6"/><path d="M4.8 12v6c0 1.7 3.2 3 7.2 3s7.2-1.3 7.2-3v-6"/></svg></span>
-                <span class="more-tx2"><b>数据</b><small>备份 · 存储 · 诊断</small></span>
+                <span class="more-tx2"><b>数据</b><small>备份存储 · 诊断工具</small></span>
               </button>
                
               <button type="button" class="more-duo-btn" id="moreLookEntry" data-view="look" data-ico="look">
                 <span class="more-duo-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="14.5" cy="7.2" r="1"/></svg></span>
-                <span class="more-tx2"><b>外观</b><small>主题颜色 · 背景图 · 卡片玻璃</small></span>
+                <span class="more-tx2"><b>外观</b><small>主题背景 · 卡片玻璃</small></span>
               </button>
             </div>
              
@@ -1486,7 +1530,7 @@
              
             <button type="button" class="more-hub" id="hubEntry" data-view="hub" data-ico="hub">
               <span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.1 7.4 4.5 4.5 4.5v13c2.9 0 5.5.6 7.5 2.1 2-1.5 4.6-2.1 7.5-2.1v-13c-2.9 0-5.5.6-7.5 2.1z"/><path d="M12 6.6v13"/></svg></span>
-              <span class="more-tx2"><b class="more-hub-n">使用大全</b><small>整册目录 · 搜索 · 答疑</small></span>
+              <span class="more-tx2"><b class="more-hub-n">使用大全</b><small>整册目录 · 搜索答疑</small></span>
             </button>
           </div>
         </div>
@@ -3165,11 +3209,11 @@
         <div class="setting-card" data-tab="desk">
           <button type="button" class="mate-jump" id="quoteFramePageBtn"><span class="fold-tx"><span class="fold-ti">引用框美化</span><small class="fold-sum" id="sumQuoteFrame"></small></span></button>
         </div>
-        <div class="setting-card" data-tab="desk">
+        <div class="setting-card" data-tab="desk" id="globalFontCard">
           <button type="button" class="mate-jump" id="globalFontPageBtn"><span class="fold-tx"><span class="fold-ti">全站字体</span><small class="fold-sum" id="sumFont"></small></span></button>
         </div>
         <div class="setting-card" data-tab="desk">
-          <button type="button" class="mate-jump" id="globalLookLibBtn"><span class="fold-tx"><span class="fold-ti">美化库</span><small class="fold-sum" id="sumLookLibG">方案 · 背景图 · 气泡 · 字体 · 引用框 · 贴纸</small></span></button>
+          <button type="button" class="mate-jump" id="globalLookLibBtn"><span class="fold-tx"><span class="fold-ti">美化库</span><small class="fold-sum" id="sumLookLibG">方案 · 背景图 · 气泡 · 引用框 · 贴纸</small></span></button>
         </div>
 
          
@@ -4179,8 +4223,8 @@
         </div>
          
         <div class="setting-card looklib-entry">
-          <button type="button" class="mate-jump" id="mateLookLibBtn"><span class="fold-tx"><span class="fold-ti">美化库</span><small class="fold-sum" id="sumLookLib">方案 · 背景图 · 气泡 · 字体 · 引用框 · 贴纸</small></span></button>
-          <p class="data-note">三本素材库各存多份，点一下就换上：<b>背景图</b>与<b>气泡样式</b>换到这一位 TA，<b>字体样式</b>是全站一份。手写当前这一位的气泡 CSS 在「气泡」那一节，存整套快照在「方案」那一节。</p>
+          <button type="button" class="mate-jump" id="mateLookLibBtn"><span class="fold-tx"><span class="fold-ti">美化库</span><small class="fold-sum" id="sumLookLib">方案 · 背景图 · 气泡 · 引用框 · 贴纸</small></span></button>
+          <p class="data-note">四本素材库各存多份，点一下就换上：<b>背景图</b>、<b>气泡样式</b>、<b>引用框样式</b>与<b>贴纸</b>换到这一位 TA。手写当前这一位的气泡 CSS 在「气泡」那一节，存整套快照在「方案」那一节；<b>全站字体</b>（字体文件 · 字体样式库 · 字体 CSS）单独一页，见上面那行。</p>
         </div>
          
          
@@ -4939,8 +4983,8 @@
       <h2>更新公告</h2>
       <p class="upd-lead">最新一条展开在最上面；之前发过的折在下面，点一下再展开。标了「首次使用必读」的那条，没读完之前不收折。</p>
     </div>
-    <div class="upd-how" id="updHow">
-      <div class="upd-how-hd">怎么更新到最新版</div>
+    <details class="upd-how" id="updHow">
+      <summary class="upd-how-hd"><span>怎么更新到最新版</span><small>6 条</small></summary>
       <ol class="upd-ol">
         <li><b>平时不用手动查版本</b>：只要刷新一次页面（浏览器里的刷新键，或下拉刷新），网站就会自动换成线上最新版；新版下完后页面会自己重开，重开就是新版。</li>
         <li><b>站内有两处会提示</b>：打开时开屏的那一行、以及「更多」页版号下面那一行，都会写明「线上已有新版」还是「线上也是这一版」，点一下就拉新版。</li>
@@ -4949,7 +4993,7 @@
         <li><b>想确认是不是最新</b>：到「更多」页点一下版号下面那一行，它若说「线上也是这一版」，就已经是最新版了。</li>
         <li><b>从主屏图标进来的</b>：这种方式打开的不会自己刷新，旧版会一直留着。从最近任务里把应用划掉，再从主屏点开；开屏那一行若说有新版，点它一下，等下完自动重开。划一次不行就再划一次。</li>
       </ol>
-    </div>
+    </details>
     <div class="upd-list" id="updList"></div>
     <div class="upd-foot mono">言字卡 · 更新公告</div>
   </div>
@@ -6938,9 +6982,9 @@
      
     <div class="setting-card">
       <div class="ap-btnrow" style="margin:0">
-        <button type="button" class="ap-btn pri" id="apcssLibBtn">打开美化库：背景图 · 气泡样式 · 字体样式 · 我的方案</button>
+        <button type="button" class="ap-btn pri" id="apcssLibBtn">打开美化库：背景图 · 气泡样式 · 引用框样式 · 贴纸 · 我的方案</button>
       </div>
-      <p class="data-note">这一页只管<b>当前这一段</b>气泡 CSS。想存多份、随手换（连背景图与全站字体一起），去「美化库」——那里一本一本排好，点哪份就换哪份；「我的方案」也在那边（一套带走三样）。</p>
+      <p class="data-note">这一页只管<b>当前这一段</b>气泡 CSS。想存多份、随手换（连背景图与引用框一起），去「美化库」——那里一本一本排好，点哪份就换哪份；「我的方案」也在那边（一套带走整套外观）。全站字体（字体文件 · 字体样式库 · 字体 CSS）在「更多 → 设置与 AI → 全站字体」。</p>
     </div>
 
      
@@ -7112,6 +7156,8 @@
     <p class="ll-lead" id="looklibLead">这里存着你自己传的样式，点一下就换上；正在用的那一份标着「当前」</p>
 
      
+
+     
     <div class="av-owners ll-who" id="llRandOwners"></div>
 
      
@@ -7132,7 +7178,6 @@
       <button type="button" class="mate-tag on" data-lltab="plan" role="tab">整套方案</button>
       <button type="button" class="mate-tag" data-lltab="bg" role="tab">背景图</button>
       <button type="button" class="mate-tag" data-lltab="bub" role="tab">气泡样式</button>
-      <button type="button" class="mate-tag" data-lltab="font" role="tab">字体样式</button>
       <button type="button" class="mate-tag" data-lltab="quote" role="tab">引用框样式</button>
       <button type="button" class="mate-tag" data-lltab="stk" role="tab">贴纸</button>
       <button type="button" class="mate-tag" data-lltab="rand" role="tab">随机换装</button>
@@ -7197,24 +7242,6 @@
       <div class="ll-edit" id="llBubEditRow" hidden></div>
       <p class="ll-empty" id="llBubEmpty">你还没有存自己的样式。点「添加」选 .css 文件，或者点上面一款作者自带的试试。</p>
       <input type="file" id="llBubInput" accept=".css,text/css" multiple hidden>
-    </div>
-
-    <div class="ll-sec" data-ll-tab="font" hidden>
-      <div class="ll-hd">
-        <span class="ll-t">字体样式<i class="ll-n" id="llFontN"></i><i class="ll-scope">换到全站</i></span>
-        <span class="ll-acts">
-          <button type="button" class="ll-act" id="llFontUpload">添加</button>
-          <button type="button" class="ll-act" id="llFontEdit">管理</button>
-        </span>
-      </div>
-      <p class="ll-tip">点一行＝换掉全站的字体样式，所有会话一起变。字体<b>文件</b>不在这里，在「全站字体」页。</p>
-      <div class="ll-filter">
-        <input type="search" class="ll-q" id="llFontQ" placeholder="搜字体样式的名字" aria-label="搜字体样式">
-      </div>
-      <div class="ap-pv-list" id="llFontList"></div>
-      <div class="ll-edit" id="llFontEditRow" hidden></div>
-      <p class="ll-empty" id="llFontEmpty">还没有样式。点「添加」选 .css 文件。</p>
-      <input type="file" id="llFontInput" accept=".css,text/css" multiple hidden>
     </div>
 
      
@@ -7318,10 +7345,10 @@
     <div class="setting-card fold" data-fold="looklibHelp">
       <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">说明</span><span class="fold-sum">收藏夹 · 系统自带 · 更细的开关</span></span><i class="fold-ar">›</i></button>
       <div class="fold-bd">
-        <p class="data-note"><b>整套方案</b>与五本素材库不是一回事：方案是<b>快照</b>——「聊天设置 → 外观」与「设置 → 外观」里你此刻的全部改动（配色 · 气泡形状/圆角/留白/透明度 · 气泡毛玻璃 · 气泡里的字 · 时间样式与位置 · 系统消息 · 引用与其它文字 · 栏边 · 背景图与压暗/焦点/放大 · 主动小签 · 气泡版式（按这位）· 全站排版与头像形状 · 按钮与栏位颜色 · 卡片通透（毛玻璃/列表磨砂/三根杆）· 卡片圆角 · 光影 · 宽屏适配 · 全站字号 · 桌面壁纸的调法（压暗/提亮/放大/模糊/铺法/铺哪几页）· 气泡 CSS 与八族卡片 CSS · 全站字体 CSS）各存一份，点一套整套回位；字体<b>文件</b>和桌面壁纸的<b>图</b>不在方案里（都是全站一份、几 MB 起，存进每套会把存档撑爆），各套共用。老方案没有登记的那几格＝换上时按「这一套的原样」回出厂，不往回猜你的值。</p>
-        <p class="data-note">五本库是<b>收藏夹</b>，和方案、和你正在用的是<b>三份</b>东西：点一份＝把这一样换上；<b>删掉库里那一份，聊天里正在用的样式不会跟着变</b>（想换回去就点另一份）。同一张图、同一段 CSS 可以给不同的 TA 用：切到那位再点一下。所有东西都跟着备份走，重启、导出再导入都在。</p>
+        <p class="data-note"><b>整套方案</b>与四本素材库不是一回事：方案是<b>快照</b>——「聊天设置 → 外观」与「设置 → 外观」里你此刻的全部改动（配色 · 气泡形状/圆角/留白/透明度 · 气泡毛玻璃 · 气泡里的字 · 时间样式与位置 · 系统消息 · 引用与其它文字 · 栏边 · 背景图与压暗/焦点/放大 · 主动小签 · 气泡版式（按这位）· 全站排版与头像形状 · 按钮与栏位颜色 · 卡片通透（毛玻璃/列表磨砂/三根杆）· 卡片圆角 · 光影 · 宽屏适配 · 全站字号 · 桌面壁纸的调法（压暗/提亮/放大/模糊/铺法/铺哪几页）· 气泡 CSS 与八族卡片 CSS · 全站字体 CSS）各存一份，点一套整套回位；字体<b>文件</b>和桌面壁纸的<b>图</b>不在方案里（都是全站一份、几 MB 起，存进每套会把存档撑爆），各套共用。老方案没有登记的那几格＝换上时按「这一套的原样」回出厂，不往回猜你的值。</p>
+        <p class="data-note">四本库（背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸；<b>字体样式</b>是全站一份，单独住在「全站字体」页）是<b>收藏夹</b>，和方案、和你正在用的是<b>三份</b>东西：点一份＝把这一样换上；<b>删掉库里那一份，聊天里正在用的样式不会跟着变</b>（想换回去就点另一份）。同一张图、同一段 CSS 可以给不同的 TA 用：切到那位再点一下。所有东西都跟着备份走，重启、导出再导入都在。</p>
         <p class="data-note">气泡那本最上面几行是<b>作者自带</b>（液态玻璃那几款），副行写着「内置」：点一下就换上、不占你的配额、删不掉，也不进备份——它们跟着版本走。想照着改：点完去「气泡 CSS」页，编辑器里就是它那段原文。</p>
-        <p class="data-note">更细的开关都在原处：气泡 CSS 页写／改这一位的样式与那几枚卡片开关；「全站字体」页传字体文件、写字体 CSS；背景的压暗、焦点、放大与铺法在 TA 的设置 → 外观 →「聊天背景」那张卡里。库越大开机越慢一点，背景图是里面最贵的一样——建议十几张以内。</p>
+        <p class="data-note">更细的开关都在原处：气泡 CSS 页写／改这一位的样式与那几枚卡片开关；字体文件、字体 CSS 与字体样式库都在「全站字体」页；背景的压暗、焦点、放大与铺法在 TA 的设置 → 外观 →「聊天背景」那张卡里。库越大开机越慢一点，背景图是里面最贵的一样——建议十几张以内。</p>
       </div>
     </div>
   </div>
@@ -7573,10 +7600,29 @@
       <p class="data-note">这一段会跟着「<b>气泡 CSS → 我的方案</b>」走：在那一页点「保存当前为一套」时，它连气泡 CSS 与聊天背景图一起存成一套，换风格一点就回来（字体文件不跟着走，全站仍共用这一份）。</p>
     </div>
 
+     
+    <div class="setting-card">
+      <div class="ll-hd">
+        <span class="ll-t">字体样式<i class="ll-n" id="llFontN"></i><i class="ll-scope">换到全站</i></span>
+        <span class="ll-acts">
+          <button type="button" class="ll-act" id="llFontUpload">添加</button>
+          <button type="button" class="ll-act" id="llFontEdit">管理</button>
+        </span>
+      </div>
+      <p class="ll-tip">点一行＝把全站字体 CSS 换成这一份，所有会话与页面一起变；标「当前」的那一行就是此刻在用的。也可以传 <b>.css</b> 文件存进库，以后一键切换。</p>
+      <div class="ll-filter">
+        <input type="search" class="ll-q" id="llFontQ" placeholder="搜字体样式的名字" aria-label="搜字体样式">
+      </div>
+      <div class="ap-pv-list" id="llFontList"></div>
+      <div class="ll-edit" id="llFontEditRow" hidden></div>
+      <p class="ll-empty" id="llFontEmpty">还没有样式。点「添加」选 .css 文件。</p>
+      <input type="file" id="llFontInput" accept=".css,text/css" multiple hidden>
+    </div>
+
     <div class="setting-card fold" data-fold="fontcssHelp">
       <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">用法说明</span><span class="fold-sum">作用域 · 排序 · 上限</span></span><i class="fold-ar">›</i></button>
       <div class="fold-bd">
-        <p class="data-note">全站一份，对每位 TA 都生效（2026-10-12 定档：不再按人各存一份）。只给某一位 TA 的聊天气泡换字体，去「TA 的设置 → 外观 → 气泡文字」选「气泡字体」；这里管的是设置卡、字卡库、聊天页等所有页面那一层。上传的字体文件与手打的字体 CSS 都跟着备份走；写错不生效也不会弄坏页面，清空即可回头。</p>
+        <p class="data-note">全站一份，对每位 TA 都生效（2026-10-12 定档：不再按人各存一份）。只给某一位 TA 的聊天气泡换字体，去「TA 的设置 → 外观 → 气泡文字」选「气泡字体」；这里管的是设置卡、字卡库、聊天页等所有页面那一层。上传的字体文件、手打的字体 CSS 与字体样式库都跟着备份走；写错不生效也不会弄坏页面，清空即可回头。</p>
       </div>
     </div>
   </div>

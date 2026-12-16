@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.5.7.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.5.7.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.5.7.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.5.7.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.5.7.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.5.7.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.5.7.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.5.7.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.5.7.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.5.7.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.5.7.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.5.7.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.5.7.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.5.7.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.5.7.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.5.7.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.5.7.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.5.7.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.5.7.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.5.7.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe"], "url": "dist/lazy.v34.5.7.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.5.7.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.5.7.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.5.7.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.5.7.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.6.8.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.6.8.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.6.8.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.6.8.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.6.8.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.6.8.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.6.8.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.6.8.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.6.8.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.6.8.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.6.8.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.6.8.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.6.8.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.6.8.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.6.8.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.6.8.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.6.8.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.6.8.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.6.8.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.6.8.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.6.8.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.6.8.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.6.8.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.6.8.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.6.8.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -4669,57 +4669,57 @@ more.remove();
 }
 var FEAT_REGS = [
 { key: 'games', name: '小游戏', chunk: 'games', views: ['games'],
-d: '四款 · 合作 · 对战', side: '更多页与底栏里的小游戏入口一起消失' },
+d: '四款游戏 · 合作对战', side: '更多页与底栏里的小游戏入口一起消失' },
 { key: 'divine', name: '塔罗与牌面图鉴', chunk: 'divine', views: ['divine', 'divinedex'],
-d: '抽牌 · 牌面图鉴', side: '聊天里的抽牌入口与图鉴一起消失' },
+d: '抽牌图鉴 · 塔罗雷诺', side: '聊天里的抽牌入口与图鉴一起消失' },
 { key: 'deal', name: '抽纸牌', chunk: 'deal', views: ['deal'],
-d: '长按发送键抽一张', side: '长按发送键不再出手' },
+d: '长按发送 · 抽张纸牌', side: '长按发送键不再出手' },
 { key: 'moments', name: '朋友圈', chunk: 'moments', views: ['moments'],
-d: '大家的动态 · 按时间收', side: '首页与更多页的动态角标一起消失' },
+d: '动态点赞 · 按时间收', side: '首页与更多页的动态角标一起消失' },
 { key: 'xinxun', name: '心讯', chunk: 'xinxun', views: ['xinxun'],
-d: '一桌字卡 · 你推 TA 按档回', side: '更多页那一行消失' },
+d: '一桌字卡 · 按档回牌', side: '更多页那一行消失' },
 { key: 'shixun', name: '时讯', chunk: 'shixun', views: ['shixun'],
-d: '你发一句 · 24 小时内随机回', side: '更多页那一行与它的角标消失' },
+d: '一天内回 · 随机时刻', side: '更多页那一行与它的角标消失' },
 { key: 'player', name: '播放器', chunk: 'player', views: ['player'],
-d: '曲库 · 歌单 · 小窗', side: '聊天里推歌与一起听一起不见' },
+d: '曲库歌单 · 小窗播放', side: '聊天里推歌与一起听一起不见' },
 { key: 'sleeproom', name: '助眠频道', chunk: 'sleeproom', views: ['sleeproom'],
-d: '白噪音 · 触发音 · 轻语哄睡', side: '更多页那一行消失' },
+d: '白噪触发 · 轻语哄睡', side: '更多页那一行消失' },
 { key: 'stats', name: '聊天统计', chunk: 'stats', views: ['stats'],
-d: '字数 · 条数 · 时段', side: '聊天页与设置里的统计入口消失' },
+d: '字数条数 · 时段统计', side: '聊天页与设置里的统计入口消失' },
 { key: 'letterstats', name: '写信统计', chunk: 'lstats', views: ['letterstats'],
-d: '收寄 · 字数 · 时段', side: '信箱里的统计入口消失' },
+d: '收寄字数 · 时段统计', side: '信箱里的统计入口消失' },
 { key: 'cardfit', name: '字卡适配', chunk: 'cardfit', views: ['cardfit'],
-d: '卡面尺寸与留白', side: '字卡库那一行的入口消失' },
+d: '卡面尺寸 · 留白检测', side: '字卡库那一行的入口消失' },
 { key: 'emoown', name: '自建表情', chunk: 'emoown', views: ['emoown'],
-d: '自己做的表情', side: '聊天表情面板少一档' },
+d: '自己做的 · 表情分组', side: '聊天表情面板少一档' },
 { key: 'couple', name: '情侣空间', chunk: 'couple', views: ['couple'],
-d: '两个人的小空间', side: '更多页那一行消失' },
+d: '双人空间 · 恋爱清单', side: '更多页那一行消失' },
 { key: 'home', name: '情侣小窝', chunk: 'home', views: ['home'],
-d: '共同的那间屋子', side: '更多页那一行消失' },
+d: '共同小屋 · 房间装扮', side: '更多页那一行消失' },
 { key: 'taask', name: 'TA 想问你', chunk: 'taask', views: ['taask'],
-d: '出厂问题 · 公用／专属自建', side: '聊天里 TA 发来的问答卡也不再出现' },
+d: '出厂问题 · 公用专属', side: '聊天里 TA 发来的问答卡也不再出现' },
 { key: 'presetown', name: '其他功能字卡库', chunk: 'presetown', views: ['presetown'],
-d: '其他功能自己填句子 · 和出厂一起抽', side: '系统预设字卡页那枚带路键一起消失' },
+d: '其他字卡 · 自填句子', side: '系统预设字卡页那枚带路键一起消失' },
 { key: 'cjown', name: '世界感知自设池', chunk: '', views: ['cjown'],
-d: '17 池自己填台词 · 和出厂一起抽', side: '世界感知页里那句「自设池」的入口消失（世界感知本身照旧）' },
+d: '自设台词 · 十七个池', side: '世界感知页里那句「自设池」的入口消失（世界感知本身照旧）' },
 { key: 'collect', name: '收藏', chunk: '', views: ['collect'],
-d: '存下的句子 · 信', side: '底栏那一枚与聊天里「收藏」的入口一起消失（已收的句子一条不删）' },
+d: '收藏句子 · 信件回看', side: '底栏那一枚与聊天里「收藏」的入口一起消失（已收的句子一条不删）' },
 { key: 'mailbox', name: '信箱', chunk: '', views: ['mailbox'],
-d: '寄信 · 拆信 · 按联系人分册', side: '底栏候选与聊天里的写信入口一起消失（收到的信一封不丢）' },
+d: '寄信拆信 · 按人成册', side: '底栏候选与聊天里的写信入口一起消失（收到的信一封不丢）' },
 { key: 'calendar', name: '日历', chunk: '', views: ['calendar'],
-d: '心情 · 留言 · 行程事件', side: '聊天里那张「今天的心情」卡与提醒一起停下（备忘 2026-12-12 起独立成一项，收起日历不影响备忘）' },
+d: '心情留言 · 行程提醒', side: '聊天里那张「今天的心情」卡与提醒一起停下（备忘 2026-12-12 起独立成一项，收起日历不影响备忘）' },
 { key: 'memo', name: '备忘', chunk: '', views: ['memo'],
-d: '想到就记 · 倒序排', side: '更多页那格与使用大全那行消失（已记的备忘一条不删）' },
+d: '随手记下 · 倒序排列', side: '更多页那格与使用大全那行消失（已记的备忘一条不删）' },
 { key: 'anniversary', name: '纪念日', chunk: '', views: ['anniversary'],
-d: '倒数日 · 周年 · 月历', side: 'TA 的祝福与预告不再来；首页那行天数照旧（读的是数据，不靠这一页）' },
+d: '倒数周年 · 纪念月历', side: 'TA 的祝福与预告不再来；首页那行天数照旧（读的是数据，不靠这一页）' },
 { key: 'askhist', name: '问问TA 历史', chunk: '', views: ['askhist'],
-d: '按题目搜 · 同一道题再问一次', side: '聊天里「问问TA」面板那枚历史入口一起消失（历史记录一条不删）' },
+d: '按题搜索 · 原题重问', side: '聊天里「问问TA」面板那枚历史入口一起消失（历史记录一条不删）' },
 { key: 'check', name: '检测功能', chunk: '', views: ['check'],
-d: '能不能存 · 能不能说 · 能不能弹', side: '使用大全里「检测」那一档一起消失（问答与目录两档照旧）' },
+d: '逐项体检 · 一键自检', side: '使用大全里「检测」那一档一起消失（问答与目录两档照旧）' },
 { key: 'onboard', name: '新手引导', chunk: '', views: ['onboard'],
-d: '第一次怎么开始 · 三步', side: '重看引导的入口消失' },
+d: '第一次用 · 三步上手', side: '重看引导的入口消失' },
 { key: 'calllog', name: '通话记录', chunk: '', views: ['calllog'],
-d: '这一通说了什么 · 只记在这里', side: '通话结束后「看这一通的记录」一起消失（通话本身照旧可打）' }
+d: '通话内容 · 只记这里', side: '通话结束后「看这一通的记录」一起消失（通话本身照旧可打）' }
 ];
 function _featEsc(s) {
 if (typeof escapeHTML === 'function') return escapeHTML(String(s == null ? '' : s));
@@ -5771,21 +5771,29 @@ if (CE_SKIP_TYPES.indexOf((inp.getAttribute('type') || 'text').toLowerCase()) >=
 return false;
 }
 function ceMultiText(box) {
-var out = '';
-var endNl = function () { return out.slice(-1) === '\n'; };
+var out = '', pendingBreak = false;
+var sep = function () {
+if (pendingBreak && out && out.slice(-1) !== '\n') out += '\n';
+pendingBreak = false;
+};
 (function walk(node) {
 for (var i = 0; i < node.childNodes.length; i++) {
 var n = node.childNodes[i];
-if (n.nodeType === 3) { out += n.nodeValue || ''; continue; }
+if (n.nodeType === 3) {
+var t = n.nodeValue || '';
+if (t) { sep(); out += t; }
+continue;
+}
 if (n.nodeType !== 1) continue;
 var tag = n.tagName;
-if (tag === 'BR') { out += '\n'; continue; }
+if (tag === 'BR') { sep(); out += '\n'; continue; }
 var block = tag === 'DIV' || tag === 'P' || tag === 'LI' || tag === 'PRE' || tag === 'BLOCKQUOTE';
 if (block) {
-if (out && !endNl()) out += '\n';
+sep();
+if (out && out.slice(-1) !== '\n') out += '\n';
 walk(n);
-if (out && !endNl()) out += '\n';
-} else walk(n);
+pendingBreak = true;
+} else { sep(); walk(n); }
 }
 })(box);
 return out;
@@ -7641,6 +7649,26 @@ raw.stickerGroups = [{ name: '我的表情', imgs: raw.stickers.filter(x => type
 }
 if (!Array.isArray(raw.stickerGroups)) raw.stickerGroups = [];
 else raw.stickerGroups = raw.stickerGroups.filter(g => g && typeof g === 'object' && typeof g.name === 'string' && Array.isArray(g.imgs)).map(g => ({ name: g.name, imgs: g.imgs.filter(x => typeof x === 'string' && x) }));
+(function () {
+const groups = raw.stickerGroups;
+if (!Array.isArray(groups) || !groups.some(g => g && g.name === '__recent__')) return;
+const main = groups.find(g => g && g.name === '我的表情');
+if (main && main.name !== '__recent__') {
+raw.stickerGroups = groups.filter(g => {
+if (!g || g.name !== '__recent__') return true;
+(g.imgs || []).forEach(s => { if (!main.imgs.includes(s)) main.imgs.push(s); });
+return false;
+});
+} else {
+groups.forEach(g => {
+if (g && g.name === '__recent__') {
+let nm = '我的表情', i = 2;
+while (groups.some(x => x && x !== g && x.name === nm)) nm = '我的表情 ' + (i++);
+g.name = nm;
+}
+});
+}
+})();
 if (!raw._imgStrCardsMigrated && typeof imageSrcOf === 'function' && typeof isImageCat === 'function') {
 raw._imgStrCardsMigrated = true;
 let _imgStrN = 0;
@@ -7784,6 +7812,11 @@ if (!_multi) raw.activeChat = 'c0';
 if (!Array.isArray(raw.contacts)) raw.contacts = [];
 raw.contacts = raw.contacts.filter(c => c && typeof c === 'object').map(c => ({
 id: String(c.id || ('c' + Date.now().toString(36))), name: String(c.name || '未命名'),
+noPubCards: c.noPubCards ? 1 : undefined,
+noOwnCards: c.noOwnCards ? 1 : undefined,
+cardBookPct: (c.cardBookPct && typeof c.cardBookPct === 'object' && !Array.isArray(c.cardBookPct))
+? { preset: c.cardBookPct.preset, public: c.cardBookPct.public, own: c.cardBookPct.own }
+: undefined,
 fixedName: typeof c.fixedName === 'string' ? c.fixedName : '',
 gender: (c.gender === 'he' || c.gender === 'she') ? c.gender : '',
 avatar: typeof c.avatar === 'string' ? c.avatar : '',
@@ -8843,9 +8876,12 @@ const _plr = raw.player;
 _plr.tracks = _plr.tracks.filter(t => t && typeof t === 'object' && typeof t.id === 'string' && t.id)
 .map(t => ({ id: t.id, name: typeof t.name === 'string' ? t.name : '未命名', artist: typeof t.artist === 'string' ? t.artist : '',
 src: typeof t.src === 'string' ? t.src : '', fid: typeof t.fid === 'string' ? t.fid : '',
+fname: typeof t.fname === 'string' ? t.fname.slice(0, 160) : '',
 mid: typeof t.mid === 'string' ? t.mid : '',
 nid: typeof t.nid === 'string' ? t.nid : '',
 pic: (typeof t.pic === 'string' && t.pic && !plPicDeadHost(t.pic)) ? t.pic : '',
+album: typeof t.album === 'string' ? t.album.slice(0, 120) : '',
+cover: Number(t.cover) === 1 ? 1 : 0,
 lrc: typeof t.lrc === 'string' ? t.lrc.slice(0, 200000) : '',
 fsize: Number.isFinite(Number(t.fsize)) && Number(t.fsize) > 0 ? Math.floor(Number(t.fsize)) : 0,
 vip: Number(t.vip) === 1 ? 1 : Number(t.vip) === 0 ? 0 : -1,
@@ -22532,6 +22568,7 @@ setTimeout(next, 0);
 if (i < cards.length) setTimeout(next, 16);
 }
 const STICKER_LAST_KEY = 'ordinal-sticker-last';
+const ST_RECENT_KEY = '__recent__';
 const POKE_LAST_KEY = 'ordinal-poke-last';
 const STICKER_TEXT_DIRECT_KEY = 'ordinal-sticker-text-direct';
 function _stTextDirectMode() { try { return localStorage.getItem(STICKER_TEXT_DIRECT_KEY) === '1'; } catch (e) { return false; } }
@@ -22680,8 +22717,8 @@ return order.find(t => pick(t).some(g => g.cards.length)) || 'partner';
 }
 function _stMyGroups() {
 const okImg = x => typeof x === 'string' && x && !(typeof imkPtrOf === 'function' && imkPtrOf(x));
-if (_scat === 'sticker') return (data.stickerGroups || []).filter(g => g && Array.isArray(g.imgs)).map(g => ({ key: g.name, label: g.name, cards: g.imgs.slice().filter(okImg), mineImg: true })).filter(g => g.cards.length);
-const arr = data.myText[_scat] || [];
+if (_scat === 'sticker') return (data.stickerGroups || []).filter(g => g && Array.isArray(g.imgs)).map(g => ({ key: g.name, label: g.name, cards: g.imgs.slice().filter(okImg), mineImg: true }));
+const arr = (data.myText && data.myText[_scat]) || [];
 return arr.filter(g => g && Array.isArray(g.items)).map(g => ({ key: g.name, label: g.name, cards: g.items.slice(), mineImg: false }));
 }
 function _stRecentGroup() {
@@ -22689,7 +22726,7 @@ if (_scat !== 'sticker' || !(data.stickerRecent || []).length) return null;
 const okImg = x => typeof x === 'string' && x && !(typeof imkPtrOf === 'function' && imkPtrOf(x));
 const rec = data.stickerRecent.slice(0, 12).filter(okImg);
 if (!rec.length) return null;
-return { key: '__recent__', label: '最近', cards: rec, mineImg: true, recent: true };
+return { key: ST_RECENT_KEY, label: '最近', cards: rec, mineImg: true, recent: true };
 }
 function _stkEmptyHTML(o) {
 o = o || {};
@@ -22969,14 +23006,17 @@ return data.myText[_scat];
 }
 function _stMineGroup(name) {
 const arr = _stMinePool(), f = _stMineField();
-let g = arr.find(x => x && x.name === name);
-if (!g) { g = { name }; g[f] = []; arr.push(g); }
+let nm = String(name || '').trim();
+if (!nm || nm === ST_RECENT_KEY) nm = _stMineIsText() ? ('我的' + _stMineCat()) : '我的表情';
+let g = arr.find(x => x && x.name === nm);
+if (!g) { g = { name: nm }; g[f] = []; arr.push(g); }
 if (!Array.isArray(g[f])) g[f] = [];
 return g;
 }
 function _stMineTextKey(name, i) { return _scat + '\u0001' + name + '\u0001' + i; }
 function _stickerPickFiles() {
 const done = async files => {
+if (!files || !files.length) return;
 const target = _stMineGroup(_sgCur.mine || '我的表情');
 const kf = _stMineField();
 let added = 0, dup = 0, bad = 0;
@@ -22986,7 +23026,10 @@ if (!src) { bad++; continue; }
 if (!target[kf].includes(src)) { target[kf].push(src); added++; }
 else dup++;
 }
-if (added) { _sgCur.mine = target.name; _stickerSaveLast(); save(); renderStickers(); }
+if (added) {
+if (target.name !== _sgCur.mine) { _sBatch = false; _sSel.clear(); }
+_sgCur.mine = target.name; _stickerSaveLast(); save(); renderStickers();
+}
 showToast(added ? `已添加 ${added} ${_stMineUnit()}到「${target.name}」` + (bad ? `，${bad} 张没能读出来` : '')
 : bad ? `有 ${bad} 张没能读出来` + (dup ? `，另有 ${dup} 张已经在「${target.name}」里` : '')
 : `这几张都已经在「${target.name}」里了`);
@@ -23003,10 +23046,12 @@ const cat = _stMineCat();
 window.openModal('添加' + cat, '', v => {
 const str = String(v || '').trim();
 if (!str) { showToast('没写内容，已取消'); return; }
-const target = _stMineGroup(_sgCur.mine || ('我的' + cat));
+const prevName = _sgCur.mine;
+const target = _stMineGroup(prevName || ('我的' + cat));
 const kf = _stMineField();
 if (target[kf].includes(str)) { showToast(`「${target.name}」里已经有这一条了`); return; }
 target[kf].push(str);
+if (target.name !== prevName) { _sBatch = false; _sSel.clear(); }
 _sgCur.mine = target.name; _stickerSaveLast(); save(); renderStickers();
 showToast(`已添加 1 ${_stMineUnit()}到「${target.name}」`);
 });
@@ -23014,13 +23059,21 @@ showToast(`已添加 1 ${_stMineUnit()}到「${target.name}」`);
 function _stickerAddLink() {
 if (typeof window.openModal !== 'function') { showToast('弹窗还没打开，请稍后再试'); return; }
 window.openModal('链接导入表情包', '', v => {
-const urls = String(v || '').split(/[\s,，]+/).map(s => s.trim()).filter(s => /^(https?:\/\/|data:image\/)/i.test(s));
+const rawIn = String(v || '');
+const urls = [];
+const _urlRe = /(?:data:image\/[^\s,，]+,[^\s,，]+|https?:\/\/[^\s,，]+)/gi;
+let _um;
+while ((_um = _urlRe.exec(rawIn))) urls.push(_um[0]);
 if (!urls.length) { showToast('没有可导入的链接（http(s):// 或 data:image 开头）'); return; }
-const target = _stMineGroup(_sgCur.mine || '我的表情');
+const prevName = _sgCur.mine;
+const target = _stMineGroup(prevName || '我的表情');
 const kf = _stMineField();
 let added = 0;
 urls.forEach(u => { if (!target[kf].includes(u)) { target[kf].push(u); added++; } });
-if (added) { _sgCur.mine = target.name; _stickerSaveLast(); save(); renderStickers(); }
+if (added) {
+if (target.name !== prevName) { _sBatch = false; _sSel.clear(); }
+_sgCur.mine = target.name; _stickerSaveLast(); save(); renderStickers();
+}
 showToast(added ? `已导入 ${added} ${_stMineUnit()}到「${target.name}」` : '没有新增（全部重复）');
 });
 }
@@ -23029,8 +23082,11 @@ if (typeof window.openModal !== 'function') return;
 window.openModal('新建' + _stMineCat() + '分组', '', v => {
 const name = String(v || '').trim();
 if (!name) { showToast('请输入分组名'); return; }
+if (name === ST_RECENT_KEY) { showToast('「' + ST_RECENT_KEY + '」是「最近」的保留名，换一个'); return; }
+if (_scat === 'sticker' && name === '最近') { showToast('「最近」是固定分组名，换一个'); return; }
 if (_stMinePool().some(g => g.name === name)) { showToast(`分组「${name}」已存在`); return; }
 _stMinePool().push({ name, [_stMineField()]: [] });
+_sBatch = false; _sSel.clear();
 _sgCur.mine = name; _stickerSaveLast(); save(); renderStickers();
 showToast(`已新建分组「${name}」`);
 });
@@ -23096,6 +23152,8 @@ const inp = row && row.querySelector('.stk-gm-input');
 if (!inp) return;
 const name = String(inp.value || '').trim();
 if (!name) { showToast('分组名不能为空'); try { inp.focus(); } catch (e) {} return; }
+if (name === ST_RECENT_KEY) { showToast('「' + ST_RECENT_KEY + '」是「最近」的保留名，换一个'); try { inp.focus(); } catch (e) {} return; }
+if (name !== oldName && _scat === 'sticker' && name === '最近') { showToast('「最近」是固定分组名，换一个'); try { inp.focus(); } catch (e) {} return; }
 const gs = arr();
 if (gs.some(g => String(g.name || '') === name && String(g.name || '') !== oldName)) { showToast('分组「' + name + '」已存在'); return; }
 if (!oldName) {
@@ -23492,8 +23550,7 @@ if (_stMineIsText()) {
 const g = _stMinePool().find(x => x && x.name === name);
 if (g && Array.isArray(g.items)) g.items.forEach((s, i) => _sSel.add(_stMineTextKey(name, i)));
 } else {
-const g = (data.stickerGroups || []).find(x => x.name === name);
-if (g) g.imgs.forEach((s, i) => _sSel.add(name + '\u0001' + i));
+_stViewCards.forEach((s, i) => _sSel.add(name + '\u0001' + i));
 }
 renderStickers();
 const cnt = $('#stickerBatchCount'); if (cnt) cnt.textContent = `已选 ${_sSel.size} ${unit}`;
@@ -23502,6 +23559,7 @@ const batchDel = $('#stickerBatchDel');
 if (batchDel) batchDel.onclick = () => {
 if (!_sSel.size) { showToast(`先点${_stMineIsText() ? '文字' : '图'}选中`); return; }
 const unit = _stMineUnit();
+let recentRemoved = 0;
 if (_stMineIsText()) {
 _stMinePool().forEach(g => {
 if (!g || !Array.isArray(g.items)) return;
@@ -23509,14 +23567,24 @@ const idxs = [..._sSel].filter(k => k.split('\u0001')[1] === g.name).map(k => Nu
 idxs.forEach(i => { if (i >= 0 && i < g.items.length) g.items.splice(i, 1); });
 });
 } else {
-(data.stickerGroups || []).forEach(g => {
-const idxs = [..._sSel].filter(k => k.startsWith(g.name + '\u0001')).map(k => Number(k.split('\u0001')[1])).sort((a, b) => b - a);
-idxs.forEach(i => g.imgs.splice(i, 1));
-});
+const name = _sgCur.mine;
+const cards = _stViewCards || [];
+const idxs = [..._sSel].map(k => Number(k.split('\u0001')[1])).filter(i => isFinite(i) && i >= 0 && i < cards.length);
+if (name === ST_RECENT_KEY) {
+const drop = new Set(idxs.map(i => cards[i]));
+data.stickerRecent = (data.stickerRecent || []).filter(s => !drop.has(s));
+recentRemoved = drop.size;
+} else {
+const g = (data.stickerGroups || []).find(x => x && x.name === name);
+if (g && Array.isArray(g.imgs)) {
+const drop = new Set(idxs.map(i => cards[i]));
+g.imgs = g.imgs.filter(s => !drop.has(s));
+}
+}
 }
 _sSel.clear(); _sBatch = false;
 save(); renderStickers();
-showToast(`已删除 ${unit === '条' ? '这些文字' : '这些图'}`);
+showToast(recentRemoved ? `已从「最近」移除 ${recentRemoved} 张（分组里的图不受影响）` : `已删除 ${unit === '条' ? '这些文字' : '这些图'}`);
 };
 const batchExit = $('#stickerBatchExit');
 if (batchExit) batchExit.onclick = () => { _sBatch = false; _sSel.clear(); renderStickers(); };
@@ -29629,8 +29697,8 @@ name: '陪伴', sub: 'TA 会主动的', rows: [
 { where: '世界感知 → 此刻卡 · 天气', ico: '<path d="M7 17a4.5 4.5 0 010-9 5.5 5.5 0 0110.6 1.6A3.7 3.7 0 0117 17z"/><path d="M8 21l1-2M12 21l1-2M16 21l1-2"/>', name: '天气感知', desc: '此刻卡里 TA 那边的天气与时段：晴/云/雨/风/雪按那边真天气画，情侣小窝窗景也读这一份。它不单独设开关，随世界感知总闸；关掉世界感知＝这一行也不再有', nav: 'cjian' },
 { where: '世界感知 → 此刻卡 · 多远', ico: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2" opacity=".55"/>', name: '距离感知', desc: '此刻卡里「你离 TA 多远」：出近/中/远几档，读的是模糊感觉不是定位；距离决定方位可判性（越远越常读不到），方位不反推距离。状态暂隐时不显示', nav: 'cjian' },
 { where: '世界感知 → 靠近那一刻', ico: '<path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/><path d="M8.5 11.5h2l1-1.5 1.5 3 1-1.5h2" opacity=".75"/>', name: '体感与触碰', desc: '他停了很久后靠近你那一刻：40% 读一次体感（身体那几档，词在【TA心里话·体感的话】）；感知命中时约 4% 触发一次触碰，动作词住在【TA心里话·触感】。随「靠近感知」总闸，不另设开关', nav: 'cjian' },
-{ where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>', name: '世界感知设置', desc: '「更多 → 设置与 AI → 世界感知设置」那一页：TA 那边的时间（按联系人各记）∶ 感知卡四档（关/少/适中/勤）＋「现在发一张」∶ 状态暂隐 ∶ TA 开口时状态可能变 ∶ 自设池入口。这一页只调读数与开口，不替 TA 编内容', nav: '#cjset', more: { o: 39, tool: true, d: '时间 · 状态暂隐 · 感知卡' } },
-{ where: '更多 → 设置与 AI', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9.5h7M7 13h4"/><path d="M16.5 12.5l2.5 2.5-2.5 2.5" opacity=".55"/>', name: '开屏连接留言', desc: '打开网站停在开屏公告时抽不抽：总闸关＝不抽牌、不播放抽卡动画、也不发送连接留言；「抽字卡」与「抽塔罗牌 / 雷诺曼」可单独关，只剩一类。这一页只调开关，聊天里已有的记录一条不动', nav: '#connectdraw', more: { o: 40, tool: true, d: '开屏抽不抽 · 字卡 / 塔罗·雷诺曼' } },
+{ where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>', name: '世界感知设置', desc: '「更多 → 设置与 AI → 世界感知设置」那一页：TA 那边的时间（按联系人各记）∶ 感知卡四档（关/少/适中/勤）＋「现在发一张」∶ 状态暂隐 ∶ TA 开口时状态可能变 ∶ 自设池入口。这一页只调读数与开口，不替 TA 编内容', nav: '#cjset', more: { o: 39, tool: true, d: '时间状态 · 感知卡档' } },
+{ where: '更多 → 设置与 AI', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9.5h7M7 13h4"/><path d="M16.5 12.5l2.5 2.5-2.5 2.5" opacity=".55"/>', name: '开屏连接留言', desc: '打开网站停在开屏公告时抽不抽：总闸关＝不抽牌、不播放抽卡动画、也不发送连接留言；「抽字卡」与「抽塔罗牌 / 雷诺曼」可单独关，只剩一类。这一页只调开关，聊天里已有的记录一条不动', nav: '#connectdraw', more: { o: 40, tool: true, d: '开屏抽卡 · 字卡塔罗' } },
 { where: '世界感知 → 方位卡', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l1.8 5.2 5.2 1.8-5.2 1.8L12 19.5l-1.8-5.2L5 12.5l5.2-1.8z"/><path d="M12 9.5v5M9.5 12h5"/>', name: '方位感知', desc: '世界感知页的罗盘卡：八方向＋身边＋读不到，读的是「模糊感觉」不是定位；距离越远越常读不到。与距离档只单向联动（距离决定方位可判性，方位不反推距离）；按「感知方位」当场重掷一次，平时走 15 分钟线', nav: 'cjian' },
 { where: '头像昵称 → 印象簿', ico: '<path d="M4 5h16v11H9l-5 4z"/><circle cx="12" cy="10" r="2.2"/><path d="M12 12.2v1.6"/>', name: 'TA 的印象', desc: '头像昵称页里 TA 的那本印象簿：你换一次头像或昵称，TA 会攒一句自己的看法；攒够后按概率在聊天里说出口，那句带「印象」小签。每人一本、按头像内容与昵称分开记，群聊不记；池子在【TA心里话 · 印象】。换一次到底留不留下这条印象＝TA 的设置 → 形象 →「TA 的印象」那格概率（按人一份，出厂 50%，填 0 ＝从不记也从不提）', nav: 'avatarlib' },
 { where: '世界感知 → 右上设置', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><path d="M12 3v1M21 12h-1M12 21v-1M3 12h1" opacity=".55"/>', name: '时间感知', desc: 'TA 那边的时间：此刻几点、哪一段天、日期星期，以及按时辰说出口的那句「时辰的话」。关掉＝这一位的世界感知时间卡只留一张「已关闭」说明、顶栏那枚「TA那边 HH:MM」、速览小框那行的时间与时段、TA 按时辰开口的那条线一并停；天气与其余读数不受影响（重开即原样回来）。按联系人各记各的：这一行改的是当前聊天这一位，开关本体在「更多 → 更多 → 设置与 AI → 世界感知设置」→「TA 那边的时间」（那里点开就是页面里选中的那一位）', sw: () => (typeof cjTimeOnOf === 'function' ? cjTimeOnOf(data.activeChat) : (data.cjian || {}).timeOn !== false), set: v => (typeof cjSetTimeOn === 'function' ? cjSetTimeOn(v, data.activeChat) : (data.cjian.timeOn = v)) },
@@ -29711,14 +29779,14 @@ name: '字卡', sub: '你说的那些话', rows: [
 { where: '底部导航 · 字卡 → 其他功能', ico: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/>', name: '其他功能字卡库', desc: '给「系统预设字卡」里除聊天情绪、世界感知以外的 17 个功能自己补句子：收藏夹 ∶ 信箱 ∶ 头像昵称 ∶ 里程碑 ∶ 听歌 ∶ 日历 ∶ 纪念日 ∶ 游戏 ∶ 通话 ∶ 占卜 ∶ 问问TA ∶ 朋友圈 ∶ 拍一拍 ∶ 情侣小窝 ∶ 情侣空间 ∶ 助眠 ∶ 回话。出厂预置组一个字不动，你填的句子并进该组一起抽（按档取词的组选一档落），整组只用你的也行；那两本已有独立页，不在这里重复', nav: 'presetown', more: { o: 20.5, d: '其他功能自己填句子 · 和出厂一起抽' }, moreHide: true },
 { where: '字卡库 ⋯ → 适应度', ico: '<path d="M4.5 6.5h9M4.5 12h7M4.5 17.5h5"/><path d="m14.5 15.5 2.2 2.2 4.3-5"/>', name: '字卡适应度', desc: '照这一本卡摇一遍：难 ∶ 中 ∶ 易，和 TA 抽出来会说什么', nav: 'cardfit' },
 { where: '字卡库 ⋯ → 整理字卡', ico: '<path d="M4 6h10M4 11h7M4 16h5"/><path d="m13 17 2.2 2.2L20 14"/>', name: '整理字卡', desc: '字卡库 ⋯ → 整理字卡，只动【主字卡】里你自己建的组，九大分类与别人的专属不碰：① 重复与相近——全本地、零请求，按「完全相同 ∶ 短句被长句包含 ∶ 用词高度重合」三档找出来，默认一张都不删，你勾哪张删哪张；② 重新分组——AI 把散乱组名归并、给未分组找家（专属绝不跨人）；③ TA 想要什么——先本地算 TA 真用过哪些组，再带人设读一份只读报告。三段都默认勾上、动手前二次确认，字卡一变自动重扫', nav: 'cardtidy' },
-{ where: '字卡库顶栏「帮写」', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h6M7 13h4"/><path d="M15.5 10.5l3-3a1.4 1.4 0 012 2l-3 3-2.5.5.5-2.5z"/>', name: '帮写字卡', desc: '接你自己的 OpenAI 兼容 ∶ MiniMax 文本接口（中转站能一行一个自定义请求头；选 MiniMax 可以直接用「设置 → AI」里那把 Key），能存十二套接口方案（存／换／覆盖／删）、拉模型名单、检测连通与鉴权、记用量；按全站那份世界观 ＋ 这一位的人设帮写卡，写卡自动带这一位真用过的口吻样本（最多 8 条），设定空着就只从最近对话归纳。两个时机各自开关：TA 说完一轮后（出厂开 8%）∶ 我发完字卡后（出厂关 4%）。出厂先审后发＝草稿先给你改、改完才算发出去，那条带「帮写」签、长按还能再改；每张卡能改字、掷「TA的满意度」1~10；「并排比一比」最多 4 版、跨版勾选一起存库；「最近写过」30 批；也可以自动存进【专属字卡 → 帮写字卡】并自动分组，或在字卡库里自己打开帮写字卡提要求（不满意就纠正要求再写一轮）。同一套接口还管【占卜解读】——设定在占卜页底部「AI 解读 · 设定」，占卜牌面点「查看完整解析」让 AI 读一手（不自动跑）。辅助功能——字卡传讯与 TA 的回复不靠任何 AI，关掉页头那枚「使用帮写字卡」后不会自动发请求（接口与 Key 都留着）', nav: 'bangxie', more: { o: 36, tool: true, d: 'AI 帮写字卡 · 接口 · 用量' } },
+{ where: '字卡库顶栏「帮写」', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h6M7 13h4"/><path d="M15.5 10.5l3-3a1.4 1.4 0 012 2l-3 3-2.5.5.5-2.5z"/>', name: '帮写字卡', desc: '接你自己的 OpenAI 兼容 ∶ MiniMax 文本接口（中转站能一行一个自定义请求头；选 MiniMax 可以直接用「设置 → AI」里那把 Key），能存十二套接口方案（存／换／覆盖／删）、拉模型名单、检测连通与鉴权、记用量；按全站那份世界观 ＋ 这一位的人设帮写卡，写卡自动带这一位真用过的口吻样本（最多 8 条），设定空着就只从最近对话归纳。两个时机各自开关：TA 说完一轮后（出厂开 8%）∶ 我发完字卡后（出厂关 4%）。出厂先审后发＝草稿先给你改、改完才算发出去，那条带「帮写」签、长按还能再改；每张卡能改字、掷「TA的满意度」1~10；「并排比一比」最多 4 版、跨版勾选一起存库；「最近写过」30 批；也可以自动存进【专属字卡 → 帮写字卡】并自动分组，或在字卡库里自己打开帮写字卡提要求（不满意就纠正要求再写一轮）。同一套接口还管【占卜解读】——设定在占卜页底部「AI 解读 · 设定」，占卜牌面点「查看完整解析」让 AI 读一手（不自动跑）。辅助功能——字卡传讯与 TA 的回复不靠任何 AI，关掉页头那枚「使用帮写字卡」后不会自动发请求（接口与 Key 都留着）', nav: 'bangxie', more: { o: 36, tool: true, d: '智能帮写 · 接口用量' } },
 { where: '设置 → AI', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 9h8M8 13h5"/><path d="M16 15.5h3"/>', name: 'AI 接口', desc: '设置 → AI——全站 AI 功能都收在这一格：接口·帮写 ∶ 占卜 AI 解读 ∶ 助眠频道 ∶ MiniMax 语音。接你自己的 OpenAI 兼容 ∶ MiniMax 文本接口（中转站可一行一个自定义请求头；MiniMax 也能直接借语音那把 Key）。可以存十二套接口方案（存／换／覆盖／删）、拉模型名单、检测连通与鉴权、记用量；帮写字卡与占卜解读共用这一份，两枚使用开关各自管自己那一面，关掉后不会自动发请求。辅助功能——聊天本身是字卡随机传讯，不接 AI 照常使用 ∶ 接口「厂家快选」十四家（Kimi ∶ 硅基流动 ∶ 混元 ∶ Grok ∶ Groq ∶ OpenRouter ∶ OpenCode Go ∶ Gemini 兼容口…）＝选一家自动填好地址与模型名；帮写报 401 时也会说清这一发带的是哪一份 Key', nav: 'bangxie' },
-{ where: '更多 → 设置与 AI', ico: '<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>', name: '用量与余额', desc: '更多 → 设置与 AI 的独立页（2026-12-12 从「设置 → AI」搬出来）：卡头一行写共发过几次请求 ∶ 用了多少字 ∶ 最近一发是什么时候（进页半小时内自己查一次，查过了不重发）；点开是细账——发数 ∶ 输入 ∶ 输出 ∶ 合计四格读数，套餐余额带进度条，按用途 ∶ 用过的模型 ∶ 按天三张表每行带占比细条；单独配过接口的那位花销另立一张表，不混进全站账。范围近 7 天 ∶ 近 30 天 ∶ 本月 ∶ 全部四档，按时间 ∶ 按花费两种排法（按花费是从全部明细里挑，不是只在最近几十条里挑）；一段纯文本或 CSV 能复制带走，「用量清零」也挪到了这张卡里（按一下再确认，不会手滑清掉）', nav: 'bxusage', more: { o: 37, tool: true, d: '发了多少次 · tokens · 余额' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>', name: '用量与余额', desc: '更多 → 设置与 AI 的独立页（2026-12-12 从「设置 → AI」搬出来）：卡头一行写共发过几次请求 ∶ 用了多少字 ∶ 最近一发是什么时候（进页半小时内自己查一次，查过了不重发）；点开是细账——发数 ∶ 输入 ∶ 输出 ∶ 合计四格读数，套餐余额带进度条，按用途 ∶ 用过的模型 ∶ 按天三张表每行带占比细条；单独配过接口的那位花销另立一张表，不混进全站账。范围近 7 天 ∶ 近 30 天 ∶ 本月 ∶ 全部四档，按时间 ∶ 按花费两种排法（按花费是从全部明细里挑，不是只在最近几十条里挑）；一段纯文本或 CSV 能复制带走，「用量清零」也挪到了这张卡里（按一下再确认，不会手滑清掉）', nav: 'bxusage', more: { o: 37, tool: true, d: '请求用量 · 余额细账' } },
 ]
 },
 {
 name: '玩法', sub: '一起玩的', rows: [
-{ where: '更多 → 音乐', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', name: '音乐', desc: '曲库全站一份；听歌默认和当前会话那位一起听（想一个人听可自己结束，之后不再自动绑回来），TA 能不能陪你听、曲终替你做哪几件事，这些权限按人各一套（没单独调过的人共用「默认」那一套）。「发现」那一格底下另有一节随机推送＝掷一个曲风词去公开接口搜一批、从这批里完全随机挑一首收进曲库并开播（不用登录；推过的 24 首内不重推；曲终自动续推出厂开，默认由当前会话那位按概率出手，也可切系统随机／TA 接管）——喜欢的风格 ∶ 屏蔽风格 ∶ 屏蔽歌曲 ∶ 谁来推（系统随机 ∶ TA 按概率出手 ∶ TA 接管动你的歌单）∶ 点名要哪首都写在同一节里', nav: 'player', more: { o: 6, d: '曲库 · 权限按人各一套' } },
+{ where: '更多 → 音乐', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', name: '音乐', desc: '曲库全站一份；听歌默认和当前会话那位一起听（想一个人听可自己结束，之后不再自动绑回来），TA 能不能陪你听、曲终替你做哪几件事，这些权限按人各一套（没单独调过的人共用「默认」那一套）。「发现」那一格底下另有一节随机推送＝掷一个曲风词去公开接口搜一批、从这批里完全随机挑一首收进曲库并开播（不用登录；推过的 24 首内不重推；曲终自动续推出厂开，默认由当前会话那位按概率出手，也可切系统随机／TA 接管）——喜欢的风格 ∶ 屏蔽风格 ∶ 屏蔽歌曲 ∶ 谁来推（系统随机 ∶ TA 按概率出手 ∶ TA 接管动你的歌单）∶ 点名要哪首都写在同一节里', nav: 'player', more: { o: 6, d: '曲库歌单 · 权限按人' } },
 { where: '播放器 → 整屏', ico: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>', name: '整屏播放页', desc: '播放器整屏页：封面/进度/播放键，底排六枚（曲库 ∶ 模式 ∶ 队列 ∶ 定时 ∶ 音量 ∶ 重播）；盖在别的页上，左「收回」只能回来源页。「曲库」那枚＝收整屏并落到播放器曲库那一格；悬浮歌词开着时这一面也浮小框', nav: 'player' },
 { where: '播放器整屏 → 歌词', ico: '<path d="M4 5h16M4 10h11M4 15h8M4 20h6"/><path d="M17 14v6M15 18h4"/>', name: '播放器歌词', desc: '整屏播放页的歌词：逐句高亮跟着唱，点一句跳到那句；有译文时译文压在下一行。悬浮小框那两排词也带译文，点正在念的气泡能跳下一句；没有歌词的曲子只显示进度不硬编词', nav: 'player' },
 { where: '播放器整屏 · 邀人听', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M15 3.5c.4 1.4 1.4 2.4 2.8 2.8-1.4.4-2.4 1.4-2.8 2.8-.4-1.4-1.4-2.4-2.8-2.8 1.4-.4 2.4-1.4 2.8-2.8z"/>', name: '一起听', desc: '播放器整屏页那枚「邀人一起听」：带这一首或不限歌两种；TA 6~15 秒答一声，说「等一会儿」会在 40~80 秒后再回。默认和当前会话那位一起听，换歌不会退出，唯一出口是整屏页那行「结束一起听」；TA 也可能自己推一首来邀你（推来的卡由你自己按）。他能不能陪你听在播放器设置 →「TA 的权限」按人各一套', nav: 'player' },
@@ -29733,7 +29801,7 @@ name: '玩法', sub: '一起玩的', rows: [
 { where: '播放器 → 收藏', ico: '<path d="M12 20s-6.5-4-8-7.5A4.6 4.6 0 0112 7a4.6 4.6 0 018 5.5C18.5 16 12 20 12 20z"/>', name: '播放器收藏', desc: '播放器第四档「收藏」：我的与 TA 的各一本，点一下收藏/取消；同一页能看 TA 替你收过哪些歌，与聊天里「一起听」卡共用这份收藏状态', nav: 'player' },
 { where: '播放器 → 记录', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M7.5 3.5 9 5M16.5 3.5 15 5"/>', name: '播放器记录', desc: '播放器第五档「记录」：听过哪些歌、什么时候听、跟谁一起听；按人筛、能清空。聊天统计 → 听歌那一节读的是同一本账', nav: 'player' },
 { where: '放着歌就会掷', ico: '<path d="M9 11l-6 6v3h3l6-6"/><path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4z"/>', name: '摘一句', desc: 'TA 从你正在听的这首里摘一两句递进聊天（带译文）——他只有库里的字卡，词不够用，歌是第二个词库。没词的曲子、或者他只想让你听那一段，就摘「这一段」：卡上只有一段时间，没有一个字的正文（情绪字卡照挂）。只要你开始放歌就会掷（不用先邀 TA 一起听；没有一起听的人时，说话的是你最近打开的那位）。一首歌最多一次，两张之间至少隔 12 分钟；出厂一首掷 60%。他邀你听某首时还可能紧跟一张这首的摘句（「我邀你听这首，就是因为这句」）。卡底下的情绪词与「这句说谁／这句本意」跟普通消息一样能问；要调概率去「播放器页右上角那枚滑杆图标」（＝播放器设置，屏上没有文字）→ 顶部选「默认」或某一位 → 往下滚到「摘一句」那一节（就两格：一首掷百分之几 ∶ 一张卡最多几句）。这个功能与有没有登录网易云无关（歌词与译文都是公开接口，不用登录也能取到）', sw: () => data.lyricOn !== false, set: v => { data.lyricOn = v === true; save(); if (typeof renderHubPage === 'function') renderHubPage(); } },
-{ where: '更多 → 助眠频道', ico: '<path d="M15.14 11.42A5.81 5.81 0 0 1 8.98 5.26a5.81 5.81 0 1 0 6.16 6.16z"/><path d="M16.6 14.4h4.9l-4.9 4.9h4.9"/>', name: '助眠频道', desc: '白噪音与触发音的电台，七十八个音色全部现场合成、不占存储（背景音 29 ∶ 触发音 49）；开播前请一位 TA 进来哄睡，TA 可能答应、稍后自己进来或今晚不来，也会用自己的音色轻声说话（要接 MiniMax）；背景音、触发音、轻语各一根音量杆，每层单独混音（拉到哪格响度就等距到哪格，不再前一格听着没什么变化；响度补偿能加一到两档，手机外放多一档穿透），还有空间环绕与右上角的【轻语】库（声场出厂就是「摊开」＝立体，背景音也跟着摊，外放觉得高频发空仍能切回正中）；「雷雨」这件按件调轻过——雨底更轻、雨滴更疏、雷声更少也更远，别的音色与总音量没动；开播第一下约 45 秒从轻到重渐入，不会一上来满档砸下来；哄睡倒计时最后两分钟总音量缓降、到点自己下播。开播就有画面：凑齐整套场景时是一幅整景插画，没凑齐时按此刻在响的那一层挑天气粒子（雨丝 ∶ 火星 ∶ 雪 ∶ 波光 ∶ 浮尘 ∶ 光带 ∶ 呼吸），触发音隔一会儿响一下时还会亮一点；系统开了「减弱动态效果」就自动降级，不晃眼。页面是时讯同族无头像聊天形制：TA 用了什么道具、换了什么背景音、轻语说了什么，都一条条落在消息流里，每层带实时秒表。开播之后人可以走，声音留着陪你睡；挂着「播多久」那档倒计时时，设置里与小框长按菜单还各有一枚「再听 10 分钟」把倒计时往后推十分钟。睡着以后可以让它自己收工（30／60 分钟两档，出厂整夜不收）；要是明早还挂着叫醒，只收声音、闹钟照响', nav: 'sleeproom', more: { o: 7, d: '白噪音 · 触发音 · 轻语哄睡' } },
+{ where: '更多 → 助眠频道', ico: '<path d="M15.14 11.42A5.81 5.81 0 0 1 8.98 5.26a5.81 5.81 0 1 0 6.16 6.16z"/><path d="M16.6 14.4h4.9l-4.9 4.9h4.9"/>', name: '助眠频道', desc: '白噪音与触发音的电台，七十八个音色全部现场合成、不占存储（背景音 29 ∶ 触发音 49）；开播前请一位 TA 进来哄睡，TA 可能答应、稍后自己进来或今晚不来，也会用自己的音色轻声说话（要接 MiniMax）；背景音、触发音、轻语各一根音量杆，每层单独混音（拉到哪格响度就等距到哪格，不再前一格听着没什么变化；响度补偿能加一到两档，手机外放多一档穿透），还有空间环绕与右上角的【轻语】库（声场出厂就是「摊开」＝立体，背景音也跟着摊，外放觉得高频发空仍能切回正中）；「雷雨」这件按件调轻过——雨底更轻、雨滴更疏、雷声更少也更远，别的音色与总音量没动；开播第一下约 45 秒从轻到重渐入，不会一上来满档砸下来；哄睡倒计时最后两分钟总音量缓降、到点自己下播。开播就有画面：凑齐整套场景时是一幅整景插画，没凑齐时按此刻在响的那一层挑天气粒子（雨丝 ∶ 火星 ∶ 雪 ∶ 波光 ∶ 浮尘 ∶ 光带 ∶ 呼吸），触发音隔一会儿响一下时还会亮一点；系统开了「减弱动态效果」就自动降级，不晃眼。页面是时讯同族无头像聊天形制：TA 用了什么道具、换了什么背景音、轻语说了什么，都一条条落在消息流里，每层带实时秒表。开播之后人可以走，声音留着陪你睡；挂着「播多久」那档倒计时时，设置里与小框长按菜单还各有一枚「再听 10 分钟」把倒计时往后推十分钟。睡着以后可以让它自己收工（30／60 分钟两档，出厂整夜不收）；要是明早还挂着叫醒，只收声音、闹钟照响', nav: 'sleeproom', more: { o: 7, d: '白噪触发 · 轻语哄睡' } },
 { where: '助眠 → 顶部轻语库', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8.5h6M7 12h4"/><path d="M15 11.5v5M13 14h4"/>', name: '轻语库', desc: '助眠频道那一档「轻语」：每条生成过的轻语自动落账，能试听、点播、批量下载、禁用或删除；点播一句时也从这里取。轻语走 MiniMax，没接就只放背景音', nav: 'sleeproom' },
 { where: '助眠 → 设置 → 声音', ico: '<path d="M4 14v-3a8 8 0 1116 0v3"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/><path d="M8 20h8" opacity=".55"/>', name: '助眠混音', desc: '助眠频道那几层声音各一根音量杆：背景音 ∶ 触发音 ∶ 轻语各自混音（拉到哪格就等距到哪格），响度补偿可加一到两档；还有空间环绕（出厂「摊开」＝立体，外放发空可切回正中）。所有音色现场合成、不占存储', nav: 'sleeproom' },
 { where: '助眠 → ⋯ → 声音库', ico: '<path d="M4 14v-3a8 8 0 0116 0v3"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/><path d="M10 20h4" opacity=".55"/>', name: '助眠声音库', desc: '助眠频道右上 ⋯ →「声音库」一档：背景音与触发音两列格子（共 78 件），点一下试听、长按＝不让它进随机；轻语另有自己的一档。顶上有搜索框，按名字与描述筛格子（整组都被筛空时连组头一起收，词只活在这一页）。所有音色现场合成、不占存储', nav: 'sleeproom' },
@@ -29743,13 +29811,13 @@ name: '玩法', sub: '一起玩的', rows: [
 { where: '助眠 → 设置 → 直播 → 叫醒', ico: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 4.5 3.5 6M19 4.5 20.5 6"/>', name: '助眠叫醒', desc: '到点先是一段鸟鸣缓起（二百秒才到满），没人按就静音隔 5 分钟再叫一轮，能设最多叫几轮（出厂三轮，叫满才收工）；消息流底与悬浮小框长按菜单里都有「我醒了」（当场收）与「再睡 5 分钟」（延后一轮）。设置里也写明了：频道得开着才会叫（锁屏可以），想让它到点自己开播就把「到点催睡」的自动开播打开——不做关了页面还会响的假闹钟。叫醒收工后落一张小结卡：这一觉多长 ∶ 几分钟睡着 ∶ 中途醒过几次 ∶ 谁陪的，三枚「很好／还行／没睡好」点一下写进日历当天的心情（那天已经记过就不覆盖，只把卡标成已答）', nav: 'sleeproom' },
 { where: '助眠 → 设置 → 直播 → 睡眠记录', ico: '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9.5h8M8 13h6"/><path d="M8 16.5h4"/>', name: '助眠睡眠记录', desc: '最近几场每行写这一场「几分钟睡着 · 中途醒过几次」，顶上补近 7 天的平均入睡与平均夜醒（只算真记到入睡时刻的场次，老场次不编数）；默认露三场，点一下展开全部（上限一百二十场）。每场同时记着当时在响的几层与各自音量，所以场景行那枚「上次那套」能一键铺回上一场真听的那一套', nav: 'sleeproom' },
 { where: '助眠 → 场景那一行', ico: '<rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/><path d="M5.5 9h3M15.5 9h3"/>', name: '助眠场景', desc: '内置场景之外能自存一套（哪几层在响、各多大声）：换场前 6 秒内点「撤销换场」铺回原来那套（撤销这一下不再另记一份快照）；自存场景长按能改名；场景行那枚「上次那套」读的是上一场真听过的组合，不用自己记得调过什么', nav: 'sleeproom' },
-{ where: '更多 → 心讯', ico: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4"/><path d="M12 16.3C9.4 14.4 7 12.5 7 10.3a2.6 2.6 0 0 1 5-1.05 2.6 2.6 0 0 1 5 1.05c0 2.2-2.4 4.1-5 6Z"/>', name: '心讯', desc: '两个人只用字卡说话：你推几张，TA 按你设的回牌档递回（一人一句或随机张数）；翻开才读到，一场收成卡册一页。正常聊天那一页叫「传讯」，这一页叫「心讯」', nav: 'xinxun', more: { o: 3, d: '一桌字卡 · 你推，TA 按档回' } },
+{ where: '更多 → 心讯', ico: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4"/><path d="M12 16.3C9.4 14.4 7 12.5 7 10.3a2.6 2.6 0 0 1 5-1.05 2.6 2.6 0 0 1 5 1.05c0 2.2-2.4 4.1-5 6Z"/>', name: '心讯', desc: '两个人只用字卡说话：你推几张，TA 按你设的回牌档递回（一人一句或随机张数）；翻开才读到，一场收成卡册一页。正常聊天那一页叫「传讯」，这一页叫「心讯」', nav: 'xinxun', more: { o: 3, d: '一桌字卡 · 按档回牌' } },
 { where: '心讯页右上 · 三枚点', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8.5h6M7 12h4"/><circle cx="16.5" cy="14.5" r="2.5"/>', name: '心讯设置', desc: '心讯页右上那三枚点：一屏一档五格——模式（一人一句 ∶ 随机张数）∶ 回牌 ∶ 显示 ∶ 背景 ∶ 牌面，另有「来源」四枚开关（字卡库 ∶ 占卜牌面 ∶ 聊天情绪 ∶ 逻辑连接词）。设置只改心讯这一面，聊天页一个字不动', nav: 'xinxun' },
 { where: '心讯设置 → 牌面', ico: '<rect x="4" y="3" width="12" height="17" rx="2"/><rect x="10" y="7" width="10" height="14" rx="2" opacity=".55"/><path d="M7 7.5h6M7 11h4"/>', name: '心讯牌面', desc: '心讯设置 → 牌面：卡底色 ∶ 透出背景一根杆（卡面按比例变半透明、背后这一页的壁纸透上来）∶ 圆角。整场只改牌面，不动心讯背景与气泡', nav: 'xinxun' },
 { where: '心讯设置 → 美化', ico: '<path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/><circle cx="20" cy="18" r="1.4"/>', name: '心讯时间轴', desc: '心讯「美化」里的时间轴开关：开＝牌桌与卡册显示日期条与秒级时刻，关＝只收起显示、记录照旧（重开即回来）。落 data.xinxun.timeline，出厂开', nav: 'xinxun' },
 { where: '心讯主屏那条抽屉', ico: '<rect x="3" y="4" width="18" height="7" rx="2"/><path d="M3 15h13"/><path d="M19 13l2 2-2 2"/><path d="M7 19h6" opacity=".55"/>', name: '心讯字卡抽屉', desc: '心讯主屏那条「字卡抽屉」：点左边展开半屏（搜索＋推牌，收法四路：收起/遮罩/Esc/推完即收），点右边「完整抽屉」开全屏；抽屉里能混进占卜牌面、聊天情绪、逻辑连接词（由「来源」四枚开关决定能不能互发）', nav: 'xinxun' },
 { where: '心讯 → 设置 → 显示', ico: '<rect x="3" y="6" width="8" height="12" rx="2"/><rect x="13" y="6" width="8" height="12" rx="2" opacity=".55"/><path d="M9.5 12h5M11 10l2 2-2 2M13 10l-2 2 2 2" opacity=".75"/>', name: '心讯左右对调', desc: '心讯设置「显示」那一档的「左右对调」：出厂你在左、TA 在右；打开＝TA 在左、你在右，牌桌与卡册一起换边。只改这一页的摆法，不动聊天页与记录', nav: 'xinxun' },
-{ where: '更多 → 时讯', ico: '<path d="M4.6 3.6h14.8M4.6 20.4h14.8M7.1 3.6v2.4c0 2.7 2.2 4.2 4.9 5.6 2.7 1.4 4.9 2.9 4.9 5.6v3.2M16.9 3.6v2.4c0 2.7-2.2 4.2-4.9 5.6-2.7 1.4-4.9 2.9-4.9 5.6v3.2"/>', name: '时讯', desc: '另一本慢一点的聊天：你发一句它必回，但不是立刻——回话和它自己开口一样，都在 1 秒~24 小时里随便挑一个时刻到（这一格只给人看、不可调）。一次回几条 ∶ 一条几张字卡是两组区间，都能调（页头「设置」整屏、四档一屏一档：外观 ∶ 回话 ∶ 主动发讯 ∶ 记录）；TA 自己开口那一侧出厂开着，自带另一组区间（条数 1~3 ∶ 字卡 1~5）。屏上收到的每一条前面挂来源标 [回复] ∶ [主动]。和聊天共用字卡库，但记录与外观各是一本：底色出厂三套（素白 ∶ 雾灰 ∶ 米纸）＋八套一键配色（雪松／墨兰／豆沙／青瓷／暮粉／燕麦／石板／夜阑）＋自定义四处取色（页底 ∶ TA 那侧 ∶ 我这侧 ∶ 字色）＋三档圆角（锐／柔／圆），面板顶上一帧吸顶活预览；气泡里的字色按对比度自动取，没有气泡 CSS、没有背景图；这一本的记录不设上限，导出 ∶ 导入 ∶ 搜索 ∶ 清空都在「记录」那一档。TA 自己开口那一侧还有一枚**全站总闸**：设置 → 通知 → 时讯（关掉＝所有 TA 都不再主动发时讯，你发一句它照常回；想只关某一位仍在这一页的主动发讯档）。', nav: 'shixun', more: { o: 2, d: '你发一句，24 小时内随机回', b: 'tileSxDot' } },
+{ where: '更多 → 时讯', ico: '<path d="M4.6 3.6h14.8M4.6 20.4h14.8M7.1 3.6v2.4c0 2.7 2.2 4.2 4.9 5.6 2.7 1.4 4.9 2.9 4.9 5.6v3.2M16.9 3.6v2.4c0 2.7-2.2 4.2-4.9 5.6-2.7 1.4-4.9 2.9-4.9 5.6v3.2"/>', name: '时讯', desc: '另一本慢一点的聊天：你发一句它必回，但不是立刻——回话和它自己开口一样，都在 1 秒~24 小时里随便挑一个时刻到（这一格只给人看、不可调）。一次回几条 ∶ 一条几张字卡是两组区间，都能调（页头「设置」整屏、四档一屏一档：外观 ∶ 回话 ∶ 主动发讯 ∶ 记录）；TA 自己开口那一侧出厂开着，自带另一组区间（条数 1~3 ∶ 字卡 1~5）。屏上收到的每一条前面挂来源标 [回复] ∶ [主动]。和聊天共用字卡库，但记录与外观各是一本：底色出厂三套（素白 ∶ 雾灰 ∶ 米纸）＋八套一键配色（雪松／墨兰／豆沙／青瓷／暮粉／燕麦／石板／夜阑）＋自定义四处取色（页底 ∶ TA 那侧 ∶ 我这侧 ∶ 字色）＋三档圆角（锐／柔／圆），面板顶上一帧吸顶活预览；气泡里的字色按对比度自动取，没有气泡 CSS、没有背景图；这一本的记录不设上限，导出 ∶ 导入 ∶ 搜索 ∶ 清空都在「记录」那一档。TA 自己开口那一侧还有一枚**全站总闸**：设置 → 通知 → 时讯（关掉＝所有 TA 都不再主动发时讯，你发一句它照常回；想只关某一位仍在这一页的主动发讯档）。', nav: 'shixun', more: { o: 2, d: '一天内回 · 随机时刻', b: 'tileSxDot' } },
 { where: '时讯页右上 · 三枚点', ico: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3 9h18"/><path d="M7.5 13h3M13.5 13h3M7.5 16.5h3"/>', name: '时讯设置', desc: '时讯页右上那三枚点：四档一屏一档——外观（纸笺/气泡摆法 ＋ 三套素色 ＋ 八套一键配色 ＋ 四处取色 ＋ 三档圆角，顶上一帧活预览）∶ 回话（一次回几条 ∶ 一条几张卡 ∶ 到点区间只读 ∶ 拼接随机标点）∶ 主动发讯（总开关 ＋ 条数/字卡两组区间）∶ 记录（存了多少条 ∶ 导出/导入/搜索/清空）。记录与外观各是一本，不进聊天；全站「联系人可以主动发时讯」在 设置 → 通知 → 时讯', nav: 'shixun' },
 { where: '时讯页右上 → 设置 → 外观', ico: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18"/><path d="M7 13h4M7 16.5h7"/>', name: '时讯外观', desc: '时讯的外观一档：纸笺/气泡摆法 ∶ 素白 · 雾灰 · 米纸三套素色 ∶ 雪松/墨兰/豆沙/青瓷/暮粉/燕麦/石板/夜阑八套一键配色 ∶ 页底/TA 那侧/我这侧/字色四处取色 ∶ 锐/柔/圆三档圆角，面板顶上一帧吸顶活预览。气泡形制写死，没有气泡 CSS、没有背景图', nav: 'shixun' },
 { where: '时讯页右上 → 设置 → 主动发讯', ico: '<path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 14v6M14 17h6"/>', name: '时讯主动发讯', desc: '时讯「主动发讯」那一档：TA 自己开口的总开关（出厂开）＋一次发几条/一条几张字卡两组区间（出厂 1~3 ∶ 1~5）；回话时刻固定 1 秒~24 小时随机、只给人看不可调。全站范围的「联系人可以主动发时讯」在 设置 → 通知 → 时讯', nav: 'shixun' },
@@ -29763,10 +29831,10 @@ name: '玩法', sub: '一起玩的', rows: [
 { where: '问问TA 面板 → 设置 → 文字题回复', ico: '<rect x="4" y="3" width="10" height="15" rx="1.8"/><path d="M7 7h4M7 10h3"/><rect x="12" y="7" width="9" height="13" rx="1.8" opacity=".55"/>', name: '文字题回复张数', desc: '文字题 TA 用几张字卡作答：1~8 张的区间两格（出厂 1~5），池子不够大时上下限按池子夹；改完下一道题就生效。与「回答时间」同在面板设置视图里', nav: '#askset' },
 { where: '问问TA 面板 → 设置 → 禁用问 TA', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/><path d="M8.5 9.5h.01M15.5 14.5h.01" opacity=".55"/>', name: '禁用问 TA', desc: 'TA 偶尔生气，一段时间不让你问：发送提问那一刻先掷「静心」、没中再掷这一签（一道题最多中一签）。命中＝1~15 分钟随机禁用，期间打不开问问TA、聊天里落一条系统消息，到点自动恢复；禁令按联系人各记各的，A 生气不影响 B。总闸＋概率在 问问TA 面板右上齿轮 → 设置 →「禁用问 TA」（出厂开 · 10%），关掉＝TA 再也不会禁你。禁用期想进去：长按聊天输入栏旁那枚问问TA图标＝强制打开（清掉这一位的禁令）', nav: '#askset' },
 { where: '问问TA 面板 → 设置 → 静心提示', ico: '<path d="M12 3a6 6 0 00-3.5 10.9c.6.5.9 1.2.9 2V17h5.2v-1.1c0-.8.3-1.5.9-2A6 6 0 0012 3z"/><path d="M9.5 20.5h5"/><path d="M10 8.5c.5-1 1.2-1.5 2-1.5"/>', name: '静心提示', desc: '发送提问那一刻先掷的轻签：命中时 TA 说「还需静心再试一次」，题不出卡、留在面板里（字与选项原样），稍后再发即可——它不比「禁用问 TA」更重，一道题最多中一签。开关＋概率在 问问TA 面板右上齿轮 → 设置 →「静心提示」（出厂开 · 20%），关掉＝这一签不掷', nav: '#askset' },
-{ where: '更多 → 游戏中心', ico: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v3M5.5 12h3"/><path d="M15.5 11h.01M18.5 13h.01"/>', name: '游戏中心', desc: '合成 · 2048 · 星星 · 连连看（屏上那一排 tab 就是这四款），TA 立挑战分等你破', nav: 'games', more: { o: 14, d: '四款 · 合作 · 对战' } },
+{ where: '更多 → 游戏中心', ico: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v3M5.5 12h3"/><path d="M15.5 11h.01M18.5 13h.01"/>', name: '游戏中心', desc: '合成 · 2048 · 星星 · 连连看（屏上那一排 tab 就是这四款），TA 立挑战分等你破', nav: 'games', more: { o: 14, d: '四款游戏 · 合作对战' } },
 { where: '设置 → 音效', ico: '<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/><path d="M4 4l16 16" opacity=".35"/>', name: '游戏音效', desc: '设置 → 声音 → 游戏音效：游戏中出声总开关 ＋ 音量 ＋「试听三声」；只在有结果的一刻响（合上了/消掉了/推倒了/这一局结束），滑动点选不出声。这一格只记在这台设备上，不随备份走；消息与来电那三种提示音按人各一份，是另一件事', nav: '#sound' },
 { where: '长按发送键 500ms', ico: '<rect x="3.5" y="5" width="9" height="13" rx="1.6"/><path d="M6 8.5h4M6 11.5h4M6 14.5h2.5"/><rect x="14" y="8" width="7" height="10" rx="1.6" opacity=".5"/>', name: '抽一张 · 递牌', desc: '入口＝聊天输入栏那枚发送键（输入框空着时按住 500 毫秒；这是它的出厂去处，也能在【长按快捷方式】里换成别的或关掉）＝从他那一叠字卡里抽牌，一把最多八张。半屏＝面板盖在聊天上半截、默认让 TA 抽：他抽完这一轮直接发进聊天，每轮一条，发完钮变「再抽一轮」（面板开着时他不打字回话）。全屏（半屏左上那枚「全屏」）＝整页牌桌＋「这一场」：抽到的牌 ∶ 在场里打的字都只记在这一场，按「结束并发送」才整场按顺序落进聊天。TA 也有一条自己的钟：每轮开口后按人小概率（出厂 6% ∶ 1~2 张）自己递一张进来，那一格在 TA 的设置 → 回话 → 抽牌 里那张「TA 抽字卡」 ∶ 半屏与全屏顶上都有一枚字卡抽屉钮：就地换成本视图第二屏，能搜字卡、按分类 chips 翻找、多选几张直接发进聊天，卡头写「我发送的牌」；上次用半屏还是全屏记在本机，下回进来还是那一档', nav: 'deal' },
-{ where: '更多 → 占卜', ico: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4"/><path d="M12 6.3c.5 3.3 2.4 5.2 5.7 5.7-3.3.5-5.2 2.4-5.7 5.7-.5-3.3-2.4-5.2-5.7-5.7 3.3-.5 5.2-2.4 5.7-5.7Z"/>', name: '占卜', desc: '两副牌（雷诺曼四十张 · 不分正逆 ∶ 塔罗七十八张 · 分正逆）共用一套牌阵：一张 ∷ 三张 ∷ 五张 ∷ 自由（最多十张，自己按「抽够了」收）。谁来抽两档：我来抽 ∶ 让 TA 抽（他抽的那一手直接落进你们那个聊天）；自己抽那一手也可以按页上「抽完发到聊天」发走，不发就只在这一页与历史里读、TA 不知道你占过。每一张报六格——核心信息（这张牌说的那件事）∶ 情绪状态（它带的那股情绪）∶ 感情里 ∶ 关系与亲密 ∶ 像这样的人 ∶ 落到做事上（两副牌一样厚），末尾把这一把并起来合读一句「TA 在表达什么」：先数情绪分布（雷诺曼数偏暖∶中性偏冷三档  塔罗数正位∶逆位），再按写死的规则挑出定调那一张，用它的核心信息与情绪状态收口。塔罗分正逆位（逆位＝那一格图转 180°＋牌名下写逆位 ∷ 核心信息改读它自己那一面），雷诺曼每张恒正位。按「开始抽牌」先演一遍交错洗牌——那一摞只演不抽，三拍收齐那一刻直接摊成牌桌（20 张牌背），点哪张翻哪张进上面那一排；抽够那一张先在「已抽」那一排站半秒再收桌 ∷ 中途「不抽了」或刷新都不会保存下来。整页解析底下还能让 AI 读一手（总闸 ∶ 读法 ∶ 这一位的人设都在本页末尾「AI 解读 · 设定」那枚收拢块里；接口在【帮写字卡 → 接口】配，不自动跑）；一张一张的释义在【牌面图鉴】', nav: 'divine', more: { o: 4, d: '两副牌 · 一张到自由抽' } },
+{ where: '更多 → 占卜', ico: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4"/><path d="M12 6.3c.5 3.3 2.4 5.2 5.7 5.7-3.3.5-5.2 2.4-5.7 5.7-.5-3.3-2.4-5.2-5.7-5.7 3.3-.5 5.2-2.4 5.7-5.7Z"/>', name: '占卜', desc: '两副牌（雷诺曼四十张 · 不分正逆 ∶ 塔罗七十八张 · 分正逆）共用一套牌阵：一张 ∷ 三张 ∷ 五张 ∷ 自由（最多十张，自己按「抽够了」收）。谁来抽两档：我来抽 ∶ 让 TA 抽（他抽的那一手直接落进你们那个聊天）；自己抽那一手也可以按页上「抽完发到聊天」发走，不发就只在这一页与历史里读、TA 不知道你占过。每一张报六格——核心信息（这张牌说的那件事）∶ 情绪状态（它带的那股情绪）∶ 感情里 ∶ 关系与亲密 ∶ 像这样的人 ∶ 落到做事上（两副牌一样厚），末尾把这一把并起来合读一句「TA 在表达什么」：先数情绪分布（雷诺曼数偏暖∶中性偏冷三档  塔罗数正位∶逆位），再按写死的规则挑出定调那一张，用它的核心信息与情绪状态收口。塔罗分正逆位（逆位＝那一格图转 180°＋牌名下写逆位 ∷ 核心信息改读它自己那一面），雷诺曼每张恒正位。按「开始抽牌」先演一遍交错洗牌——那一摞只演不抽，三拍收齐那一刻直接摊成牌桌（20 张牌背），点哪张翻哪张进上面那一排；抽够那一张先在「已抽」那一排站半秒再收桌 ∷ 中途「不抽了」或刷新都不会保存下来。整页解析底下还能让 AI 读一手（总闸 ∶ 读法 ∶ 这一位的人设都在本页末尾「AI 解读 · 设定」那枚收拢块里；接口在【帮写字卡 → 接口】配，不自动跑）；一张一张的释义在【牌面图鉴】', nav: 'divine', more: { o: 4, d: '塔罗雷诺 · 自由抽牌' } },
 { where: '占卜页整页解析底', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '把抽到的牌交给模型读成人话：解析页底部那块「AI 解读」按一下才发请求（不自动跑，TA 主动发来的牌也一样），能选读法、纠错重读（字数不再设上限，写多长由内容定），一卦留四版可以翻；接口、世界观与每位人设住在占卜页底部「AI 解读 · 设定」，人设按 TA 各写一份。接口在【帮写字卡 → 接口】配，不接照常用牌面释义', nav: 'divine' },
 { where: '占卜页下方', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/><path d="M6.5 5l1.5 1.5M17.5 5 16 6.5"/>', name: '占卜历史', desc: '占卜页下方那一格历史：一手一行（时间 · 牌副抽法 · 问句 · 缩略牌 · 牌名），点一下铺整页解析；按今天/月份分段，可折起。没抽完的那一把不落历史', nav: 'divine' },
 { where: 'TA 的设置 → 回话 → 抽牌', ico: '<rect x="4" y="3" width="10" height="15" rx="1.8"/><path d="M7 7h4M7 10h3"/><rect x="12" y="7" width="9" height="13" rx="1.8" opacity=".55"/><path d="M15.5 11h2"/>', name: 'TA 发牌面', desc: 'TA 自己抽一张牌发给你，用来补一句说不清的话：开关、用哪副（塔罗/雷诺曼/两种都有）、抽几张（一张/三张/五张/自由，可随机混合）按人一份。默认关，开了才掷', nav: 'mate' },
@@ -29776,28 +29844,28 @@ name: '玩法', sub: '一起玩的', rows: [
 },
 {
 name: '记录', sub: '都留着', rows: [
-{ where: '底部导航 → 收藏', ico: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/>', name: '收藏', desc: '聊天 ∶ 信 ∶ 朋友圈都能收；TA 也会收藏你的话，一次翻出好几条时收成一张「TA 的收藏 · 共 N 条」。收藏页顶上四路筛：页签 ∶ 分类 ∶ 联系人 ∶ 查找——换哪一路，已勾的那几条都跟着收进这一屏。长按一张删、右上多选后批量删或「发送」到某一位的聊天；删成之后（连「整本清空」）都浮一条带「撤销」的条，六秒内按下去按原位置插回，删完当场退出多选', nav: 'collect', more: { o: 11, d: '存下的句子 · 信', i: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/>' } },
+{ where: '底部导航 → 收藏', ico: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/>', name: '收藏', desc: '聊天 ∶ 信 ∶ 朋友圈都能收；TA 也会收藏你的话，一次翻出好几条时收成一张「TA 的收藏 · 共 N 条」。收藏页顶上四路筛：页签 ∶ 分类 ∶ 联系人 ∶ 查找——换哪一路，已勾的那几条都跟着收进这一屏。长按一张删、右上多选后批量删或「发送」到某一位的聊天；删成之后（连「整本清空」）都浮一条带「撤销」的条，六秒内按下去按原位置插回，删完当场退出多选', nav: 'collect', more: { o: 11, d: '句子信件 · 随时回看', i: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/>' } },
 { where: '收藏页右上 · 齿轮', ico: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/><circle cx="17" cy="6.5" r="2.2"/>', name: '收藏设置', desc: '收藏页右上那枚齿轮：TA 自动收藏的概率（聊天/信箱/朋友圈各一枚）＋「把收藏发回聊天」的概率，全站默认在这里；按人可调的那四格在 TA 的设置 → 主动 → 收藏。收藏页右上另有两枚：多选发送 ∶ 在这一页搜', nav: 'collect' },
-{ where: '更多 → 信箱', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M5 17.5l4.5-4M19 17.5l-4.5-4"/>', name: '信箱', desc: '写信寄信收信；寄出一封到手一封，按联系人各一册', nav: 'mailbox', badge: () => (data.receivedLetters || []).filter(m => !m.read).length, more: { o: 8, d: '寄信 · 拆信 · 按联系人分册', b: 'tileMailDot' } },
+{ where: '更多 → 信箱', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M5 17.5l4.5-4M19 17.5l-4.5-4"/>', name: '信箱', desc: '写信寄信收信；寄出一封到手一封，按联系人各一册', nav: 'mailbox', badge: () => (data.receivedLetters || []).filter(m => !m.read).length, more: { o: 8, d: '寄信拆信 · 按人成册', b: 'tileMailDot' } },
 { where: '信箱页 · 写一封信', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M8 17.5l3-3M16 17.5l-3-3"/>', name: '写信', desc: '信箱页那枚「写一封信」：整页写信，能存草稿、信里夹图（相册图与表情包都算，最多 9 张）、挑信纸与字体；寄出＝当场到手一封（不用等快递）。收信人按联系人分册', nav: 'mailbox' },
 { where: '写信页 → 存草稿', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13h6M9 17h4"/>', name: '信件草稿', desc: '写一半的信按册存草稿（写给谁就存在谁名下，不串册）；信箱页顶上会列出有草稿的那几本，点一行接着写。草稿不存图，关页即弃；寄出即清。草稿保存是输入时节流写的，不是每敲一个字落一次盘', nav: 'mailbox' },
 { where: '读信页底下', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M14 17l-4 2v-4"/>', name: '回一封信', desc: '读信页底下那枚「回一封信」：先把 TA 信里的那句话引出来，再写你的回信；寄出仍走同一套写信页与同一本册子。TA 的回信另有一档（信箱页「TA 的回信」）', nav: 'mailbox' },
 { where: '信箱页右上 · 三枚点', ico: '<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>', name: '信箱设置', desc: '信箱页右上那三枚点，按人一份：TA 写信时夹几张图（最少/最多两张数区间，0＝不夹）∶ 回信概率与最快多久回 ∶ 回信时的标点与写英文两枚开关 ∶ 信里可以放的颜文字/emoji 那一排。信箱页还有「写信统计」的入口', nav: 'mailbox' },
-{ where: '更多 → 朋友圈', ico: '<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>', name: '朋友圈', desc: '大家按各自的发圈节奏冒一条动态；你也能发，他们会来点赞评论', nav: 'moments', badge: () => (typeof momentsUnreadTotal === 'function' ? momentsUnreadTotal() : 0)  , more: { o: 9, d: '大家的动态 · 按时间收', b: 'tileMomentDot' } },
+{ where: '更多 → 朋友圈', ico: '<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>', name: '朋友圈', desc: '大家按各自的发圈节奏冒一条动态；你也能发，他们会来点赞评论', nav: 'moments', badge: () => (typeof momentsUnreadTotal === 'function' ? momentsUnreadTotal() : 0)  , more: { o: 9, d: '动态点赞 · 按时间收', b: 'tileMomentDot' } },
 { where: '朋友圈顶栏最右', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="12" cy="10" r="2.2"/><path d="M8.5 16a3.5 3.5 0 017 0"/><path d="M17.5 8.5h.01M18.5 12h.01"/>', name: '发朋友圈', desc: '朋友圈页右下那枚：发文字／图（三宫格），动态按时间收；点一条能点赞、评论、删自己的。每位 TA 按自己的发圈节奏冒动态，你也能发；未读看「更多」那一行的红点', nav: 'moments' },
 { where: '朋友圈顶栏最左', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/><path d="M7 5l-1.5 1.5M17 5l1.5 1.5"/>', name: '朋友圈按时间看', desc: '朋友圈顶栏最左那枚钟：按年/月/日筛着看旧动态，一屏一段；与首页那条按时间收的流共用同一本账。每一段先只画头几条，往下滑自动接着画，段尾也有「显示更早的 N 条」——一千条的人翻到头几条不用等整段画完', nav: 'moments' },
 { where: '点开一条动态', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6"/><path d="M19.5 14l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>', name: '朋友圈点赞与评论', desc: '点开一条动态：底下那排能点赞、写评论；TA 也会来赞你、评你，互动记在「朋友圈提醒」那本簿里。评论是贴底面板，自己的评论能删', nav: 'moments' },
 { where: '朋友圈顶栏 · 铃铛', ico: '<path d="M12 4.1a5.7 5.7 0 00-5.7 5.7v3.3l-1.4 2.9c-.3.6.1 1.3.8 1.3h12.6c.7 0 1.1-.7.8-1.3l-1.4-2.9V9.8A5.7 5.7 0 0012 4.1z"/><path d="M10.1 19.4a2.2 2.2 0 003.8 0"/>', name: '朋友圈提醒', desc: '朋友圈页右上那枚铃铛：互动提醒簿——谁赞了你、谁评论了你，整枚可点，点一条直达那条动态并闪一下；未读在钮上挂红点。按时间看是右边那枚钟，设置与发布各在自己的钮上', nav: 'moments' },
 { where: '点封面那张大图', ico: '<rect x="3" y="4" width="18" height="10" rx="2"/><path d="M3 9l5-3 4 3 4-3 5 3"/><path d="M7 17.5h10"/>', name: '朋友圈封面', desc: '朋友圈页顶部那张封面：点它换图（「轻触更换封面」就是入口）；两档——完整（不裁切、两边垫灰）∶ 铺满（裁切、可按住上下拖位置）；换过头会多一枚「恢复默认封面」。手机与宽屏同一张', nav: 'moments' },
 { where: '朋友圈顶栏 · 滑杆', ico: '<circle cx="12" cy="12" r="3"/><path d="M4 7.5h4M16 7.5h4M4 16.5h7M17 16.5h3"/><circle cx="13.5" cy="7.5" r="2.1"/><circle cx="14.5" cy="16.5" r="2.1"/>', name: '朋友圈设置', desc: '朋友圈页右上那枚滑杆：按人一份——这一位 TA 的发圈节奏、点赞与评论的概率、TA 收藏你动态的概率、这一页的头像形状与昵称；「互动提醒」另有单独一页。发布与封面各在自己的钮上', nav: 'moments' },
-{ where: '更多 → 日历', ico: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M7.5 2.5v4M16.5 2.5v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17.5h.01M12 17.5h.01"/>', name: '日历', desc: '每天第一次打开 TA 的聊天，TA 会把今天的心情和一句留言送进聊天（那张卡点一下跳到日历这一天）——这里按日子收好；也能记你自己的心情、留言，和行程、事件（备忘 2026-12-12 起独立成「备忘」页）。行程与事件到点会来提醒：前台横幅 ∶ 系统通知两枚开关 ＋ 提醒哪几位 ＋「TA 的记性」概率（出厂 80%，没中＝这一条今天TA 忘了、不补；备忘不参与；某一条挂了铃铛＝当天必定提醒），都在页头右上那枚设置钮里；那一格「记一笔」是同一张整表＝时间三档（不设／时刻／时段）· 提醒三档（概率／必定／不提醒）· 全部或指定联系人 · 前台横幅与系统通知各一枚。页顶有一排 12 枚月份直达，月历左右滑动也能翻月。格子里那位形状的点是记号：TA∶我 的心情用 emoji，行程＝实点 ∶ 备忘＝空心点 ∶ 事件＝短横 ∶ 纪念日＝菱形；页底一行月度小结数的是天数', nav: 'calendar', more: { o: 10, d: '心情 · 留言 · 行程备忘事件' } },
+{ where: '更多 → 日历', ico: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M7.5 2.5v4M16.5 2.5v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17.5h.01M12 17.5h.01"/>', name: '日历', desc: '每天第一次打开 TA 的聊天，TA 会把今天的心情和一句留言送进聊天（那张卡点一下跳到日历这一天）——这里按日子收好；也能记你自己的心情、留言，和行程、事件（备忘 2026-12-12 起独立成「备忘」页）。行程与事件到点会来提醒：前台横幅 ∶ 系统通知两枚开关 ＋ 提醒哪几位 ＋「TA 的记性」概率（出厂 80%，没中＝这一条今天TA 忘了、不补；备忘不参与；某一条挂了铃铛＝当天必定提醒），都在页头右上那枚设置钮里；那一格「记一笔」是同一张整表＝时间三档（不设／时刻／时段）· 提醒三档（概率／必定／不提醒）· 全部或指定联系人 · 前台横幅与系统通知各一枚。页顶有一排 12 枚月份直达，月历左右滑动也能翻月。格子里那位形状的点是记号：TA∶我 的心情用 emoji，行程＝实点 ∶ 备忘＝空心点 ∶ 事件＝短横 ∶ 纪念日＝菱形；页底一行月度小结数的是天数', nav: 'calendar', more: { o: 10, d: '心情留言 · 行程提醒' } },
 { where: '日历页头 · 三点', ico: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3 9h18"/><circle cx="12" cy="14.5" r="1.2"/><path d="M12 11.5v2M12 16v1.5" opacity=".55"/>', name: '日历设置', desc: '日历页头右上那枚三点：每张卡上挂几张字卡 ∶ 挂 emoji 的概率 ∶ 挂颜文字的概率，底下有一帧真画手的活预览。只影响日历里 TA 的留言卡，不影响聊天', nav: 'calendar' },
 { where: '每天第一次打开聊天', ico: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3 9h18"/><path d="M8 13h8M8 16.5h5"/>', name: '日历留言', desc: '每天第一次打开这一位 TA 的聊天，TA 会把今天的心情和一句留言做成「日历留言」卡送进聊天；卡上挂几张字卡、挂不挂 emoji／颜文字由日历设置那三格定。点那张卡跳到日历这一天，日历页按日子把留言收好', nav: 'calendar' },
 { where: '日历 → 选中一天 → 记一笔', ico: '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M15.5 16.5l1.5 1.5 3-3.5"/>', name: '记一笔', desc: '日历里那格「记一笔」：一笔可以是行程或事件（备忘 2026-12-12 起独立成「更多 → 备忘」页），另可单独写当天的心情/留言；时间三档（不设 ∶ 时刻 ∶ 时段）、提醒三档（按概率 ∶ 必定 ∶ 不提醒）、挂给全部或指定联系人。新建与改写共用同一张整表，不另开一页；日历页只留一行入口', nav: 'calendar' },
 { where: '日历页头 → 设置 → 到点提醒', ico: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 4.5 3.5 6M19 4.5 20.5 6"/>', name: '到点提醒', desc: '行程与事件到点会来提醒：前台横幅（页面可见时挂一条）与系统通知（切后台也弹）两枚开关；「TA 的记性」概率（出厂 80%，没中＝这一条今天 TA 忘了、不补；备忘不参与）；提醒哪几位联系人在同一节里选。某一条挂了铃铛＝当天必定提醒', nav: 'calendar' },
 { where: '日历页底', ico: '<path d="M4 19V5M4 19h16"/><path d="M8 16v-5M13 16V8M18 16v-3"/>', name: '月度小结', desc: '日历页底那行月度小结：数这个月记了几天、心情几笔、行程/事件各几条（备忘 2026-12-12 起独立成「备忘」页，不再在日历里）；点一下能翻到上个月。数的是真记下的那几笔，不编没记过的日子', nav: 'calendar' },
-{ where: '更多 → 备忘', ico: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 16h5"/>', name: '备忘', desc: '一句话随手记下的事，按记下的先后倒着排——最近一条在最上面。点一下正文就地改，左边圆圈划掉算完成，右边 × 删除。与日历共用同一本账：2026-12-12 从日历的「行程·备忘·事件」里拆出来，原先记的备忘一条不少都在这里；备忘只记事、不到点提醒', nav: 'memo', more: { o: 5, d: '想到就记 · 倒序排', i: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 16h5"/>' } },
-{ where: '更多 → 纪念日', ico: '<path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/>', name: '纪念日', desc: '多条纪念日，每条可挂一位联系人：当天 TA 会来祝福、前 7/3/1 天预告、相伴天数里程碑前夜提起，概率按条设；生日等可设每年重复，主纪念日会让首页显示你们的天数', nav: 'anniversary', more: { o: 12, d: '倒数日 · 周年 · 月历' } },
+{ where: '更多 → 备忘', ico: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 16h5"/>', name: '备忘', desc: '一句话随手记下的事，按记下的先后倒着排——最近一条在最上面。点一下正文就地改，左边圆圈划掉算完成，右边 × 删除。与日历共用同一本账：2026-12-12 从日历的「行程·备忘·事件」里拆出来，原先记的备忘一条不少都在这里；备忘只记事、不到点提醒', nav: 'memo', more: { o: 5, d: '随手记下 · 倒序排列', i: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 16h5"/>' } },
+{ where: '更多 → 纪念日', ico: '<path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/>', name: '纪念日', desc: '多条纪念日，每条可挂一位联系人：当天 TA 会来祝福、前 7/3/1 天预告、相伴天数里程碑前夜提起，概率按条设；生日等可设每年重复，主纪念日会让首页显示你们的天数', nav: 'anniversary', more: { o: 12, d: '倒数周年 · 纪念月历' } },
 { where: '首页长按这一位会话', ico: '<path d="M12 21s-7.5-4.9-10-9.5C.5 8 2.5 4.5 6 4.5c2.1 0 3.6 1.1 4.5 2.6L12 9l1.5-1.9c.9-1.5 2.4-2.6 4.5-2.6 3.5 0 5.5 3.5 4 7-2.5 4.6-10 9.5-10 9.5z"/><path d="M12 21s-7.5-4.9-10-9.5" opacity=".0"/>', name: '情侣空间', desc: '按联系人一份的二人页：在一起第 N 天 ∶ 两颗并排的心（与日历当天同步）∶ 一起听 ∶ 恋爱清单（勾掉一件 TA 会在聊天里提一句）∶ 恋爱账本（你随口说的话 TA 会按节奏悄悄记一笔，记完在聊天里念一句；次数与概率在右上设置 → 节奏里调）∶ 装扮（背景图 ∶ 玻璃/米纸质感 ∶ 暖光，按人各存）。入口＝回首页长按那一位会话、在动作单里点「情侣空间」（这两页按联系人各一份，不摆进全站一份的「更多」列；聊天设置里那两行 2026-12-11 已按用户要求撤净） ∶ 装扮与「节奏」（记得/添件的每日次数与概率）收在右上三点那块整屏面板里，六档一屏一档地看；「方案」能把现在这一整套存起来、留最近 12 套，点一下换回来', nav: 'couple' },
 { where: '情侣空间 → 今天的心情', ico: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/>', name: '心情同步', desc: '二人页「今天的心情」两张只读快照：TA 那张读日历当天 `days[今日].ta[cid]`、你那张读 `my`；与日历当天同步。页上不能改，改去日历；那一天没记＝那一张是灰档', nav: 'couple' },
 { where: '情侣空间 → 一起听', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', name: '空间里的一起听', desc: '二人页的一起听：正在播的那首与进度线跟播放器同一本账，点一下能播/停；换歌不会退出一起听，出口仍在播放器整屏那行「结束一起听」。播放器权限按人各一套，这里只读同一份', nav: 'couple' },
@@ -29813,9 +29881,9 @@ name: '记录', sub: '都留着', rows: [
 { where: '情侣小窝 → 房间动作', ico: '<path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/><path d="M3 20h18"/>', name: '坐一会儿', desc: '每间屋有一件能做的事（坐一会儿 ∶ 敲门 ∶ 开窗…）；点「坐一会儿」屋里压一层暗纱、TA 可能在 45 秒内说两句，起身即收。动作按屋不同，不是每屋都一样', nav: 'home' },
 { where: '每条纪念日里设', ico: '<path d="M8 21h8M12 17v4"/><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M8 7.5h4M8 11h6"/>', name: '纪念日祝福', desc: '每一条纪念日都能挂一位联系人，TA 会在当天祝福、前 7/3/1 天预告、相伴天数里程碑前夜提起；概率按条设，也能整条关掉「TA 会提起」。生日等可设每年重复；主纪念日会让首页显示你们的天数', nav: 'anniversary' },
 { where: '纪念日页头', ico: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3 9h18"/><path d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01"/>', name: '纪念日月历', desc: '纪念日页头那张月历：按天看这一年有哪些日子，十二枚月份直达（只跳月不动年），点一天看当天有哪几条；点条目就地编辑，长按删除。倒数日与周年共用这一张', nav: 'anniversary' },
-{ where: '更多 → 聊天统计', ico: '<path d="M6 20v-6M12 20V8M18 20v-9"/>', name: '聊天统计', desc: '顶部一行 tag 切着看，一屏只画当前那一档：概览 ∶ 时段 ∶ 字卡榜 ∶ 通话 ∶ 听歌 ∶ 时光线；按这一本（这一位／这一个群）算', nav: 'stats', more: { o: 15, d: '时段 · 字卡榜 · 时光线' } },
+{ where: '更多 → 聊天统计', ico: '<path d="M6 20v-6M12 20V8M18 20v-9"/>', name: '聊天统计', desc: '顶部一行 tag 切着看，一屏只画当前那一档：概览 ∶ 时段 ∶ 字卡榜 ∶ 通话 ∶ 听歌 ∶ 时光线；按这一本（这一位／这一个群）算', nav: 'stats', more: { o: 15, d: '统计概览 · 字卡榜单' } },
 { where: 'TA 的设置 → 记录', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h4"/>', name: '聊天记录（导出 · 导入 · 清空）', desc: '按每一位单独搬，在 TA 的设置 → 记录：导出 JSON（备份，图片、撤回标记、问答卡都在）∶ 导出 TXT（给人读）∶ 导入聊天记录（同一秒同一人说的同一句自动认成一条）∶ 搜索这一本 ∶ 清空聊天记录（TA 留着，别的会话一个字不动）。导出的只有这一个会话，别的会话一个字都不进去', nav: 'mate' },
-{ where: '更多 → 通话记录', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话记录', desc: '每一通语音/视频通话留一条：接通结果、时长，以及这一次双方说过的字卡、语音与文字（这些只记在这一页，不进聊天）；语音能当场重播', nav: 'calllog', more: { o: 16, d: '这一通说了什么 · 只记在这里' } },
+{ where: '更多 → 通话记录', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话记录', desc: '每一通语音/视频通话留一条：接通结果、时长，以及这一次双方说过的字卡、语音与文字（这些只记在这一页，不进聊天）；语音能当场重播', nav: 'calllog', more: { o: 16, d: '通话内容 · 只记这里' } },
 { where: '更多 → 问问TA 历史', ico: '<path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.8-.9L3 21l2-5.5a8.3 8.3 0 01-.9-3.8A8.4 8.4 0 0112.5 3a8.4 8.4 0 018.5 8.5z"/><path d="M9.8 9.2a2.4 2.4 0 114.6.9c-.5 1.2-2.3 1.4-2.3 3"/><path d="M12 16.4h.01"/>', name: '问问TA 历史', desc: '问过的每一道题都收在这里：按题目搜，点一条回填面板改着问，或直接按「重问」把同一道题原样再发一次；面板里那截只到 20 条且只认当前会话，这一页收全部会话', nav: 'askhist', more: { o: 17, d: '按题目搜 · 同一道题再问一次' }, moreHide: true },
 { where: '播放器页 · 引号钮', ico: '<path d="M6 4h12v16H6z"/><path d="M9.5 8.5h5M9.5 12h3"/><path d="M15 15.5c.4 1.2 1.3 2.1 2.5 2.5-1.2.4-2.1 1.3-2.5 2.5-.4-1.2-1.3-2.1-2.5-2.5 1.2-.4 2.1-1.3 2.5-2.5z"/>', name: '歌词摘句记录', desc: '播放器页右上角那枚引号钮：TA 每次递进聊天的【摘一句／这一段】都拢成一条倒序时间流，撤回的跳过；一条折一行、点开看全文，按日期分段，看过两位以上 TA 才长出 TA 筛选 chips，展开区里有「去聊天里看这条」', nav: 'player' },
 { where: '信箱设置那一页', ico: '<path d="M3.5 6.5h11.5v9.5H3.5z"/><path d="M3.5 6.5 9.25 11 15 6.5"/><path d="M18.5 16v-3M21.5 16V10"/>', name: '写信统计', desc: '寄出与收到的信：封数 / 字数 / 信里用到哪几类字卡', nav: 'letterstats' },
@@ -29828,7 +29896,7 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与「界面配色」那几档可以叠加（先选一族底色，再决定要不要深色），与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#desk' },
 { where: '设置 → 外观 → 主题预设', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5" opacity=".55"/><rect x="3" y="13" width="18" height="7" rx="1.5" opacity=".3"/>', name: '主题预设', desc: '「一套搞定」那一排四枚带缩略图的档位：清爽（直角 · 实心白 · 什么都不糊）∶ 柔和（卡片调圆 · 仍是实心白）∶ 磨砂（卡片半透并把背后糊开）∶ 沉浸（磨砂 ＋ 聊天气泡也糊 ＋ 壁纸再模糊一档）。点一枚＝把卡片通透/圆角/气泡磨砂/背景模糊几个已有格一次写好，之后仍能去下面各卡单独微调；当前各项与哪套逐字吻合那枚就描边，手改过就都不描边。不碰你上传的壁纸与气泡颜色', nav: '#theme' },
 { where: '设置 → 外观 → 光影与主色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '光影与主色', desc: '让页面不再一片灰（2026-12-06）：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色、卡片色、光源方向（左上/正上/右上/漫射）、光影强度、光色（中性/暖光/冷光）、线条浓度、气泡跟随（主色/画布）与主色用量，卡顶一帧小聊天页缩影和一行读数边拖边看。与「界面小调 → 界面配色」各管一层，可以叠加', nav: '#vibe' },
-{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：主题与配色 ∶ 桌面壁纸与铺哪几页 ∶ 卡片通透（毛玻璃／列表磨砂）∶ 卡片圆角与光影 ∶ 全站字号 ∶ 屏宽与全屏怎么铺；「界面小调」那张平铺卡里另有六档配色（纯白 ∶ 素灰 ∶ 暖纸 ∶ 雾蓝 ∶ 米杏 ∶ 雪屋）、下雪开关、字卡卡面 ∶ 卡片圆角 ∶ 宽屏与手机栏宽 ∶ 字号。另几样各有独立页——美化库（整套方案与六档素材：方案 ∶ 背景 ∶ 气泡 ∶ 字体 ∶ 引句 ∶ 随机）∶ 引用框 ∶ 单人框 ∶ 气泡 CSS ∶ 全站字体。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
+{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：主题与配色 ∶ 桌面壁纸与铺哪几页 ∶ 卡片通透（毛玻璃／列表磨砂）∶ 卡片圆角与光影 ∶ 全站字号 ∶ 屏宽与全屏怎么铺；「界面小调」那张平铺卡里另有六档配色（纯白 ∶ 素灰 ∶ 暖纸 ∶ 雾蓝 ∶ 米杏 ∶ 雪屋）、下雪开关、字卡卡面 ∶ 卡片圆角 ∶ 宽屏与手机栏宽 ∶ 字号。另几样各有独立页——美化库（整套方案与四本素材：方案 ∶ 背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸 ∶ 随机）∶ 引用框 ∶ 单人框 ∶ 气泡 CSS ∶ 全站字体（字体文件 ∶ 字体样式库 ∶ 字体 CSS）。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
 { where: '设置 → 外观 → 界面小调', ico: '<path d="M12 2.5v19M3.8 7l16.4 10M20.2 7 3.8 17"/><path d="M9.2 5 12 7.4 14.8 5M9.2 19 12 16.6l2.8 2.4"/>', name: '雪屋与下雪', desc: '两件事各管各的，都在「界面小调」那张平铺卡里：① 界面配色六档——纯白（出厂）∶ 素灰 ∶ 暖纸 ∶ 雾蓝 ∶ 米杏 ∶ 雪屋；换的是「白卡背后那间屋子」的画布、凹槽与影，卡片仍是白卡、不压暗，影也冷底冷影、暖底暖影。② 下雪——全站飘一层很淡的雪粒，一枚单独的画布，限 30 帧、不吃点击；手机发烫、系统开了「减弱动态效果」、切到后台或正在滚动时会自动停成静态雪点。不配雪屋也能开雪，关掉雪雪屋配色照样在；出厂关', nav: '#snow' },
 { where: 'TA 的设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '会话外观 · 气泡背景', desc: 'TA 的设置 → 外观 那一档：气泡底色 ∶ 圆角 ∶ 描边阴影 ∶ 聊天背景图，连聊天页顶部栏与输入栏那一整条也归它（材质四款＝液态玻璃 ∶ 清透 ∶ 磨砂 ∶ 素色∶图标色与图标外框∶顶部栏可透出背景或整条收起）；那一档最前那枚黑底条＝「边看边调」，把控件搬进真实聊天页上头拖着看', nav: 'mate' },
 { where: 'TA 的设置 → 外观最前黑底条', ico: '<rect x="3" y="3" width="18" height="10" rx="2"/><rect x="3" y="15" width="18" height="6" rx="2" opacity=".55"/><path d="M7 6h6M7 18h9"/>', name: '边看边调', desc: '外观页最前那枚黑底条：把控件搬进真实聊天页下半屏，上半屏看消息、下半屏改，改哪看哪；按住标题行能整体上移让位。控件本体仍是外观页那几张卡，托盘只是搬来搬去，不是第二套实现（离页即收）', nav: 'mate' },
@@ -29842,14 +29910,14 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: 'TA 的设置 → 外观', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M4 12h16M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5z"/>', name: '头像形状', desc: '聊天里的头像三档——圆形 ∶ 圆角 ∶ 方形，TA 的与我的各选各的；同一张卡里还有「小头像显示/隐藏通栏」「日期签位置」（消息流里/钉在顶栏）与「行距疏密」', nav: 'mate' },
 { where: '气泡 CSS 页底部', ico: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.2"/><path d="M6.5 15.5c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8"/><path d="M14 11h4M14 15h2.5"/>', name: '贴图消息气泡', desc: '只发一张图或表情包（没有配文）时要不要也套气泡：开关在气泡 CSS 页底部那枚勾选，出厂勾上；关掉＝纯贴图退回浮空（图自己就是气泡，面与边透明）。与「面糊不糊」那枚是两件事', nav: 'apcss' },
 { where: '首页长按 / 设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '桌面美化', desc: '首页那层壁纸（三块内置哑光金属＝素银白 ∶ 雾灰蓝 ∶ 冷银灰，或自己选一张）＋ 提亮 ∶ 压暗 ∶ 缩放 ∶ 模糊 ∶ 卡片浓度 ∶ 磨砂强度 ∶ 导航条薄纱 七根杆，再加「铺到」哪几页（聊天 ∶ 字卡库 ∶ 世界感知 ∶ 更多 ∶ 其它页面；首页本来就在这张图上面）；面板浮在真首页上，拖哪根杆底下当场跟着变', nav: '#desk' },
-{ where: '设置 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档七格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 字体样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。五本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA，字体是全站一份。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib' },
+{ where: '设置 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档六格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。四本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA（字体样式是全站一份，单独住【全站字体】页）。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib' },
 { where: '美化库 · 整套方案', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h6M7 11.5h4"/><path d="M15 8.5h2M15 12h2"/><path d="M14 16l1.5 1.5L18.5 14"/>', name: '我的方案', desc: '美化库第一档「整套方案」：把此刻的全站外观＋这一位的外观一起存成一套，以后点一行整套换回来；也能「边看边存」。方案是快照——换上一套＝整套回位，不往回猜你改过的格子；界面配色 ∶ 字卡卡面 ∶ 深色模式也一起随方案走；字体文件与桌面壁纸图不进方案（各套共用）', nav: 'looklib' },
 { where: '美化库 · 最后一档', ico: '<path d="M4 7h16M4 12h10M4 17h7"/><path d="M18 5v5M15.5 7.5h5" opacity=".7"/><circle cx="17" cy="16.5" r="3"/>', name: '随机换装', desc: '美化库最后一档：按节奏自己抽——每隔一阵换一张背景 ∶ 一套气泡 ∶ 一整套方案 ∶ 一批贴纸 ∶ 两栏那一族（顶栏与输入栏，内置六款）。五本池子各点一下勾上，也可以只给某一位 TA 单独定池子；总闸 ∶ 节奏 ∶ 参与的联系人都在这一档。出厂关，开了才动。档里另有一张「每天随机装修」卡＝每天打开时 TA 自己动一次手（总闸 ∶ 几率 ∶ 贴纸浮在字上面），这几格按 TA 各存一份：第一次点就落他单独那一档，与全站脱钩，卡上会露一行「恢复跟全站」。真换上手时有过渡、新背景按明度自动垫一层纱，并在聊天里留一句他换了什么的回执（回执只说真换了的；换完能一键「换回刚才那套」——回到换装前那一套，不是把后来每一下都倒回去）', nav: 'looklib' },
 { where: '美化库 → 贴纸', ico: '<path d="M14.8 3H6.5A2.5 2.5 0 0 0 4 5.5v12A2.5 2.5 0 0 0 6.5 20h8.5l5-5V5.2A2.2 2.2 0 0 0 14.8 3z"/><path d="M14.5 20v-4.2a1 1 0 0 1 1-1H20"/><path d="M8 8.5h5.5M8 12h3" opacity=".6"/>', name: '贴纸装修', desc: '美化库第六档（引用框样式后面）：传一批图，或用自带的 emoji 贴纸——自带六族共 57 枚（夜空 ∶ 花草 ∶ 心意 ∶ 小屋 ∶ 动物 ∶ 雨天），一套摆法里只走同一家或全用你传的图，绝不混排；夜里 22 点到早上 7 点偏「夜空」那一族。点一枚摆法＝当场贴上，一共 11 套；单人框与聊天页两面贴的是同一拨、同一套摆法，只有坐标各算各的（两边的宽不一样，枚数一样）。「保持美观」是写死的地板而不是十根杆：一屏最多 5 枚 ∶ 单人框每枚最多占框宽 26%、聊天页最多占屏宽 22%（最小 10%）∶ 旋转硬顶 ±14° ∶ 透明度 0.62~0.95 ∶ 纵向只走屏高 20%~82%，所以压不到顶栏与输入栏。素材上限 80 枚、长边压到 384；池子里这 80 枚全算数，抽的那一份与随机换装那张网格列的是同一本名单——传多少就用多少，不再只认最近传的那几枚。「让它每天自己贴一批」在「随机换装」那一档的那张卡里（美化库往后一格），按 TA 各有一枚权限；关掉那一下当场把这一位贴的两面撕干净', nav: 'looklib' },
 { where: '设置 → 外观 → 引用框', ico: '<path d="M4 5h16M4 12h10M4 19h13"/><rect x="3" y="3" width="18" height="18" rx="3"/>', name: '引用框美化', desc: '消息里那块「引用：…」归你调：摆在哪儿（嵌进气泡里∕与气泡连成一块∕浮在上方）∶ 底色边框竖条圆角内距阴影 ∶ 字号字色行高 ∶ 宽度行数缩略图；「跟着这位 TA 的气泡 CSS 走」拆三枚分开关（形状 ∶ 底色 ∶ 字色）——自己上传过气泡 css 的，那一块最治突兀。顶上是一帧真消息结构的活预览，聊天里点那块引用会跳回原消息；写完一键「存进美化库」。也会写 CSS 的，单独有一段写给它的', nav: 'quoteframe' },
 { where: '设置 → 外观 → 单人框', ico: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8.5h8M8 12h5"/><path d="M14.5 15.5h3.5" opacity=".55"/>', name: '单人框美化', desc: '单人模式首页那块框的门面，按这一位各存一份、不动别人：背景与纸纹 ∶ 暖光 ∶ 底板色（含四枚暖色快选）∶ 圆角描边 ∶ 框宽 70~100 ∶ 高度两档（随内容 ∶ 固定满格）∶ 框头副题与进去那枚钮的文案 ∶ 框内字号行距 ∶ 框里两只气泡各自配色 ∶ 三套预设。顶上是一帧按真比例缩放的活预览，控件还能搬进聊天页那台「边看边调」', nav: 'soloframe' },
 { where: '设置 → 外观 → 气泡 CSS', ico: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6.5l-3 11"/>', name: '气泡 CSS', desc: '给这一位 TA 自己写一段 CSS：预览用的是真类名（两枚普通气泡 ＋ 问问TA ∶ 占卜牌 ∶ 一起听 ∶ 歌词 ∶ 纸牌 ∶ 收藏 ∶ 世界感知 ∶ 日历那几张卡），改哪一行屏上立刻是哪一行。卡片跟不跟气泡一起被改是八枚独立开关（两张互动卡 ∶ 占卜牌 ∶ 一起听 ∶ 摘一句 ∶ 纸牌 ∶ 收藏回响 ∶ 世界感知 ∶ 日历），另有「减弱动态效果时也保留这段动效」一枚；存下来的整套方案在【美化库】那一页管', nav: 'apcss' },
-{ where: '设置 → 外观 → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览；想按人只改气泡里的字去【气泡 CSS】', nav: 'fontcss' },
+{ where: '设置 → 外观 → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换）；想按人只改气泡里的字去【气泡 CSS】', nav: 'fontcss', more: { o: 41, tool: true, d: '字体文件 · 全站预览' } },
 { where: '设置 → 外观 → 界面小调 · 字号', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在外观 →「界面小调」那张摊开卡里）', nav: '#uifont' },
 { where: '设置 → 外观 → 界面小调 · 宽屏适配', ico: '<rect x="2.5" y="5" width="9" height="14" rx="1.5"/><rect x="13.5" y="5" width="8" height="14" rx="1.5" opacity=".55"/>', name: '宽屏适配', desc: 'iPad 与电脑上怎么用大屏：出厂是「单栏」加宽到约 820px；想看左右两栏（左栏常驻会话列表、右栏显示内容，交界处能拖宽、双击恢复）就把上面切到「双栏」；「手机适配」一开则强制收回 480px 窄卡。≥740px 才生效，手机本身逐像素不变（住在外观 →「界面小调」那张摊开卡里）', nav: '#wide' },
 { where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。⚠ 换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen' },
@@ -29889,19 +29957,19 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: 'TA 的设置页头', ico: '<path d="M6 4h12v16H6z"/><path d="M9 8.5h6M9 12h4"/><path d="M15.5 15.5h4"/>', name: '固定昵称', desc: 'TA 的设置页头：「其他功能用的名字」——字卡库、信箱、世界感知、纪念日、主动消息这些牌子读这一格；留空＝跟着聊天昵称走。填了就钉住，聊天里换昵称不牵连其他页', nav: 'mate' },
 { where: '聊天页右上 ⋯', ico: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2.2" fill="currentColor" stroke="none"/>', name: 'TA 的设置', desc: '一位 TA 一整本：形象（切换 TA ∶ 单人模式 ∶ 称呼）∶ 回话（快慢与条数 ∶ 已读不回 ∶ 话没挤过来 ∶ 抽牌）∶ 主动（主动找你 ∶ 收藏回响概率）∶ 外观（气泡、背景、两栏、引用框、单人框）∶ 声音（音色、四种提示音、MiniMax）∶ 通话（共用 ∶ 语音 ∶ 视频 ∶ 通话美化）∶ 记录（聊天记录导出导入清空）∶ 我的（回车发送、批量发送、发语音、发视频、合并气泡、允许删除）。入口＝聊天页名字/头像那一块，或「更多」那一列', nav: 'mate' },
 { where: '底部导航 → 更多 → 设置', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', name: '设置', desc: '四格：通知 · 音效 · AI · 功能（外观与数据已各自独立成页）', nav: 'settings', more: { o: 20, d: '通知 · 音效 · AI · 功能', i: '<line x1="3" y1="6" x2="5.5" y2="6"/><line x1="10.5" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="12.5" y2="12"/><line x1="17.5" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="7.5" y2="18"/><line x1="12.5" y1="18" x2="21" y2="18"/><circle cx="8" cy="6" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="10" cy="18" r="2.5"/>' } },
-{ where: '更多 → 功能管理', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M6.2 7.5l1.2 1.2 2-2.2" opacity=".65"/>', name: '功能管理', desc: '一页看全所有能收起的功能：不用的收起来——入口从「更多」、底栏和功能大全里一起消失，独享的那一片代码也不再下载；想用时点「装回来」原样还在。聊天记录、字卡、信件这些数据一分不动。核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里，收不起来——收掉就再没地方把它们放回来了', nav: 'feat', more: { o: 38, tool: true, d: '收起用不上的 · 数据一分不动' } },
-{ where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；最新一条展开在最上面，之前的一条条折着放 ∶ 页头底下那块「怎么更新到最新版」把刷新即自动取新版 ∶ 弱网下一整包约 3MB 可能要等一两分钟 ∶ 别连着点 说清了；想确认手上这版是不是最新，看「更多」页版号下那一行', nav: 'update', more: { o: 17, tool: true, d: '每一版的更新与说明 · 最新一条在最上面' } },
+{ where: '更多 → 功能管理', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M6.2 7.5l1.2 1.2 2-2.2" opacity=".65"/>', name: '功能管理', desc: '一页看全所有能收起的功能：不用的收起来——入口从「更多」、底栏和功能大全里一起消失，独享的那一片代码也不再下载；想用时点「装回来」原样还在。聊天记录、字卡、信件这些数据一分不动。核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里，收不起来——收掉就再没地方把它们放回来了', nav: 'feat', more: { o: 38, tool: true, d: '收起不用 · 数据不动' } },
+{ where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；最新一条展开在最上面，之前的一条条折着放 ∶ 页头底下那块「怎么更新到最新版」把刷新即自动取新版 ∶ 弱网下一整包约 3MB 可能要等一两分钟 ∶ 别连着点 说清了；想确认手上这版是不是最新，看「更多」页版号下那一行', nav: 'update', more: { o: 17, tool: true, d: '每版更新 · 最新置顶' } },
 { where: '使用大全 → 新手引导', ico: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>', name: '新手引导', desc: '第一次怎么开始：添加联系人 ∶ 字卡库加字卡 ∶ 回复节奏怎么调 ∶ 聊天三处长按各开什么；「已读不回」按 TA 此刻在做什么浮动的那张表也在这一页', nav: 'onboard', more: { o: 21, d: '第一次怎么开始 · 三步' }, moreHide: true },
 { where: '更多 → 回复节奏说明', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M7.5 4.5l1.2 2M16.5 4.5l-1.2 2"/>', name: '回复节奏说明', desc: '把「TA 多久回、回几条」那套概率讲清楚的一页：每一轮回复前先掷两枚骰子——一枚「话没挤过来」∶ 一枚「已读不回」，哪一枚中了这一轮就不发正文，两枚都没中才回你；条数与间隔按你填的那几格现算，TA 此刻在做什么还会把「已读不回」往上抬（睡着 ×3）。页上的数字按这一本现算，不是抄来的；三处（这一册 ∶ 新手引导 ∶ TA 的设置）都指到同一页', nav: 'replyhelp' },
 { where: '更多 → 反馈', ico: '<path d="M4.5 5h15v10.5H9.5L4.5 19z"/><path d="M8 9h8M8 12.5h5"/>', name: '反馈', desc: '用不了 · 显示不对 · 其他：怎么报修、要带上什么，一页说清；机型与版本点一下就复制走。这一页只收报修，不收功能建议（作者不接受许愿）', nav: 'feedback', more: { o: 18, d: '用不了 · 显示不对 · 其他' }, moreHide: true },
 { where: '更多 → 数据 → 关于', ico: '<path d="M4 4.5h16v15H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', name: '许可与关于', desc: '代码已开源：私人自改不用问；链接禁止二传，公开二改需先经作者同意、只能从本人主页获取，一比一照搬与 AI 洗码冒充从零写都算抄袭', nav: '#about' },
 { where: '更多页 · 版号底下那一行', ico: '<path d="M20 11a8 8 0 10-2.3 6.2"/><path d="M20 5v6h-6"/><path d="M12 8v4l3 2"/>', name: '线上对照 · 一键换新', desc: '版号只说手上这版是哪版，这一行替你比一次线上那份 version.json：已是最新就静默，线上有新版＝当场写清「线上已有新版 vX · 点按刷新进入」，点一下刷新拿新包；网络不稳、或刷新回来仍是旧版也会照实改口，不再装作成功。开屏那一刻那次比对与它是同一只手', nav: 'more' },
-{ where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/>', name: '回复设置', desc: 'TA 多久回 ∶ 一次几条 ∶ 已读不回 ∶ 话没挤过来 ∶ 打分与表达——按人一份。2026-12-12 起独立成页：顶部选一位 TA，默认当前聊天对象；聊天设置里的「回话」只留一行入口', nav: 'replyset', more: { o: 30, tool: true, d: '按人一份 · 选一位 TA 改' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '接通·拒绝·时长与铃声的全站默认，以及这一位 TA 的语音/视频通话参数——2026-12-12 起独立成页：顶部选人，按人那份跟着换；聊天设置里的「通话」只留一行入口', nav: 'callset', more: { o: 31, tool: true, d: '全站默认 + 这一位 TA' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '通知与弹窗', desc: '后台保活 ∶ 系统通知与通知来源 ∶ 桌面前台横幅（来源·行数·关闭钮）。原来在「设置 → 通知」的新消息提醒那张卡，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台保活 · 系统通知 · 横幅' } },
-{ where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/>', name: '音效', desc: '游戏音效 ∶ 触点音效——只记在这台设备上，不分联系人、不随备份走。2026-12-12 起独立成页', nav: 'soundset', more: { o: 33, tool: true, d: '游戏 · 触点' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax', desc: 'MiniMax 语音的全站账户：开不开 ∶ Key ∶ 模型与地址 ∶ 检测 ∶ 去给当前这位 TA 绑音色。2026-12-12 起独立成页；某位 TA 的音色仍在「聊天设置 → 声音」', nav: 'mxset', more: { o: 34, tool: true, d: '账户 · Key · 模型 · 检测' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '读牌总闸 ∶ 全站读法 ∶ 这一位的读法/人设 ∶ 去接口与测试。原来在占卜页页底「AI 解读 · 设定」，2026-12-12 起独立成页（占卜页只留一行入口）', nav: 'aidvset', more: { o: 35, tool: true, d: '总闸 · 读法 · 这一位' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/>', name: '回复设置', desc: 'TA 多久回 ∶ 一次几条 ∶ 已读不回 ∶ 话没挤过来 ∶ 打分与表达——按人一份。2026-12-12 起独立成页：顶部选一位 TA，默认当前聊天对象；聊天设置里的「回话」只留一行入口', nav: 'replyset', more: { o: 30, tool: true, d: '按人一份 · 选人修改' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '接通·拒绝·时长与铃声的全站默认，以及这一位 TA 的语音/视频通话参数——2026-12-12 起独立成页：顶部选人，按人那份跟着换；聊天设置里的「通话」只留一行入口', nav: 'callset', more: { o: 31, tool: true, d: '全站默认 · 按人一份' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '通知与弹窗', desc: '后台保活 ∶ 系统通知与通知来源 ∶ 桌面前台横幅（来源·行数·关闭钮）。原来在「设置 → 通知」的新消息提醒那张卡，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台通知 · 前台横幅' } },
+{ where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/>', name: '音效', desc: '游戏音效 ∶ 触点音效——只记在这台设备上，不分联系人、不随备份走。2026-12-12 起独立成页', nav: 'soundset', more: { o: 33, tool: true, d: '游戏触点 · 音效开关' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: 'MiniMax 语音的全站账户：开不开 ∶ Key ∶ 模型与地址 ∶ 检测 ∶ 去给当前这位 TA 绑音色。2026-12-12 起独立成页；某位 TA 的音色仍在「聊天设置 → 声音」', nav: 'mxset', more: { o: 34, tool: true, d: '账户模型 · 连通检测' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '读牌总闸 ∶ 全站读法 ∶ 这一位的读法/人设 ∶ 去接口与测试。原来在占卜页页底「AI 解读 · 设定」，2026-12-12 起独立成页（占卜页只留一行入口）', nav: 'aidvset', more: { o: 35, tool: true, d: '读牌总闸 · 读法人设' } },
 { where: '更多 → 数据 → 存储', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M3.5 4h17"/>', name: '会话瘦身 · 图片去重', desc: '存储那条卡里的两把工具：①「会话瘦身」＝按每一位看这一本有多少条消息 ∶ 图几张 ∶ 纯文字几条，按全部／一年／半年／三个月圈范围，清图与清旧字两刀各走一次两段确认；② 同一张图挂在好几处，盘上只存一份、内存里也并成一份，还能给存量图片再压一道「更省」档。动了多少当场报数，不碰别的会话', nav: '#storage' },
 ]
 }
@@ -30226,7 +30294,7 @@ HUB_GROUPS.forEach(g => g.rows.forEach(r => { if (r.more && r.nav && !r.moreHide
 if (!rows.some(r => r.nav === 'cards')) {
 var _cardsRow = null;
 HUB_GROUPS.forEach(g => g.rows.forEach(r => { if (!_cardsRow && r.nav === 'cards' && r.name === '字卡库') _cardsRow = r; }));
-if (_cardsRow) rows.push({ nav: 'cards', name: _cardsRow.name, ico: _cardsRow.ico, more: { o: 1, d: '我的分组与字卡 · 批量管理' } });
+if (_cardsRow) rows.push({ nav: 'cards', name: _cardsRow.name, ico: _cardsRow.ico, more: { o: 1, d: '分组字卡 · 批量管理' } });
 }
 var byNav = {};
 rows.forEach(r => { if (!byNav[r.nav]) byNav[r.nav] = r; });
@@ -38029,7 +38097,10 @@ if (lp && !lp.hidden && typeof renderCallLookPage === 'function') requestAnimati
 if (name === 'looklib' && typeof renderLookLibPage === 'function') requestAnimationFrame(renderLookLibPage);
 if (name === 'soloframe' && typeof renderSoloFramePage === 'function') requestAnimationFrame(renderSoloFramePage);
 if (name === 'quoteframe' && typeof renderQuoteFramePage === 'function') requestAnimationFrame(renderQuoteFramePage);
-if (name === 'fontcss' && typeof renderApSettings === 'function') requestAnimationFrame(renderApSettings);
+if (name === 'fontcss') requestAnimationFrame(() => {
+if (typeof renderApSettings === 'function') renderApSettings();
+if (typeof renderFontLibPage === 'function') renderFontLibPage();
+});
 if (name === 'silent' && typeof renderSilentPage === 'function') requestAnimationFrame(renderSilentPage);
 if (name === 'feat' && typeof renderFeatPage === 'function') renderFeatPage();
 if (name === 'data') {
@@ -42437,7 +42508,7 @@ return;
 }
 list.dataset.lookSlim = '1';
 const sub = list.querySelector('.look-solo-head .g-sub') || document.querySelector('.look-solo-head .g-sub');
-if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃 · 界面布局 · 图标 · 更多页';
+if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃 · 界面布局 · 图标 · 全站字体 · 更多页';
 const vibe = document.getElementById('vibeCard');
 const desk = list.querySelector('.setting-card[data-fold="deskbg"]');
 const frost = list.querySelector('.setting-card[data-fold="light"]');
@@ -42446,6 +42517,7 @@ const moreDescCard = document.getElementById('moreDescCard');
 const resetCard = list.querySelector('.setting-card.ap-resetline');
 const layoutCard = document.getElementById('layoutEntryCard');
 const iconCard = document.getElementById('iconEntryCard');
+const fontCard = document.getElementById('globalFontCard');
 if (!vibe || !desk) return;
 vibe.classList.add('look-keep');
 desk.classList.add('look-keep');
@@ -42455,6 +42527,7 @@ if (moreDescCard) moreDescCard.classList.add('look-keep');
 if (resetCard) resetCard.classList.add('look-keep');
 if (layoutCard) layoutCard.classList.add('look-keep');
 if (iconCard) iconCard.classList.add('look-keep');
+if (fontCard) fontCard.classList.add('look-keep');
 const vti = vibe.querySelector('.fold-ti'); if (vti) vti.textContent = '主题颜色';
 const vsum = vibe.querySelector('.fold-sum'); if (vsum) vsum.textContent = '选中、日期、链接';
 const accentRow = vibe.querySelector('[data-ap-set="accent"]');
@@ -42554,6 +42627,10 @@ place(layoutCard);
 if (iconCard) {
 place(sec('图标', '底栏 · 更多页 · 聊天页顶栏'));
 place(iconCard);
+}
+if (fontCard) {
+place(sec('全站字体', '字体文件 · 字体样式 · 字体 CSS · 全站预览'));
+place(fontCard);
 }
 if (moreDescCard) {
 place(sec('更多页', '功能与设置行下面那行说明'));
@@ -48121,22 +48198,27 @@ fold.textContent = '已折叠 · 进入';
 setTimeout(go, hold);
 });
 }
-})();
-(function () {
-const g = $('#ageGate');
-if (!g) return;
-const sc = g.querySelector('.ag-scroll');
-if (!sc) return;
+g.querySelectorAll('.ag-sec').forEach(_agSyncSecFold);
 g.addEventListener('click', (e) => {
-const row = e.target && e.target.closest ? e.target.closest('[data-ag-sec]') : null;
-if (!row) return;
-const sec = document.getElementById('agSec' + row.getAttribute('data-ag-sec'));
+const b = e.target && e.target.closest ? e.target.closest('[data-ag-sec-fold]') : null;
+if (!b) return;
+const sec = b.closest('.ag-sec');
 if (!sec) return;
-const top = sc.scrollTop + sec.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;
-const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reduce) sc.scrollTop = top; else sc.scrollTo({ top: top, behavior: 'smooth' });
+_agSetSecFold(sec, !sec.classList.contains('is-folded'));
 });
 })();
+function _agSyncSecFold(sec) {
+const b = sec && sec.querySelector ? sec.querySelector('[data-ag-sec-fold]') : null;
+if (!b) return;
+const folded = sec.classList.contains('is-folded');
+b.setAttribute('aria-expanded', folded ? 'false' : 'true');
+b.setAttribute('aria-label', folded ? '展开本节' : '收起本节');
+}
+function _agSetSecFold(sec, folded) {
+if (!sec) return;
+sec.classList.toggle('is-folded', !!folded);
+_agSyncSecFold(sec);
+}
 var AG_ASK_P = 0.18;
 var _agDrawPlayed = false;
 var _agDrawState = null;
@@ -51004,8 +51086,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.5.7';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.5.7' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.6.8';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.6.8' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

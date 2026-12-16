@@ -648,7 +648,7 @@ const fontSec = '<p class="lo-set-tip">只换这一页的字，别处不动。</
 + '<div class="lo-dress-row"><span class="lo-dress-cap">这一页</span><div class="lo-dress-main lo-font-chips">'
 + '<button type="button" class="lo-chip' + (!look.font ? ' on' : '') + '" data-font="">跟全站</button>' + fontChips
 + '</div></div>'
-+ (!Object.keys(fontLib).length ? '<p class="lo-dress-note">库里还没有字体——去「美化库 → 字体样式」传一份，这里就能单给这一页挑。</p>' : '');
++ (!Object.keys(fontLib).length ? '<p class="lo-dress-note">库里还没有字体——去「全站字体 → 字体样式」传一份，这里就能单给这一页挑。</p>' : '');
 const planSec = '<p class="lo-set-tip">九格长相打包存一份，可以套给别的 TA。</p>'
 + (_loPlanAdding
 ? '<div class="lo-newrow"><input id="loPlanName" maxlength="16" placeholder="这套装修叫什么…"><button type="button" class="ok" data-locmd="planok">存下</button></div>'

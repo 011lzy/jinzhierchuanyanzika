@@ -508,6 +508,31 @@ function _codeResponseFromBuf(buf, res) {
     headers: _cleanCodeHeaders(res)
   });
 }
+// 2026-12-16 二批：旧 SW（#4884 流式透传那一代）写进 ordinal-code 的缓存响应，头里还留着
+// Content-Encoding:gzip／Content-Length（压缩后字节数），body 却已是解码后的原文——新 SW 只改
+// 「新写入」的响应头、命中缓存时原样 return 的话，那枚毒缓存会被永远端上屏，iOS 27 主屏 PWA
+// 每次都卡开屏/白屏（换网、重装、换新 sw.js 都救不回来）。读侧同样净化：见脏头就从缓存体
+// 自己重拼一份干净响应并回写（离线也能自愈）；体不完整才删格改走网络。
+function _codeHeadersDirty(res) {
+  try {
+    if (!res || !res.headers) return false;
+    return res.headers.has('content-encoding') || res.headers.has('content-length') || res.headers.has('transfer-encoding');
+  } catch (e) { return false; }
+}
+async function codeSanitizeCached(code, key, cached, minLen) {
+  var buf = null;
+  try { buf = await cached.arrayBuffer(); } catch (e) { buf = null; }
+  if (buf && _completeCodeBuf(key, buf, minLen)) {
+    try {
+      await code.put(key, _codeResponseFromBuf(buf, cached));
+      await codeMetaPut(key);
+      return _codeResponseFromBuf(buf, cached);
+    } catch (e) {}
+  }
+  try { await code.delete(key); } catch (e) {}
+  try { await codeMetaDel(key); } catch (e) {}
+  return null;
+}
 // 落盘前校验（第 1 处：codeCacheFirst 预读后调这里；另两处＝syncNew／UPD_PREFETCH）：
 // 只读这一件的字节，长度 ≥ minLen 且核心件尾部带 __BOOT_OK__ 才写缓存＋meta；不完整删格并回 false。
 function streamValidatePut(code, key, res, minLen) {
@@ -538,9 +563,11 @@ function pageGuardResponse(res, key, minLen) {
 
 async function codeCacheFirst(request, event) {
   const key = canon(request.url);
+  const minLen = /\/lazy\.v[^/]+\./.test(key) ? 8000 : SYNC_MIN;   // 分片本来就小：50KB 那条下限会把它们全判成截断
   const code = await caches.open(CODE_CACHE);
   try {
-    const cached = await code.match(key);
+    let cached = await code.match(key);
+    if (cached && _codeHeadersDirty(cached)) cached = await codeSanitizeCached(code, key, cached, minLen);
     if (cached) {
       // #4806 读侧自愈（2026-12-15 改）：核心件只认落盘成功时写的小标记（不读 2.5MB 正文）；
       // 没有标记＝旧 SW 留下的（可能残缺）缓存，删掉改走网络重下，绝不把残件喂给页面。
@@ -552,7 +579,6 @@ async function codeCacheFirst(request, event) {
   try {
     const res0 = await fetch(request);
     if (res0 && res0.ok) {
-      const minLen = /\/lazy\.v[^/]+\./.test(key) ? 8000 : SYNC_MIN;   // 分片本来就小：50KB 那条下限会把它们全判成截断
       let buf = null;
       try { buf = await res0.arrayBuffer(); } catch (e) { buf = null; }
       if (buf && _completeCodeBuf(key, buf, minLen)) {
@@ -765,8 +791,17 @@ self.addEventListener('message', (e) => {
       if (!/\.js$/.test(f)) continue;
       let key = '';
       try { key = canon(base + f); } catch (x) { continue; }
-      try { if (await code.match(key)) continue; } catch (x) {}
-      try { await code.add(new Request(key, { cache: 'reload' })); } catch (x) {}
+      try {
+        const hit = await code.match(key);
+        if (hit) {
+          if (!_codeHeadersDirty(hit)) continue;
+          if (await codeSanitizeCached(code, key, hit, 8000)) continue;
+        }
+      } catch (x) {}
+      try {
+        const res = await fetch(key, { cache: 'reload' });
+        if (res && res.ok) await streamValidatePut(code, key, res, 8000);
+      } catch (x) {}
     }
   };
   try { e.waitUntil(run()); } catch (x) { run(); }

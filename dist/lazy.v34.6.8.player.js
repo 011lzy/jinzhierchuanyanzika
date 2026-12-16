@@ -8,6 +8,7 @@ var PL_MODE_NAME = { order: '顺序', loopOne: '单曲循环', shuffle: '随机'
 var PL_FILE_MAX = 25 * 1024 * 1024;
 var PL_KEEP_INV = 30;
 var PL_FILE_KEY = 'player-file:';
+var PL_PIC_KEY = 'player-pic:';
 var PL_COOL_MUL = 3;
 var PL_TA_PAUSE_PCT = 3;
 var PL_TA_PAUSE_HOLD_MAX = 9000;
@@ -39,6 +40,7 @@ var plBatchOn = false;
 var plBatchSel = new Set();
 var plPickFrom = '';
 var plAudio = null, plCur_ = null, plInvite = null, plMenu = null, plBound = false;
+var plPicLocal = {}, plPicLoading = {}, plPicMissed = {}, plPicRev = {};
 var plFloatOn = false;
 var plCoNoBind = false;
 var plInviteAny = false;
@@ -548,7 +550,7 @@ Object.keys(m).forEach(k => { n += Math.max(0, Number(m[k] && m[k].n) || 0); });
 return n;
 }
 function _plhArt(t) {
-if (t && t.pic) return _plNetImg(t.pic);
+if (t && plPicOf(t)) return _plNetImg(plPicOf(t));
 const nm = t ? String(t.name || t.artist || '').trim() : '';
 return '<span class="plh-art-ph" aria-hidden="true"><i>' + escapeHTML(nm ? nm.slice(0, 1) : '♪') + '</i></span>';
 }
@@ -566,7 +568,7 @@ let tag = '';
 try { tag = (typeof _plFloatLrcLineNow === 'function') ? _plFloatLrcLineNow() : ''; } catch (e) {}
 if (!tag) tag = t ? ('正在听《' + (t.name || '未命名') + '》' + (t.artist ? ' · ' + t.artist : '')) : (c ? ('和' + _plName(cid) + '一起听点什么') : '挑一首歌，开始一起听');
 const stat = (v, k) => '<div><b>' + escapeHTML(String(v)) + '</b><span>' + k + '</span></div>';
-const albumT = favs.find(x => x && x.pic) || favs[0] || null;
+const albumT = favs.find(x => x && plPicOf(x)) || favs[0] || null;
 const albumSub = favs.length + ' 首 · ' + (c ? ('我 & ' + _plName(cid)) : '我');
 const albSecHTML = favs.length
 ? '<div class="plh-sec"><b>我们的专辑</b><span class="plh-sec-n">' + favs.length + ' 首</span>' +
@@ -588,7 +590,7 @@ const useTa = taLists.length > 0;
 const src = useTa ? taLists : lists;
 const cards = src.length ? src.slice(0, 12).map(l => {
 const rows = useTa ? _plTaListRows(l) : (Array.isArray(l.trackIds) ? l.trackIds : []).map(plById).filter(Boolean);
-const first = rows.find(x => x && x.pic) || null;
+const first = rows.find(x => x && plPicOf(x)) || null;
 const n = rows.length;
 const attr = useTa
 ? ' data-plh-talist="' + escapeHTML(l.id) + '" data-plh-cid="' + escapeHTML(cid) + '"'
@@ -1890,8 +1892,12 @@ if (Array.isArray(p.recent)) p.recent = p.recent.filter(x => x && !set.has(x.tid
 if (p.plays && typeof p.plays === 'object') set.forEach(id => { delete p.plays[id]; });
 victims.forEach(t => {
 delete plPos[t.id]; delete plOkAt[t.id]; delete plUrlAt[t.id];
+delete plPicLocal[t.id]; delete plPicRev[t.id]; delete plPicMissed[t.id];
 if (t.src === 'file' && t.fid && window.idbDelete) {
 try { const r = window.idbDelete(PL_FILE_KEY + t.fid); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+}
+if (t.cover && window.idbDelete) {
+try { const r = window.idbDelete(PL_PIC_KEY + t.id); if (r && r.catch) r.catch(() => {}); } catch (e) {}
 }
 });
 if (Array.isArray(p.favs)) p.favs = p.favs.filter(x => !set.has(x));
@@ -1911,7 +1917,7 @@ if (!t) { try { navigator.mediaSession.playbackState = 'none'; } catch (e) {} re
 if (window.MediaMetadata) {
 try {
 const art = [];
-if (t.pic) { try { art.push({ src: new URL(String(t.pic), location.href).href, sizes: '512x512' }); } catch (e) {} }
+if (plPicOf(t)) { try { art.push({ src: new URL(String(plPicOf(t)), location.href).href, sizes: '512x512' }); } catch (e) {} }
 art.push({ src: 'icon-512.png', sizes: '512x512', type: 'image/png' });
 navigator.mediaSession.metadata = new window.MediaMetadata({
 title: t.name || '未知歌曲', artist: t.artist || '未知歌手', album: '言字卡',
@@ -2520,6 +2526,7 @@ plPlayId(id);
 var plPicMiss = {};
 function _plCoverBackfill(t) {
 if (!t || t.src !== 'ncm' || !t.nid) return;
+if (t.cover) return;
 if (t.pic && _plIs126(t.pic)) return;
 const id = t.id, at = Date.now();
 if (plPicMiss[id] && at - plPicMiss[id] < 120000) return;
@@ -2573,6 +2580,7 @@ plUrlAt[t.id] = Date.now();
 _plWantSet(true);
 _plOnly(a);
 _plVolApply(_plVolGet(), true);
+try { _plCoversLoad(); } catch (e) {}
 _plMediaSync(t, true);
 if (_plFloatLrcOn()) { try { plLrcEnsure(); } catch (e) {} }
 _plPosRecall(t);
@@ -2814,6 +2822,7 @@ if (!pp.randAuto && plTaAutoAction()) return;
 plNext(false);
 }
 function renderPlayerAll() {
+_plCoversLoad();
 renderPlayerPage();
 renderPlayerFull();
 renderPlayerSource();
@@ -2862,8 +2871,58 @@ try { if (typeof initLazyImages === 'function') initLazyImages(); } catch (e) {}
 function _plCovHTML(pic, now, t) {
 const ph = t ? _plArtHTML(t, true) : _plNoteSvg();
 if (!now && now !== undefined) {   }
+if (!pic && t) pic = plPicOf(t);
 if (!pic) return '<span class="pl-cov">' + ph + '</span>';
 return '<span class="pl-cov">' + ph + _plNetImg(pic) + '</span>';
+}
+function plPicOf(t) {
+if (!t) return '';
+return plPicLocal[t.id] || String(t.pic || '');
+}
+function _plPicKey(t) {
+if (!t) return '';
+if (plPicLocal[t.id]) return 'local:' + t.id + ':' + (plPicRev[t.id] || 0);
+return String(t.pic || '');
+}
+function _plCoverSet(t, dataURL) {
+if (!t || !t.id || !dataURL) return false;
+plPicLocal[t.id] = String(dataURL);
+delete plPicMissed[t.id];
+plPicRev[t.id] = (plPicRev[t.id] || 0) + 1;
+t.cover = 1; save();
+try {
+if (window.idbSet) { const r = window.idbSet(PL_PIC_KEY + t.id, plPicLocal[t.id]); if (r && r.catch) r.catch(() => {}); }
+} catch (e) {}
+try { renderPlayerAll(); } catch (e) {}
+try { if (plCur() === t) _plMediaSync(t, _plPlayingNow()); } catch (e) {}
+return true;
+}
+function _plCoverDrop(id) {
+const t = plById(id);
+delete plPicLocal[id]; delete plPicMissed[id];
+plPicRev[id] = (plPicRev[id] || 0) + 1;
+if (t) { t.cover = 0; save(); }
+try { if (window.idbDelete) { const r = window.idbDelete(PL_PIC_KEY + id); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
+try { renderPlayerAll(); } catch (e) {}
+try { if (plCur() && plCur().id === id) _plMediaSync(plCur(), _plPlayingNow()); } catch (e) {}
+}
+function _plCoversLoad() {
+if (typeof window.idbGet !== 'function') return;
+const need = plTracks().filter(t => t && t.cover && !plPicLocal[t.id] && !plPicLoading[t.id] && !plPicMissed[t.id]);
+if (!need.length) return;
+let got = 0;
+need.forEach(t => { plPicLoading[t.id] = 1; });
+Promise.all(need.map(t => Promise.resolve(window.idbGet(PL_PIC_KEY + t.id)).then(v => {
+delete plPicLoading[t.id];
+if (typeof v === 'string' && v) {
+const cur = plById(t.id);
+if (cur && cur.cover) { plPicLocal[t.id] = v; plPicRev[t.id] = (plPicRev[t.id] || 0) + 1; got++; }
+} else plPicMissed[t.id] = 1;
+}, () => { delete plPicLoading[t.id]; plPicMissed[t.id] = 1; }))).then(() => {
+if (!got) return;
+try { renderPlayerAll(); } catch (e) {}
+try { const ct = plCur(); if (ct) _plMediaSync(ct, _plPlayingNow()); } catch (e) {}
+});
 }
 var plPicFetched = {}, plPicSearched = {}, _plPicSearching = false;
 function _plBackfillPics() {
@@ -3266,7 +3325,7 @@ const dockSub = (t.artist && String(t.artist).trim()) ? t.artist : _plSrcLabel(t
 const qn = (Array.isArray(_plRoot().queue) ? _plRoot().queue : []).length;
 el.innerHTML = '<div class="pl-dock" data-pl-now="1">' +
 '<span class="pl-dock-prog"><b id="plNowFill"></b></span>' +
-'<span class="pl-dock-av" aria-hidden="true">' + (t.pic ? _plNetImg(t.pic) : _plArtHTML(t, true)) + '</span>' +
+'<span class="pl-dock-av" aria-hidden="true">' + (plPicOf(t) ? _plNetImg(plPicOf(t)) : _plArtHTML(t, true)) + '</span>' +
 '<span class="pl-dock-tx"><b>' + escapeHTML(t.name) + '</b><small>' + escapeHTML(dockSub) + '</small></span>' +
 '<span class="pl-now-tag" id="plNowTag">' + (playing ? '播放中' : '已暂停') + '</span>' +
 '<button type="button" class="pl-dock-btn pl-dock-q" id="plNowQueue" aria-label="播放队列"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><i id="plNowQueueN"' + (qn ? '' : ' hidden') + '>' + (qn || '') + '</i></button>' +
@@ -3294,9 +3353,9 @@ function _plFloatLrcOn() { try { return localStorage.getItem(PL_FLOAT_LRC_KEY) !
 function _plFloatLrcSet(v) { try { localStorage.setItem(PL_FLOAT_LRC_KEY, v ? '1' : '0'); } catch (e) {} }
 function _plFloatLrcIdxNow() {
 if (!Array.isArray(plLrcLines) || !plLrcLines.length) return -1;
-const cur = plAudio && Number.isFinite(plAudio.currentTime) ? plAudio.currentTime : 0;
+const cur = _plLrcCur();
 let i = -1;
-for (let k = 0; k < plLrcLines.length; k++) { if (plLrcLines[k].t <= cur + 0.25) i = k; else break; }
+for (let k = 0; k < plLrcLines.length; k++) { if (plLrcLines[k].t <= cur) i = k; else break; }
 return i;
 }
 function _plFloatLrcLineNow() {
@@ -3316,7 +3375,7 @@ const i = _plFloatLrcIdxNow();
 const line = (i >= 0 && Array.isArray(plLrcLines)) ? plLrcLines[i] : null;
 const cur = (line && line.txt) ? line.txt : '';
 if (cur) {
-const tr = String((line && line.tr) || '').trim();
+const tr = _plLrcTrOn() ? String((line && line.tr) || '').trim() : '';
 return { big: cur, small: tr || _plFloatLrcNextNow() || (t ? t.name : '') };
 }
 const who = _plRoot().withCid ? ' · ' + _plName(_plRoot().withCid) + ' 在陪你听' : '';
@@ -3388,7 +3447,7 @@ const favOn = !!(Array.isArray(_plRoot().favs) && _plRoot().favs.indexOf(t.id) >
 const HEART = 'M12 20.1c-.3 0-.6-.1-.8-.3C8.6 17.6 3 13.6 3 9.1 3 6.3 5.2 4.2 8 4.2c1.6 0 3.1.7 4 1.9 1-1.2 2.4-1.9 4-1.9 2.8 0 5 2.1 5 4.9 0 4.5-5.6 8.5-8.2 10.6-.2.2-.5.4-.8.4z';
 el.innerHTML = '<span class="pl-float-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
 '<i class="pl-float-prog" aria-hidden="true"><i id="plFloatFill"></i></i>' +
-'<span class="pl-float-av" aria-hidden="true">' + (t.pic ? _plNetImg(t.pic) : _plArtHTML(t, true)) + '</span>' +
+'<span class="pl-float-av" aria-hidden="true">' + (plPicOf(t) ? _plNetImg(plPicOf(t)) : _plArtHTML(t, true)) + '</span>' +
 '<span class="pl-float-tx"><b>' + fBig + '</b><small>' + fSmall + '</small></span>' +
 '<button type="button" class="pl-float-btn" id="plFloatPrev" aria-label="上一首"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 6h2v12H7zM18 18V6l-8.5 6z"/></svg></button>' +
 '<button type="button" class="pl-float-btn" id="plFloatPlay" data-on="' + (playing ? '1' : '0') + '" aria-label="播放或暂停"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>' +
@@ -3477,16 +3536,18 @@ return '<div class="plm-row' + (mine ? ' me' : '') + '">' +
 (mine ? '<span class="plm-av">' + av + '</span>' : '') + '</div>';
 }
 function _plmCoverHTML(t) {
-if (t && t.pic) return '<img src="' + escapeHTML(t.pic) + '" alt="" decoding="async" onerror="this.remove()">';
+const pic = plPicOf(t);
+if (pic) return '<img src="' + escapeHTML(pic) + '" alt="" decoding="async" onerror="this.remove()">';
 const nm = t ? String(t.name || t.artist || '').trim() : '';
 return '<span class="plm-cov-ph" aria-hidden="true"><i>' + escapeHTML(nm ? nm.slice(0, 1) : '♪') + '</i></span>';
 }
 function _plmBgPaint(t) {
 const bg = document.getElementById('plmBg');
 if (!bg) return;
-const pic = (t && t.pic) || '';
-if (bg.dataset.pic === pic) return;
-bg.dataset.pic = pic;
+const pic = plPicOf(t) || '';
+const pk = _plPicKey(t);
+if (bg.dataset.pic === pk) return;
+bg.dataset.pic = pk;
 bg.innerHTML = pic ? '<img src="' + escapeHTML(pic) + '" alt="" decoding="async" onerror="this.remove()">' : '';
 }
 function renderPlmPage() {
@@ -3579,7 +3640,7 @@ if (!plState.words) return;
 const t0 = (typeof plCur === 'function') ? plCur() : null;
 const ti = document.getElementById('plmWordsTitle');
 if (ti) ti.textContent = t0 ? (t0.name || '') : '';
-const key = plLrcKey + '|' + (plLrcLines ? plLrcLines.length : 0) + '|' + (plLrcSay || '');
+const key = plLrcKey + '|' + (plLrcLines ? plLrcLines.length : 0) + '|' + (plLrcSay || '') + '|' + (_plLrcTrOn() ? '1' : '0');
 if (!force && key === _plmWordsKey) return;
 _plmWordsKey = key;
 const rows = Array.isArray(plLrcLines) ? plLrcLines : [];
@@ -3588,9 +3649,10 @@ box.innerHTML = '<div class="plmp-words-empty"><p>' + escapeHTML(plLrcSay || '�
 (plCur() ? '<button type="button" class="plmp-words-retry" data-plm-lrcget="1">重新取一次</button>' : '') + '</div>';
 return;
 }
+const trOn = _plLrcTrOn();
 box.innerHTML = rows.map(l => '<div class="plmp-wline" data-lrc-t="' + l.t + '">' +
 (l.txt ? escapeHTML(l.txt) : '&nbsp;') +
-(l.tr ? '<span>' + escapeHTML(l.tr) + '</span>' : '') + '</div>').join('');
+((trOn && l.tr) ? '<span>' + escapeHTML(l.tr) + '</span>' : '') + '</div>').join('');
 _plmWordsIdx = -2;
 _plmWordsFollow(true);
 }
@@ -3700,7 +3762,7 @@ ctx.textAlign = 'left';
 }
 function _plPipCoverLoad(h, t) {
 h.tid = t.id; h.cover = null;
-const src = t.pic ? String(t.pic) : '';
+const src = plPicOf(t) ? String(plPicOf(t)) : '';
 if (!src) return;
 const img = new Image();
 img.crossOrigin = 'anonymous';
@@ -4495,7 +4557,7 @@ const rows = q.slice(1, 4).map(plById).filter(Boolean);
 ul.hidden = !rows.length;
 ul.innerHTML = rows.length ? rows.map(x =>
 '<button type="button" class="pl-f-upl-row" data-pl-upid="' + escapeHTML(x.id) + '">' +
-'<span class="pl-f-upl-cov">' + (x.pic ? _plNetImg(x.pic) : _plArtHTML(x, true)) + '</span>' +
+'<span class="pl-f-upl-cov">' + (plPicOf(x) ? _plNetImg(plPicOf(x)) : _plArtHTML(x, true)) + '</span>' +
 '<span class="pl-f-upl-tx"><span class="pl-f-upl-nm">' + escapeHTML(x.name) + '</span></span>' +
 '<span class="pl-f-upl-du">' + (_plDurText(x) || '—') + '</span></button>').join('') : '';
 _plUpNextFit(ul, rows.length);
@@ -4516,8 +4578,9 @@ if (cover) cover.hidden = !!plState.lrc;
 if (lrcBox) lrcBox.hidden = !plState.lrc;
 if (plState.lrc || _plFloatLrcOn()) plLrcEnsure();
 const cvb = document.querySelector('#playerFull .pl-cover-box');
-if (cvb) { const want = (t && t.pic) ? String(t.pic) : ''; if (cvb.dataset.pic !== want) { cvb.dataset.pic = want;
-cvb.innerHTML = want ? _plNetImg(want, true) : _plArtHTML(t);
+if (cvb) { const wantPic = t ? String(plPicOf(t)) : ''; const want = _plPicKey(t);
+if (cvb.dataset.pic !== want) { cvb.dataset.pic = want;
+cvb.innerHTML = wantPic ? _plNetImg(wantPic, true) : _plArtHTML(t);
 const im = cvb.querySelector('img');
 if (im) im.addEventListener('error', () => {
 if (cvb.dataset.pic !== want) return;
@@ -4599,9 +4662,47 @@ var plLrcKey = '', plLrcLines = null, plLrcSay = '', plLrcIdx = -1;
 var plLrcHold = 0;
 var PL_LRC_SZ_KEY = 'ordinal-pl-lrcsz';
 var PL_LRC_SIZES = [14, 16, 19];
+var PL_LRC_TR_KEY = 'ordinal-pl-lrc-tr';
+var PL_LRC_OFF_KEY = 'ordinal-pl-lrc-off';
+var PL_LRC_OFF_MIN = -5, PL_LRC_OFF_MAX = 5;
 function _plLrcSz() {
 let v = 0; try { v = Number(localStorage.getItem(PL_LRC_SZ_KEY)); } catch (e) {}
 return PL_LRC_SIZES.indexOf(v) >= 0 ? v : 14;
+}
+function _plLrcTrOn() { try { return localStorage.getItem(PL_LRC_TR_KEY) !== '0'; } catch (e) { return true; } }
+function _plLrcOff() {
+let v = 0; try { v = Number(localStorage.getItem(PL_LRC_OFF_KEY)); } catch (e) {}
+if (!isFinite(v)) v = 0;
+v = Math.max(PL_LRC_OFF_MIN, Math.min(PL_LRC_OFF_MAX, Math.round(v * 2) / 2));
+return v || 0;
+}
+function _plLrcOffText() {
+const v = _plLrcOff();
+if (!v) return '词同步';
+return v > 0 ? ('词提前 ' + Math.abs(v) + 's') : ('词延后 ' + Math.abs(v) + 's');
+}
+function _plLrcCur() {
+const cur = (plAudio && Number.isFinite(plAudio.currentTime)) ? plAudio.currentTime : 0;
+return cur + _plLrcOff() + 0.25;
+}
+function _plLrcSetOff(v) {
+let n = Number(v); if (!isFinite(n)) n = 0;
+n = Math.max(PL_LRC_OFF_MIN, Math.min(PL_LRC_OFF_MAX, Math.round(n * 2) / 2));
+try { if (n === 0) localStorage.removeItem(PL_LRC_OFF_KEY); else localStorage.setItem(PL_LRC_OFF_KEY, String(n)); } catch (e) {}
+_plLrcPaint();
+try { _plLrcFollow(); } catch (e) {}
+try { if (plState.words) _plmWordsFollow(true); } catch (e) {}
+try { if (typeof pipRepaint === 'function') pipRepaint('player'); } catch (e) {}
+try { showToast('歌词偏移：' + _plLrcOffText()); } catch (e) {}
+}
+function _plLrcSetTr(on) {
+try { localStorage.setItem(PL_LRC_TR_KEY, on ? '1' : '0'); } catch (e) {}
+_plLrcPaint();
+try { _plLrcFollow(); } catch (e) {}
+try { _plFloatLrcFollow(); } catch (e) {}
+try { if (plState.words) _plmWordsRender(true); } catch (e) {}
+try { if (typeof pipRepaint === 'function') pipRepaint('player'); } catch (e) {}
+try { showToast(on ? '歌词译文：显示' : '歌词译文：隐藏'); } catch (e) {}
 }
 function _plLrcParse(txt) {
 const out = [];
@@ -4804,29 +4905,38 @@ const canOwn = !!lt && (!(lt.src === 'ncm' && lt.nid) || !!lt.lrc);
 const sz = _plLrcSz();
 box.style.setProperty('--lrc-fs', sz + 'px');
 const hasLrc = !!(plLrcLines && plLrcLines.length);
+const trOn = _plLrcTrOn(), off = _plLrcOff();
+box.classList.toggle('lrc-tools-on', hasLrc);
 const sizes = '<div class="pl-lrc-sizes">' +
 '<span class="pl-lrc-sizes-l">' + ((lt && lt.lrc) ? '<button type="button" class="pl-link pl-lrc-edit" data-pl-act="lrcedit">编辑歌词</button>' : '') +
 '<button type="button" class="pl-lrc-sz' + (_plFloatLrcOn() ? ' on' : '') + '" data-pl-act="lrcfloat" aria-label="悬浮歌词开关" aria-pressed="' + (_plFloatLrcOn() ? 'true' : 'false') + '">悬浮歌词</button>' + '</span>' +
 (hasLrc ? '<span class="pl-lrc-sizes-r">' + PL_LRC_SIZES.map(s =>
 '<button type="button" class="pl-lrc-sz' + (s === sz ? ' on' : '') + '" data-pl-lrcsz="' + s + '"' +
-' aria-label="歌词字号' + (s === 14 ? '小' : s === 16 ? '中' : '大') + '">' + (s === 14 ? '小' : s === 16 ? '中' : '大') + '</button>').join('') + '</span>' : '') + '</div>';
+' aria-label="歌词字号' + (s === 14 ? '小' : s === 16 ? '中' : '大') + '">' + (s === 14 ? '小' : s === 16 ? '中' : '大') + '</button>').join('') + '</span>' : '') +
+(hasLrc ? '<div class="pl-lrc-tools">' +
+'<span class="pl-lrc-tools-g"><button type="button" class="pl-lrc-sz' + (trOn ? ' on' : '') + '" data-pl-act="lrctr" aria-label="显示或隐藏歌词译文" aria-pressed="' + (trOn ? 'true' : 'false') + '">译文</button></span>' +
+'<span class="pl-lrc-tools-g"><button type="button" class="pl-lrc-sz pl-lrc-offb" data-pl-lrcoff="0.5" aria-label="歌词提前半秒">提前</button>' +
+'<span class="pl-lrc-offv" id="plLrcOffV" title="歌词比声音慢＝点提前；歌词比声音快＝点延后">' + escapeHTML(_plLrcOffText()) + '</span>' +
+'<button type="button" class="pl-lrc-sz pl-lrc-offb" data-pl-lrcoff="-0.5" aria-label="歌词延后半秒">延后</button>' +
+(off ? '<button type="button" class="pl-lrc-sz pl-lrc-offzero" data-pl-act="lrcoffzero" aria-label="歌词偏移归零">归零</button>' : '') +
+'</span></div>' : '') + '</div>';
 box.innerHTML = sizes +
 (plLrcSay ? '<div class="pl-lrc-say">' + escapeHTML(plLrcSay) +
 (canRetry ? '<button type="button" class="pl-link pl-lrc-retry" data-pl-act="lrcagain">重新取一次</button>' : '') +
 (canOwn ? '<button type="button" class="pl-link pl-lrc-retry" data-pl-act="lrcedit">' + (lt && lt.lrc ? '编辑这份歌词' : '配一份歌词') + '</button>' : '') + '</div>' : '') +
 (plLrcLines || []).map(l => '<div class="pl-lrc-line" data-lrc-t="' + l.t + '">' + (l.txt ? escapeHTML(l.txt) : '&nbsp;') +
-(l.tr ? '<span class="pl-lrc-tr">' + escapeHTML(l.tr) + '</span>' : '') + '</div>').join('');
+((trOn && l.tr) ? '<span class="pl-lrc-tr">' + escapeHTML(l.tr) + '</span>' : '') + '</div>').join('');
 box.scrollTop = 0; plLrcIdx = -1;
 try { if (typeof _plmWordsRender === 'function') _plmWordsRender(false); } catch (e) {}
 }
 function _plLrcFollow() {
-const cur = plAudio && Number.isFinite(plAudio.currentTime) ? plAudio.currentTime : 0;
+const cur = _plLrcCur();
 const has = Array.isArray(plLrcLines) && !!plLrcLines.length;
 if (plState.lrc && has) {
 const box = document.getElementById('plfLrc');
 if (box && !box.hidden) {
 let i = -1;
-for (let k = 0; k < plLrcLines.length; k++) { if (plLrcLines[k].t <= cur + 0.25) i = k; else break; }
+for (let k = 0; k < plLrcLines.length; k++) { if (plLrcLines[k].t <= cur) i = k; else break; }
 if (i !== plLrcIdx) {
 plLrcIdx = i;
 const els = box.querySelectorAll('.pl-lrc-line');
@@ -5818,7 +5928,7 @@ const p = _plRoot(), cur = plCur();
 const q = (Array.isArray(p.queue) ? p.queue : []).map(plById).filter(Boolean);
 const row = (t, now) => '<div class="pl-q-row' + (now ? ' now' : '') + '" data-pl-qid="' + escapeHTML(t.id) + '">' +
 (now ? '' : '<button type="button" class="pl-q-grip" aria-label="按住拖动排序"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="5.5" r="1.7"/><circle cx="15" cy="5.5" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18.5" r="1.7"/><circle cx="15" cy="18.5" r="1.7"/></svg></button>') +
-_plCovHTML(t.pic) +
+_plCovHTML(plPicOf(t), undefined, t) +
 '<span class="pl-tx"><span class="pl-nm">' + escapeHTML(t.name) + '</span>' +
 '<span class="pl-ar">' + escapeHTML((t.artist ? t.artist + ' · ' : '') + _plSrcLabel(t) + (t.dur ? ' · ' + _plDur(t.dur) : '')) + '</span></span>' +
 (now ? '<span class="pl-q-tag">正在播</span>'
@@ -6438,8 +6548,12 @@ plMenu = id;
 plInviteAny = false;
 _plSheetTitle('这一首');
 box.innerHTML = '<div class="pl-song">' + _plNoteSvg() + '<span class="pl-tx"><span class="pl-nm">' + escapeHTML(t.name) + '</span>' +
-'<span class="pl-ar">' + escapeHTML((t.artist ? t.artist + ' · ' : '') + _plSrcLabel(t) + (t.dur ? ' · ' + _plDur(t.dur) : '')) + '</span></span></div>' +
+'<span class="pl-ar">' + escapeHTML((t.artist ? t.artist + ' · ' : '') + (t.album ? t.album + ' · ' : '') + _plSrcLabel(t) + (t.dur ? ' · ' + _plDur(t.dur) : '')) + '</span></span></div>' +
 '<div class="pl-set-row" data-pl-act="rename"><span class="pl-tx"><b>改个名字</b><small>曲库里显示的名字·直链与本机文件也能改</small></span><span class="pl-chev">›</span></div>' +
+'<div class="pl-set-row" data-pl-act="editartist"><span class="pl-tx"><b>改歌手</b><small>' + (t.artist ? '现在：' + escapeHTML(t.artist) : '本机文件自动读标签·也可以手动填') + '</small></span><span class="pl-chev">›</span></div>' +
+'<div class="pl-set-row" data-pl-act="editalbum"><span class="pl-tx"><b>改专辑</b><small>' + (t.album ? '现在：' + escapeHTML(t.album) : '专辑名（可选）') + '</small></span><span class="pl-chev">›</span></div>' +
+'<div class="pl-set-row" data-pl-act="editcover"><span class="pl-tx"><b>' + (t.cover ? '换一张封面' : '换封面') + '</b><small>' + (t.cover ? '本机封面存在这台设备上·点开可换图' : '从相册选一张图·只存在这台设备上') + '</small></span><span class="pl-chev">›</span></div>' +
+(t.cover ? '<div class="pl-set-row" data-pl-act="coverwipe"><span class="pl-tx"><b>移除本机封面</b><small>' + (t.pic ? '移除后退回网易云/直链自带封面' : '移除后回到字卡封套') + '</small></span><span class="pl-chev">›</span></div>' : '') +
 (plCur() && plCur().id === id ? '<div class="pl-set-row" data-pl-act="replay"><span class="pl-tx"><b>重播这一首</b><small>把进度拨回 0:00 从头再放一遍</small></span><span class="pl-chev">›</span></div>' : '') +
 '<div class="pl-set-row" data-pl-act="queue"><span class="pl-tx"><b>下一首播</b><small>排进队列·' + ((p.queue || []).length ? '现在 ' + (p.queue || []).length + ' 首待发' : '队列现在是空的') + '</small></span><span class="pl-chev">›</span></div>' +
 '<div class="pl-set-row" data-pl-act="fav"><span class="pl-tx"><b>' + (faved ? '取消收藏' : '收藏这一首') + '</b><small>' + (faved ? '从「收藏」那一面拿掉' : '进我自己的那一本') + '</small></span><span class="pl-chev">›</span></div>' +
@@ -6510,6 +6624,225 @@ return '<button type="button" class="pl-inv-row' + (cur === c.id ? ' on' : '') +
 '<button type="button" class="pl-link" data-pl-act="back">回去</button>';
 _plMask('plMenuMask', true);
 }
+function _plMetaAscii(b) { let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return s; }
+function _plMetaDecode(b, enc) {
+if (!b || !b.length) return '';
+try {
+let label = enc === 1 ? 'utf-16le' : enc === 2 ? 'utf-16be' : enc === 3 ? 'utf-8' : 'iso-8859-1';
+let u = b;
+if (enc === 1) {
+if (b.length >= 2 && b[0] === 0xFE && b[1] === 0xFF) { label = 'utf-16be'; u = b.subarray(2); }
+else if (b.length >= 2 && b[0] === 0xFF && b[1] === 0xFE) { label = 'utf-16le'; u = b.subarray(2); }
+}
+let s = new TextDecoder(label).decode(u);
+const parts = s.split(/\u0000+/).map(x => x.trim()).filter(Boolean);
+return parts.join(' / ').trim();
+} catch (e) {
+let s = '';
+for (let i = 0; i < b.length; i++) if (b[i]) s += String.fromCharCode(b[i]);
+return s.trim();
+}
+}
+function _plMetaLegacy(b) {
+const raw = String(b || '').split('\u0000')[0];
+try { return new TextDecoder('gbk').decode(b).split('\u0000')[0].trim(); } catch (e) { return raw.trim(); }
+}
+function _plMetaPicMime(mime, bytes) {
+let m = String(mime || '').trim().toLowerCase();
+if (m && !/^image\//.test(m)) m = 'image/' + (m === 'jpg' || m === 'jpeg' ? 'jpeg' : m);
+if (!/^image\//.test(m)) {
+if (bytes[0] === 0xFF && bytes[1] === 0xD8) m = 'image/jpeg';
+else if (bytes[0] === 0x89 && bytes[1] === 0x50) m = 'image/png';
+else if (bytes[0] === 0x47 && bytes[1] === 0x49) m = 'image/gif';
+else if (bytes[0] === 0x52 && bytes[1] === 0x49) m = 'image/webp';
+else m = '';
+}
+return m;
+}
+function _plMetaId3Apic(d, v22) {
+if (!d || d.length < 6) return null;
+let pos = 0;
+const enc = d[pos++];
+let mime = '';
+if (v22) { const fmt = _plMetaAscii(d.subarray(pos, pos + 3)).toUpperCase(); pos += 3; mime = fmt === 'JPG' ? 'image/jpeg' : fmt === 'PNG' ? 'image/png' : ('image/' + fmt.toLowerCase()); }
+else {
+const st = pos; while (pos < d.length && d[pos] !== 0) pos++;
+mime = _plMetaDecode(d.subarray(st, pos), 0); if (pos < d.length) pos++;
+}
+if (pos >= d.length) return null;
+pos++;
+if (enc === 1 || enc === 2) {
+while (pos + 1 < d.length) { if (d[pos] === 0 && d[pos + 1] === 0) { pos += 2; break; } pos += 2; }
+} else {
+while (pos < d.length && d[pos] !== 0) pos++;
+if (pos < d.length) pos++;
+}
+if (pos >= d.length) return null;
+const bytes = d.subarray(pos);
+if (!bytes.length) return null;
+const m = _plMetaPicMime(mime, bytes);
+return m ? { mime: m, bytes: bytes } : null;
+}
+function _plMetaId3(buf) {
+const out = {};
+if (!buf || buf.length < 10 || buf[0] !== 0x49 || buf[1] !== 0x44 || buf[2] !== 0x33) return out;
+const ver = buf[3]; if (ver < 2 || ver > 4) return out;
+const flags = buf[5];
+const sync = (b, o) => ((b[o] & 0x7f) << 21) | ((b[o + 1] & 0x7f) << 14) | ((b[o + 2] & 0x7f) << 7) | (b[o + 3] & 0x7f);
+const tagSize = sync(buf, 6);
+let pos = 10, end = Math.min(buf.length, 10 + tagSize);
+if (flags & 0x40) {
+if (ver === 3 && pos + 4 <= end) { const eh = (((buf[pos] << 24) | (buf[pos + 1] << 16) | (buf[pos + 2] << 8) | buf[pos + 3]) >>> 0); pos += 4 + eh; }
+else if (ver === 4 && pos + 4 <= end) pos += sync(buf, pos);
+}
+while (pos + (ver === 2 ? 6 : 10) <= end) {
+let id = '', sz = 0, hdr = 0;
+if (ver === 2) {
+id = _plMetaAscii(buf.subarray(pos, pos + 3)); if (!/^[A-Z0-9]{3}$/.test(id)) break;
+sz = (buf[pos + 3] << 16) | (buf[pos + 4] << 8) | buf[pos + 5]; hdr = 6;
+} else {
+id = _plMetaAscii(buf.subarray(pos, pos + 4)); if (!/^[A-Z0-9]{4}$/.test(id)) break;
+sz = ver === 4 ? sync(buf, pos + 4) : ((((buf[pos + 4] << 24) | (buf[pos + 5] << 16) | (buf[pos + 6] << 8) | buf[pos + 7]) >>> 0));
+hdr = 10;
+}
+if (!sz || pos + hdr + sz > end) break;
+const d = buf.subarray(pos + hdr, pos + hdr + sz);
+pos += hdr + sz;
+if (id === 'TIT2' || id === 'TT2') { if (!out.title) out.title = _plMetaDecode(d.subarray(1), d[0]); }
+else if (id === 'TPE1' || id === 'TP1') { if (!out.artist) out.artist = _plMetaDecode(d.subarray(1), d[0]); }
+else if (id === 'TALB' || id === 'TAL') { if (!out.album) out.album = _plMetaDecode(d.subarray(1), d[0]); }
+else if (id === 'APIC' || id === 'PIC') { if (!out.cover) { const c = _plMetaId3Apic(d, id === 'PIC'); if (c) out.cover = c; } }
+}
+return out;
+}
+function _plMetaFlac(buf) {
+const out = {};
+if (!buf || buf.length < 8 || !(buf[0] === 0x66 && buf[1] === 0x4C && buf[2] === 0x61 && buf[3] === 0x43)) return out;
+const be32 = (b, o) => (((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0);
+let pos = 4;
+while (pos + 4 <= buf.length) {
+const head = buf[pos], last = !!(head & 0x80), type = head & 0x7f;
+const len = (buf[pos + 1] << 16) | (buf[pos + 2] << 8) | buf[pos + 3];
+pos += 4;
+if (pos + len > buf.length) break;
+const d = buf.subarray(pos, pos + len);
+if (type === 0 && len >= 18) {
+const rate = (d[10] << 12) | (d[11] << 4) | (d[12] >> 4);
+const total = ((d[13] & 0x0F) * 4294967296) + ((d[14] << 24) >>> 0) + (d[15] << 16) + (d[16] << 8) + d[17];
+if (rate > 0 && total > 0) out.dur = Math.round(total / rate);
+} else if (type === 4 && len >= 8) {
+let p = 0;
+const le32 = () => { const v = (d[p] | (d[p + 1] << 8) | (d[p + 2] << 16) | (d[p + 3] << 24)) >>> 0; p += 4; return v; };
+const vlen = le32(); p += vlen;
+if (p + 4 <= len) {
+const cnt = le32();
+for (let i = 0; i < cnt && p + 4 <= len; i++) {
+const cl = le32(); if (!cl || p + cl > len) break;
+const s = new TextDecoder('utf-8').decode(d.subarray(p, p + cl)); p += cl;
+const eq = s.indexOf('='); if (eq <= 0) continue;
+const k = s.slice(0, eq).toUpperCase(), v = s.slice(eq + 1).trim();
+if (!v) continue;
+if (k === 'TITLE' && !out.title) out.title = v;
+else if (k === 'ARTIST') out.artist = out.artist ? (out.artist.indexOf(v) >= 0 ? out.artist : out.artist + ' / ' + v) : v;
+else if (k === 'ALBUM' && !out.album) out.album = v;
+}
+}
+} else if (type === 6 && len > 32) {
+try {
+let p = 0;
+const be = () => { const v = be32(d, p); p += 4; return v; };
+be();
+const ml = be(); const mime = _plMetaAscii(d.subarray(p, p + ml)); p += ml;
+const dl = be(); p += dl;
+p += 16;
+const bl = be();
+if (!out.cover && bl > 0 && p + bl <= len) {
+const bytes = d.subarray(p, p + bl);
+const m = _plMetaPicMime(mime, bytes);
+if (m) out.cover = { mime: m, bytes: bytes };
+}
+} catch (e) {}
+}
+pos += len;
+if (last) break;
+}
+return out;
+}
+function _plReadFileMeta(file) {
+return Promise.resolve().then(() => {
+const out = { title: '', artist: '', album: '', dur: 0, cover: null };
+if (!file || !file.size) return out;
+const headP = file.slice(0, Math.min(file.size, 10)).arrayBuffer().then(ab => new Uint8Array(ab));
+return headP.then(first => {
+if (first.length >= 10 && first[0] === 0x49 && first[1] === 0x44 && first[2] === 0x33) {
+const tagSize = ((first[6] & 0x7f) << 21) | ((first[7] & 0x7f) << 14) | ((first[8] & 0x7f) << 7) | (first[9] & 0x7f);
+const total = Math.min(file.size, 10 + tagSize, 8 * 1024 * 1024);
+return file.slice(0, total).arrayBuffer().then(ab => Object.assign(out, _plMetaId3(new Uint8Array(ab))));
+}
+if (first.length >= 4 && first[0] === 0x66 && first[1] === 0x4C && first[2] === 0x61 && first[3] === 0x43) {
+const total = Math.min(file.size, 4 * 1024 * 1024);
+return file.slice(0, total).arrayBuffer().then(ab => Object.assign(out, _plMetaFlac(new Uint8Array(ab))));
+}
+return null;
+}).then(() => {
+const needV1 = (!out.title || !out.artist || !out.album) && file.size >= 128;
+if (!needV1) return out;
+return file.slice(file.size - 128).arrayBuffer().then(ab => {
+const t = new Uint8Array(ab);
+if (t[0] === 0x54 && t[1] === 0x41 && t[2] === 0x47) {
+const cut = (a, b) => { let e = b; while (e > a && (t[e - 1] === 0 || t[e - 1] === 0x20)) e--; return _plMetaLegacy(t.subarray(a, e)); };
+if (!out.title) out.title = cut(3, 33);
+if (!out.artist) out.artist = cut(33, 63);
+if (!out.album) out.album = cut(63, 93);
+}
+return out;
+}, () => out);
+}).then(() => {
+out.title = String(out.title || '').trim().slice(0, 80);
+out.artist = String(out.artist || '').trim().slice(0, 80);
+out.album = String(out.album || '').trim().slice(0, 120);
+out.dur = Math.max(0, Math.round(Number(out.dur) || 0));
+return out;
+});
+}).catch(() => ({ title: '', artist: '', album: '', dur: 0, cover: null }));
+}
+function _plCoverFromBlob(blob) {
+return new Promise(resolve => {
+if (!blob) { resolve(''); return; }
+const done = v => resolve(typeof v === 'string' ? v : '');
+const viaRead = () => {
+try {
+const rd = new FileReader();
+rd.onload = () => {
+const raw = String(rd.result || '');
+if (!raw) { done(''); return; }
+if (typeof compressImageDataURL === 'function') { compressImageDataURL(raw, 600, 0.82).then(done, () => done(raw)); }
+else done(raw);
+};
+rd.onerror = () => done('');
+rd.readAsDataURL(blob);
+} catch (e) { done(''); }
+};
+if (typeof _fileViaBitmap === 'function') {
+try { _fileViaBitmap(blob, 600, 0.82).then(v => { if (v) done(v); else viaRead(); }, viaRead); } catch (e) { viaRead(); }
+} else viaRead();
+});
+}
+function _plPickCover(trackId) {
+if (typeof mochiFilePick !== 'function') return;
+mochiFilePick({ id: 'plcover', accept: 'image/*', onFiles: fs => {
+const f = fs && fs[0]; if (!f) return;
+if (!/^image\//i.test(f.type || '') && !/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name || '')) { showToast('请选一张图片'); return; }
+if (f.size > 20 * 1024 * 1024) { showToast('图片太大了（超过 20MB）'); return; }
+showToast('正在处理封面…');
+_plCoverFromBlob(f).then(data => {
+const t = plById(trackId); if (!t) return;
+if (!data || data.length < 32) { showToast('这张图读不出来'); return; }
+_plCoverSet(t, data);
+showToast('封面换好了');
+});
+}});
+}
 var PL_FILE_BATCH = 100;
 var plFileBusy = '';
 function plAddFiles(files) {
@@ -6518,7 +6851,12 @@ if (!all.length) return;
 if (plFileBusy) { try { showToast('这一批还在收·' + plFileBusy); } catch (e) {} return; }
 const list = all.slice(0, PL_FILE_BATCH), over = all.length - list.length;
 const have = {};
-plTracks().forEach(t => { if (t && t.src === 'file') { const k = String(t.name || ''); (have[k] = have[k] || []).push(Number(t.fsize) || 0); } });
+plTracks().forEach(t => {
+if (!t || t.src !== 'file') return;
+const sizes = [Number(t.fsize) || 0];
+const keys = [String(t.fname || ''), String(t.name || '')];
+keys.forEach((k, i) => { if (k && (i === 0 || k !== keys[0])) (have[k] = have[k] || []).push.apply(have[k], sizes); });
+});
 const isDup = (nm, size) => (have[nm] || []).some(s => !s || !size || s === size);
 const ids = [];
 let ok = 0, dup = 0, big = 0, bad = 0, at = 0;
@@ -6549,12 +6887,27 @@ if (isDup(nm, size)) { dup++; setTimeout(one, 0); return; }
 have[nm] = (have[nm] || []).concat([size]);
 const id = 'tr' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
 const fid = 'f' + id;
+_plReadFileMeta(f).catch(() => ({})).then(meta => {
 const put = window.idbSet ? window.idbSet(PL_FILE_KEY + fid, f) : Promise.reject(new Error('no idb'));
-Promise.resolve(put).then(() => {
+return Promise.resolve(put).then(() => {
 ok++;
-_plPushTrack({ id, name: nm, artist: '', src: 'file', fid, fsize: size, dur: 0, added: Date.now() });
+const title = (meta && meta.title) ? String(meta.title).slice(0, 80) : nm;
+const artist = (meta && meta.artist) ? String(meta.artist).slice(0, 80) : '';
+const album = (meta && meta.album) ? String(meta.album).slice(0, 120) : '';
+const dur = Math.max(0, Math.round(Number(meta && meta.dur) || 0));
+_plPushTrack({ id, name: title || nm, fname: nm, artist: artist, album: album, src: 'file', fid, fsize: size, dur: dur, added: Date.now() });
 ids.push(id);
+const cv = meta && meta.cover;
+if (!cv || !cv.bytes || !cv.bytes.length) { one(); return; }
+return _plCoverFromBlob(new Blob([cv.bytes], { type: cv.mime || 'image/jpeg' })).then(data => {
+if (data) {
+plPicLocal[id] = data; plPicRev[id] = (plPicRev[id] || 0) + 1;
+const tr = plById(id); if (tr) { tr.cover = 1; save(); }
+try { if (window.idbSet) { const r = window.idbSet(PL_PIC_KEY + id, data); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
+}
 one();
+}, () => { one(); });
+});
 }).catch(() => { bad++; one(); });
 };
 one();
@@ -6729,9 +7082,14 @@ renderPlayerAll();
 function plWipeLibrary() {
 const p = _plRoot();
 const ids = new Set(plTracks().map(t => t.fid).filter(Boolean));
+const cids = new Set(plTracks().filter(t => t.cover).map(t => t.id));
 p.tracks = []; p.playlists = []; p.favs = []; p.queue = []; p.current = '';
+plPicLocal = {}; plPicRev = {}; plPicMissed = {}; plPicLoading = {};
 _plStopAudio();
-if (window.idbDelete) ids.forEach(fid => window.idbDelete(PL_FILE_KEY + fid).catch(() => {}));
+if (window.idbDelete) {
+ids.forEach(fid => window.idbDelete(PL_FILE_KEY + fid).catch(() => {}));
+cids.forEach(id => window.idbDelete(PL_PIC_KEY + id).catch(() => {}));
+}
 save();
 renderPlayerAll();
 renderPlayerSettings();
@@ -7032,9 +7390,11 @@ showToast('已结束一起听 · 想找回就在整屏页点「挑一位陪你�
 if (hit('#plfLrcBtn')) { plState.lrc = !plState.lrc; renderPlayerFull(); if (plState.lrc) plLrcEnsure(true); return; }
 if (hit('#plfCover')) { plState.lrc = true; renderPlayerFull(); plLrcEnsure(true); return; }
 const lrcl = hit('[data-lrc-t]');
-if (lrcl) { const a = plAudio, tt = Number(lrcl.dataset.lrcT); if (a && Number.isFinite(tt)) { plLrcHold = 0; try { a.currentTime = tt; } catch (e2) {} } return; }
+if (lrcl) { const a = plAudio, tt = Number(lrcl.dataset.lrcT); if (a && Number.isFinite(tt)) { plLrcHold = 0; try { a.currentTime = Math.max(0, tt - _plLrcOff()); } catch (e2) {} } return; }
 const lsz = hit('[data-pl-lrcsz]');
 if (lsz) { try { localStorage.setItem(PL_LRC_SZ_KEY, lsz.dataset.plLrcsz); } catch (e2) {} _plLrcPaint(); return; }
+const loff = hit('[data-pl-lrcoff]');
+if (loff) { _plLrcSetOff(_plLrcOff() + Number(loff.dataset.plLrcoff || 0)); return; }
 if (hit('#plfSzBtn')) { _plFloatSzBarToggle(); return; }
 if (hit('#plfFloatBtn')) {
 const nowAt = Date.now();
@@ -7171,6 +7531,8 @@ if (kind === 'ncmapi') { plNcmApiSet(); return; }
 if (kind === 'lyrlog') { closePlayerSettings(); openPlayerLyrLog(); return; }
 if (kind === 'lyricdiag') { plLyricDiag(); return; }
 if (kind === 'lrcagain') { plLrcEnsure(true); return; }
+if (kind === 'lrctr') { _plLrcSetTr(!_plLrcTrOn()); return; }
+if (kind === 'lrcoffzero') { _plLrcSetOff(0); return; }
 if (kind === 'lrcfloat') { _plFloatLrcModeSet(!_plFloatLrcOn()); return; }
 if (kind === 'gosource') { closePlayerSettings(); openPlayerSource(); return; }
 if (kind === 'ncmtest') { plNcmTest(); return; }
@@ -7352,6 +7714,27 @@ showToast('改名了');
 }, { okText: '改名' });
 return;
 }
+if (kind === 'editartist' && plMenu) {
+const id = plMenu, t = plById(id); if (!t) { closePlayerMenu(); return; }
+window.openModal('改歌手', t.artist || '', v => {
+const tt = plById(id); if (!tt) { showToast('这首已经不在曲库里了'); return; }
+tt.artist = String(v || '').trim().slice(0, 80); save(); closePlayerMenu(); renderPlayerAll();
+if (plCur() === tt) { try { _plMediaSync(tt, !!(plAudio && !plAudio.paused)); } catch (e) {} }
+showToast(tt.artist ? '歌手已改为 ' + tt.artist : '已清空歌手');
+}, { okText: '保存' });
+return;
+}
+if (kind === 'editalbum' && plMenu) {
+const id = plMenu, t = plById(id); if (!t) { closePlayerMenu(); return; }
+window.openModal('改专辑', t.album || '', v => {
+const tt = plById(id); if (!tt) { showToast('这首已经不在曲库里了'); return; }
+tt.album = String(v || '').trim().slice(0, 120); save(); closePlayerMenu(); renderPlayerAll();
+showToast(tt.album ? '专辑已改为 ' + tt.album : '已清空专辑');
+}, { okText: '保存' });
+return;
+}
+if (kind === 'editcover' && plMenu) { const id = plMenu; closePlayerMenu(); _plPickCover(id); return; }
+if (kind === 'coverwipe' && plMenu) { const id = plMenu; closePlayerMenu(); _plCoverDrop(id); showToast('本机封面已移除'); return; }
 if (kind === 'queue' && plMenu) { plQueueNext(plMenu); closePlayerMenu(); return; }
 if (kind === 'fav' && plMenu) { plToggleFav(plMenu); closePlayerMenu(); return; }
 if (kind === 'lrcfile' && plMenu) { const id = plMenu; closePlayerMenu(); openPlayerLyrics(id); return; }
