@@ -2576,6 +2576,7 @@ body[data-settings-solo="1"] #settingsList > .set-diag{display:none!important}
 body[data-settings-solo="1"] .setting-card[data-fold="deskbg"].look-bg-empty .look-bg-opt{display:none!important}
 body[data-settings-solo="1"] .setting-card[data-fold="deskbg"]:not(.look-bg-empty) .look-bg-empty-note{display:none}
 body[data-settings-solo="1"] #settingsList .look-keep > .fold-hd{display:none}
+body[data-settings-solo="1"] #settingsList .look-keep > .fold-bd{display:block}
 body[data-settings-solo="1"] #accentCustomChip{display:none}
 html.frost-lite body[data-settings-solo="1"] #frostCard .look-frost-real{display:none!important}
 html:not(.frost-lite):not(.ios-pin):not(.mo-lite) body[data-settings-solo="1"] #frostCard .look-frost-fill{display:none!important}
@@ -2897,7 +2898,7 @@ box-shadow:inset 0 1px 3px rgba(var(--shadow-rgb),.12),inset 0 -1px 0 rgba(var(-
 #mateView .check-item input[type="checkbox"]:checked:active::after{transform:translateX(18px) scale(.88)}
 #mateView [data-mate-grp="look"]{
 --apj-top:calc(-1 * (var(--safe-t,env(safe-area-inset-top,0px)) + 12px) + var(--mate-tabs-h,39px));
---apj-h:62px;
+--apj-h:78px;
 }
 #apJump{position:sticky;
 top:-12px;top:calc(-1 * (var(--safe-t,env(safe-area-inset-top,0px)) + 12px));top:var(--apj-top);
@@ -6176,6 +6177,16 @@ text-decoration-color:color-mix(in srgb,var(--muted) 55%,transparent);text-under
 .more-manage-hint{margin:0 var(--gutter);padding:0 var(--spc-2) var(--spc-10);
 font-size:var(--fs-xs);color:var(--muted);line-height:1.55}
 .more-manage-hint[hidden]{display:none}
+#cdSetMask .fs-sheet-bar,
+#cdSetMask .fs-sheet-body{width:100%;max-width:560px;margin-left:auto;margin-right:auto;
+box-sizing:border-box;padding-left:20px;padding-right:20px}
+#cdSetMask[hidden]{display:none}
+.cd-set-host{display:flex;flex-direction:column;padding-bottom:8px}
+.cd-set-host .ap-row{padding:11px 0;margin-bottom:0;border-bottom:1px solid rgba(var(--ink-rgb),.055);flex-wrap:nowrap}
+.cd-set-host .ap-row:last-of-type{border-bottom:0}
+.cd-set-host .ap-row>span{font-size:14px}
+.cd-set-host .cd-sub{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.cd-set-host .data-note{margin-top:10px}
 .fit-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 18px calc(28px + env(safe-area-inset-bottom,0px))}
 .fit-list::-webkit-scrollbar{width:0;height:0;display:none}
 .fit-list .empty-state{padding:38px 20px}
@@ -14575,8 +14586,13 @@ body[data-view=more] #moreList{padding:0 var(--gutter) calc(18px + env(safe-area
 body[data-view=more][data-ap-desk=on][data-ap-deskpages~="more"] .more-list,
 body[data-view=more][data-ap-desk=on][data-ap-deskrest=on] .more-list,
 html:not([data-dark=on]) body[data-view=more][data-ap-desk=on][data-ap-deskpages~="more"] .more-list,
-html:not([data-dark=on]) body[data-view=more][data-ap-desk=on][data-ap-deskrest=on] .more-list{
+html:not([data-dark=on]) body[data-view=more][data-ap-desk=on][data-ap-deskrest=on] .more-list,
+html:not([data-dark=on]) body[data-view=more][data-ap-desk=on][data-ap-frost=on][data-ap-deskpages~="more"] .more-list,
+html:not([data-dark=on]) body[data-view=more][data-ap-desk=on][data-ap-frost=on][data-ap-deskrest=on] .more-list,
+body[data-view=more][data-ap-desk=on][data-ap-frost=on][data-ap-deskpages~="more"] .more-list,
+body[data-view=more][data-ap-desk=on][data-ap-frost=on][data-ap-deskrest=on] .more-list{
 background:none;border:0;border-radius:0;box-shadow:none;
+-webkit-backdrop-filter:none;backdrop-filter:none;
 }
 #moreView{--more-ic:clamp(20px,calc(var(--ico-more,72px) * .3),28px)}
 .more-tabs{display:flex;gap:6px;margin:0 0 12px}
@@ -14604,7 +14620,7 @@ body[data-view=more] #moreList .more-line,
 body[data-view=more] .more-duo-btn,
 body[data-view=more] #moreList .more-hub{
 position:relative;display:flex;align-items:center;justify-content:flex-start;
-gap:12px;width:100%;min-height:48px;padding:0 14px;margin:0 0 7px;
+gap:12px;width:100%;min-height:56px;padding:8px 14px;margin:0 0 7px;
 background:var(--surface);border:1px solid var(--hair);border-radius:15px;box-shadow:none;
 text-align:left;color:var(--ink);font-family:inherit;
 -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
@@ -14652,6 +14668,13 @@ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body[data-view=more] #moreList .more-tools-grp .more-line,
 body[data-view=more] #moreList .more-tools-grp .more-duo-btn,
 body[data-view=more] #moreList .more-tools-grp .more-hub{min-height:56px;padding:8px 14px}
+body[data-ap-moredesc="off"] #moreList .more-tx2 small{display:none}
+body[data-ap-moredesc="off"][data-view=more] #moreList .more-line,
+body[data-ap-moredesc="off"][data-view=more] #moreList .more-tools-grp .more-line,
+body[data-ap-moredesc="off"][data-view=more] #moreList .more-duo-btn,
+body[data-ap-moredesc="off"][data-view=more] #moreList .more-tools-grp .more-duo-btn,
+body[data-ap-moredesc="off"][data-view=more] #moreList .more-hub,
+body[data-ap-moredesc="off"][data-view=more] #moreList .more-tools-grp .more-hub{min-height:48px;padding:0 14px}
 @media (max-width:350px){
 body[data-view=more] #moreList .more-line,
 body[data-view=more] .more-duo-btn,
@@ -14867,6 +14890,7 @@ text-align:left;font-family:inherit;color:var(--ink);position:relative;
 -webkit-tap-highlight-color:transparent;cursor:pointer;
 }
 body[data-view=chathome] .chome-card:active{background:var(--press)}
+body[data-view=chathome] .chome-card[hidden]{display:none}
 body[data-view=chathome] .chome-top .chome-card{margin:0;min-height:152px}
 .chome-t{
 display:block;margin-top:6px;font-family:var(--font-display);font-size:18px;font-weight:800;
@@ -14923,7 +14947,7 @@ line-height:1.1;letter-spacing:-.02em;color:var(--ink);
 .chome-space-foot .chome-meta{margin-top:0;padding-top:0;min-width:0}
 .chome-photos{
 display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
-margin-top:16px;width:100%;padding-top:4px;
+margin-top:16px;width:100%;max-width:306px;padding-top:6px;justify-content:start;
 }
 .chome-photo{
 position:relative;min-width:0;aspect-ratio:4/5;padding:3px 3px 8px;border-radius:2px;
@@ -14934,11 +14958,31 @@ transform:rotate(-1.8deg);
 .chome-photo:nth-child(2){transform:rotate(1.4deg)}
 .chome-photo:nth-child(3){transform:rotate(-.6deg)}
 .chome-photo::before{
-content:"";position:absolute;top:-5px;left:50%;width:5px;height:5px;border-radius:50%;
+content:"";position:absolute;top:-6px;left:50%;width:5px;height:5px;border-radius:50%;
 transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fff,#8a8378);
 box-shadow:0 1px 2px rgba(var(--shadow-rgb),.28);
 }
+.chome-photo::after{
+content:"";position:absolute;top:-5px;left:50%;width:15px;height:8px;transform:translateX(-50%);
+background:
+linear-gradient(to bottom right,transparent 46%,rgba(var(--ink-rgb),.24) 46% 54%,transparent 54%),
+linear-gradient(to bottom left,transparent 46%,rgba(var(--ink-rgb),.24) 46% 54%,transparent 54%);
+}
 .chome-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px}
+.chome-photos[data-pframe="wood"] .chome-photo{
+background:linear-gradient(160deg,#a8845f,#8a6a4a);padding:5px;border-radius:1px;
+box-shadow:0 3px 10px rgba(var(--shadow-rgb),.18),0 0 0 1px rgba(90,66,46,.5);
+}
+.chome-photos[data-pframe="wood"] .chome-photo img{border-radius:0}
+.chome-photos[data-pframe="polaroid"] .chome-photo{
+background:#fff;padding:5px 5px 18px;border-radius:1px;
+box-shadow:0 3px 12px rgba(var(--shadow-rgb),.16),0 0 0 1px rgba(var(--shadow-rgb),.04);
+}
+.chome-photos[data-pframe="polaroid"] .chome-photo img{border-radius:0}
+.chome-photo-note{
+grid-column:1/-1;display:block;margin-top:-2px;text-align:center;font-size:10.5px;line-height:1.4;
+color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 .chome-house{display:flex;align-items:center;justify-content:center;grid-column:1/-1;width:100%;height:66px;color:var(--muted);opacity:.82}
 .chome-house svg{width:48px;height:48px}
 body[data-view=chathome] .chome-foot{cursor:default}
@@ -14968,7 +15012,7 @@ body[data-view=chathome] .chome-top{gap:8px}
 body[data-view=chathome] .chome-top .chome-card{padding:12px 12px 11px;min-height:146px}
 .chome-t,.chome-top .chome-t{font-size:14.5px}
 }
-body[data-view=mate] #mateView{--mate-tabs-h:53px}
+body[data-view=mate] #mateView{--mate-tabs-h:96px}
 body[data-view=mate] .mate-tags{
 display:block;
 margin:0 -14px 14px;
@@ -14977,8 +15021,9 @@ background-color:var(--page);
 border-bottom:0;
 }
 body[data-view=mate] .mate-tabs-in{
-display:flex;
-gap:3px;
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:4px;
 padding:3px;
 border-radius:12px;
 background:var(--surface);
@@ -14986,19 +15031,22 @@ border:1px solid var(--hair);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
 }
 body[data-view=mate] #mateTags .mate-tag{
-flex:1 1 0;
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
 min-width:0;
-height:32px;
-padding:0 2px;
+height:36px;
+padding:0 4px;
 border:0;
-border-radius:9px;
+border-radius:10px;
 background:none;
 color:var(--muted);
 font-family:inherit;
-font-size:12px;
+font-size:13px;
 font-weight:500;
 letter-spacing:.02em;
-line-height:1;
+line-height:1.1;
 text-align:center;
 white-space:nowrap;
 box-shadow:none;
@@ -15017,24 +15065,24 @@ body[data-view=mate] #mateView .mate-hero{padding:4px 4px 2px;margin:2px 0 2px}
 body[data-view=mate] #mateView .mate-hero-t{
 margin:8px 0 6px;
 font-family:var(--font-display);
-font-size:25px;font-weight:600;letter-spacing:.05em;line-height:1.22;
+font-size:24px;font-weight:600;letter-spacing:.04em;line-height:1.24;
 color:var(--ink);
 }
 body[data-view=mate] #mateView .mate-hero-p{
 margin:0;
-font-size:11.5px;line-height:1.72;letter-spacing:.01em;
+font-size:12px;line-height:1.72;letter-spacing:.01em;
 color:var(--muted);
 }
 body[data-view=mate] #mateView .set-sec{
 display:block;
-margin:20px 4px 10px;
+margin:26px 4px 10px;
 padding:0;
 border-top:0;
 }
 body[data-view=mate] #mateView .set-sec span{
 display:flex;align-items:center;gap:10px;
 font-family:var(--font-display);
-font-size:13.5px;font-weight:600;letter-spacing:.16em;line-height:1.3;
+font-size:13px;font-weight:600;letter-spacing:.14em;line-height:1.35;
 color:var(--ink);
 }
 body[data-view=mate] #mateView .set-sec span::after{
@@ -15043,14 +15091,14 @@ background:linear-gradient(90deg,var(--hair),transparent);
 }
 body[data-view=mate] #mateView .set-sec small{
 display:block;
-margin:4px 0 0;
-font-size:10.5px;line-height:1.5;letter-spacing:.01em;
+margin:5px 0 0;
+font-size:12px;line-height:1.55;letter-spacing:.01em;
 color:var(--muted);
 }
 body[data-view=mate] #mateView .mate-sec-cap{
 display:flex;align-items:center;gap:8px;
-margin:18px 4px 8px;
-font-size:10.5px;font-weight:600;letter-spacing:.12em;
+margin:22px 4px 8px;
+font-size:12px;font-weight:600;letter-spacing:.08em;
 color:var(--muted);
 }
 body[data-view=mate] #mateView .mate-sec-cap::after{
@@ -15075,65 +15123,66 @@ body[data-view=mate] #mateView .mate-sec-profile > .setting-card,
 body[data-view=mate] #mateView .mate-sec-profile > .mate-jump,
 body[data-view=mate] #mateView .mate-grp > .setting-card,
 body[data-view=mate] #mateView .mate-grp > .tune-entry{
-margin:0 0 9px;
+margin:0 0 10px;
 background:var(--surface);
 border:1px solid var(--hair);
 border-radius:16px;
 box-shadow:0 12px 26px -24px rgba(var(--shadow-rgb),.45),inset 0 1px 0 rgba(255,255,255,.7);
 }
 body[data-view=mate] #mateView .mate-head{padding:16px 15px;border-radius:18px}
-body[data-view=mate] #mateView .mate-cap{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+body[data-view=mate] #mateView .mate-cap{font-size:12px;letter-spacing:.06em;color:var(--muted)}
 body[data-view=mate] #mateView .mate-head .mate-name input{
 font-family:var(--font-display);
 font-size:18px;font-weight:600;letter-spacing:.03em;
 }
 body[data-view=mate] #mateView .mate-group > .setting-card:not(.fold),
 body[data-view=mate] #mateView .mate-sec-profile > .setting-card:not(.fold){
-padding:12px 14px;
+padding:13px 15px;
 }
-body[data-view=mate] #mateView .mate-jump{padding:13px 15px}
+body[data-view=mate] #mateView .mate-jump{padding:14px 15px;min-height:60px}
 body[data-view=mate] #mateView .mate-jump:active,
 body[data-view=mate] #mateView .fold-hd:active{background:var(--press);opacity:1}
+body[data-view=mate] #mateView .set-entry-row{padding:15px 16px;min-height:64px}
+body[data-view=mate] #mateView .set-entry-tx strong{font-size:15px;font-weight:600;letter-spacing:.01em}
+body[data-view=mate] #mateView .set-entry-tx small{font-size:12px;line-height:1.55;margin-top:4px}
+body[data-view=mate] #mateView label{font-size:13.5px;line-height:1.5;gap:10px;padding-top:12px;padding-bottom:12px}
 body[data-view=mate] #mateView .check-item{
 justify-content:space-between;
 gap:12px;
-min-height:44px;
-padding:10px 0;
+min-height:46px;
+padding:11px 0;
 }
 body[data-view=mate] #mateView .check-item > span{
 flex:1;min-width:0;
-font-size:13px;line-height:1.45;
+font-size:13.5px;line-height:1.55;
 }
 body[data-view=mate] #mateView .check-item > input[type="checkbox"]{order:2;flex:none}
-body[data-view=mate] #mateView .ap-row{padding:9px 0;margin-bottom:0;gap:8px 10px}
+body[data-view=mate] #mateView .ap-row{padding:10px 0;margin-bottom:0;gap:8px 10px}
 body[data-view=mate] #mateView .ap-row + .ap-row{border-top:1px solid var(--hair)}
-body[data-view=mate] #mateView .ap-row > span{font-size:12.5px;line-height:1.45}
-body[data-view=mate] #mateView .data-note{font-size:10.5px;line-height:1.65;margin:8px 0 0}
+body[data-view=mate] #mateView .ap-row > span{font-size:13px;line-height:1.5}
+body[data-view=mate] #mateView .data-note{font-size:12px;line-height:1.7;margin:8px 0 0;letter-spacing:.01em}
+body[data-view=mate] #mateView [style*="font-size:11px"]{font-size:12px!important;line-height:1.6!important}
 body[data-view=mate] #mateView .setting-subhead{
-margin:16px 0 6px;
-font-size:10.5px;font-weight:600;letter-spacing:.08em;
+margin:18px 0 6px;
+font-size:12px;font-weight:600;letter-spacing:.06em;
 color:var(--muted);
 }
 body[data-view=mate] #mateView .setting-subhead:first-child{margin-top:0}
-body[data-view=mate] #mateView .fold-hd{padding:13px 15px;min-height:0}
-body[data-view=mate] #mateView .fold-ti{font-size:14.5px;font-weight:600;letter-spacing:.01em}
-body[data-view=mate] #mateView .fold-ti::before{
-content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
-margin-right:8px;vertical-align:2px;
-background:rgba(var(--ink-rgb),.24);
-}
-body[data-view=mate] #mateView .fold-sum{font-size:11.5px;line-height:1.45;margin-top:2px}
+body[data-view=mate] #mateView .fold-hd{padding:14px 15px;min-height:60px}
+body[data-view=mate] #mateView .fold-ti{font-size:15px;font-weight:600;letter-spacing:.005em;line-height:1.35}
+body[data-view=mate] #mateView .fold-ti::before{content:none;display:none}
+body[data-view=mate] #mateView .fold-sum{font-size:12px;line-height:1.5;margin-top:3px}
 body[data-view=mate] #mateView .fold-ar{font-size:17px;color:var(--muted);opacity:.8}
-body[data-view=mate] #mateView .fold-bd{padding:0 15px 14px}
+body[data-view=mate] #mateView .fold-bd{padding:2px 15px 16px}
 body[data-view=mate] #mateView #apJump{gap:6px;padding:6px 0 4px;margin:0 0 2px;background-color:var(--page)}
 body[data-view=mate] #mateView #apJump .contact-chip{
 flex:1 1 0;min-width:0;
-height:30px;padding:0 4px;
+height:36px;padding:0 4px;
 border-radius:999px;
 background:var(--surface);
 border:1px solid var(--hair);
 color:var(--muted);
-font-size:11.5px;font-weight:500;
+font-size:12.5px;font-weight:500;
 box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
 }
 body[data-view=mate] #mateView #apJump .contact-chip[data-ap-jump="fx"]{flex-grow:2}
@@ -15144,8 +15193,8 @@ color:var(--ink);
 font-weight:600;
 box-shadow:0 1px 2px rgba(var(--shadow-rgb),.06);
 }
-body[data-view=mate] #mateView #apJump .ap-jump-sep{height:18px;margin:6px 2px}
-body[data-view=mate] #mateView #apJump .ap-jump-scope{font-size:10px;color:var(--muted)}
+body[data-view=mate] #mateView #apJump .ap-jump-sep{height:20px;margin:8px 2px}
+body[data-view=mate] #mateView #apJump .ap-jump-scope{font-size:11px;line-height:1.45;color:var(--muted)}
 body[data-view=mate] #mateView .contact-chip:not(.active){
 background:var(--surface);
 border:1px solid var(--hair);
@@ -15160,9 +15209,10 @@ font-weight:600;
 box-shadow:0 1px 2px rgba(var(--shadow-rgb),.06);
 }
 body[data-view=mate] #mateView .mate-fixed-row{margin-top:8px}
-body[data-view=mate] #mateView .mate-fixed-cap{font-size:10.5px;letter-spacing:.06em}
+body[data-view=mate] #mateView .mate-fixed-cap{font-size:12px;letter-spacing:.04em}
 @media (max-width:350px){
-body[data-view=mate] #mateTags .mate-tag{font-size:11px;height:30px}
+body[data-view=mate] #mateView{--mate-tabs-h:90px}
+body[data-view=mate] #mateTags .mate-tag{font-size:12.5px;height:34px}
 body[data-view=mate] .mate-tags{padding:6px 10px 5px;margin-left:-10px;margin-right:-10px}
 body[data-view=mate] #mateView .mate-hero-t{font-size:22px}
 }

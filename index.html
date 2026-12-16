@@ -124,8 +124,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.4.5.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.4.5.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.4.8.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.4.8.js" fetchpriority="high"></script>
 
    
   <script>
@@ -392,7 +392,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.4.5.css','dist/app.v34.4.5.js'];
+      var BOOT_FILES = ['dist/app.v34.4.8.css','dist/app.v34.4.8.js'];
 
 
 
@@ -1491,7 +1491,25 @@
       </div>
        
        
+
     </section>
+     
+    <div class="fs-sheet-mask fs-sheet-full" id="cdSetMask" hidden>
+      <div class="fs-sheet" role="dialog" aria-modal="true" aria-label="开屏连接留言">
+        <div class="fs-sheet-bar">
+          <div class="fs-sheet-t"><span class="fs-sheet-ti">开屏连接留言</span></div>
+          <button type="button" class="fs-sheet-close" id="cdSetClose" aria-label="关闭开屏连接留言">×</button>
+        </div>
+        <div class="fs-sheet-body">
+          <div class="cd-set-host" id="connectDrawCard">
+            <div class="ap-row"><span>开屏自动抽一手<small class="cd-sub">关＝开屏不抽牌、不播放抽卡动画、也不发送连接留言</small></span><input type="checkbox" id="cdOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>抽字卡<small class="cd-sub">从主字卡里抽 2~5 张</small></span><input type="checkbox" id="cdWord" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <div class="ap-row"><span>抽塔罗牌 / 雷诺曼<small class="cd-sub">按这位 TA 的牌面设置抽，与聊天里的「TA 发牌面」开关互不影响</small></span><input type="checkbox" id="cdDv" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
+            <p class="data-note">只想抽字卡、不要牌：把「抽塔罗牌 / 雷诺曼」关掉即可。两类都关或总闸关掉＝开屏不抽；聊天里已有的记录一条不动。</p>
+          </div>
+        </div>
+      </div>
+    </div>
     <section class="view" id="collectView">
       <div class="fav-page">
         <div class="fav-head-page">
@@ -3039,6 +3057,13 @@
         </div>
 
          
+        <div class="setting-card fold flat look-keep" data-tab="desk" id="moreDescCard">
+          <div class="fold-bd">
+            <div class="ap-row night-now-row"><span>更多页显示功能说明</span><input type="checkbox" id="moreDescOn" class="night-now-check" aria-label="更多页显示功能说明"><p class="night-now-sub">功能与设置行下面补一行小字说明；关掉后只留名字，列表更紧凑</p></div>
+          </div>
+        </div>
+
+         
         <div class="setting-card fold flat" data-tab="desk" id="vibeCard">
           <div class="fold-hd"><span class="fold-ti">光影与主色</span><span class="fold-sum">让页面不再一片灰</span></div>
           <div class="fold-bd">
@@ -3150,17 +3175,6 @@
         <div class="set-sec" data-tab="func"><span>TA 的世界</span><small>世界感知怎么掷、哪些读给你看</small></div>
         <div class="setting-card set-entry" data-tab="func">
           <button type="button" class="set-entry-row" id="cjSetEntry"><span class="set-entry-tx"><strong>世界感知设置</strong><small>TA 那边的时间 · 状态暂隐 · 感知卡 · 开口换状态 · 概率手感</small><small>按这一位 TA 各记各的；读数与卡片本身仍在世界感知页，这里只调「怎么来、露不露」。</small></span></button>
-        </div>
-
-         
-        <div class="set-sec" data-tab="func"><span>开屏连接留言</span><small>打开网站时抽不抽、抽字卡还是抽牌</small></div>
-        <div class="setting-card fold flat" data-tab="func" id="connectDrawCard">
-          <div class="fold-bd">
-            <div class="ap-row"><span>开屏自动抽一手<small class="cd-sub">关＝开屏不抽牌、不播放抽卡动画、也不发送连接留言</small></span><input type="checkbox" id="cdOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="ap-row"><span>抽字卡<small class="cd-sub">从主字卡里抽 2~5 张</small></span><input type="checkbox" id="cdWord" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <div class="ap-row"><span>抽塔罗牌 / 雷诺曼<small class="cd-sub">按这位 TA 的牌面设置抽，与聊天里的「TA 发牌面」开关互不影响</small></span><input type="checkbox" id="cdDv" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
-            <p class="data-note">只想抽字卡、不要牌：把「抽塔罗牌 / 雷诺曼」关掉即可。两类都关或总闸关掉＝开屏不抽；聊天里已有的记录一条不动。</p>
-          </div>
         </div>
 
       </div>

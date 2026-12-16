@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.4.5.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.4.5.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.4.5.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.4.5.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.4.5.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.4.5.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.4.5.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.4.5.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.4.5.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.4.5.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.4.5.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.4.5.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.4.5.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.4.5.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.4.5.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.4.5.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.4.5.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.4.5.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.4.5.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.4.5.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe"], "url": "dist/lazy.v34.4.5.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.4.5.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.4.5.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.4.5.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.4.5.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.4.8.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.4.8.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.4.8.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.4.8.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.4.8.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.4.8.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.4.8.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.4.8.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.4.8.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.4.8.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.4.8.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.4.8.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.4.8.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.4.8.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.4.8.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.4.8.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.4.8.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.4.8.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.4.8.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.4.8.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe"], "url": "dist/lazy.v34.4.8.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.4.8.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.4.8.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.4.8.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.4.8.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -785,7 +785,7 @@ const AP_GLOB_KEYS = [
 'deskTabVeil', 'deskUiFace', 'deskUiBlur', 'deskBgPages', 'deskBgRest',
 'tabbarSkin', 'tabbarLine',
 'topbarSkin', 'topbarVeil', 'topbarRadius', 'topbarLine', 'tabbarVeil', 'tabbarRadius',
-'skin', 'cardface', 'dark',
+'skin', 'cardface', 'dark', 'moreDesc',
 'accent', 'shadowDir', 'shadowK', 'canvas', 'lightTemp', 'cardTint', 'lineK', 'bubbleLink', 'accentK',
 'asBadgePool', 'asBadgeRand'
 ];
@@ -1900,6 +1900,7 @@ corner: 'medium',
 skin: '',
 cardface: '',
 dark: false,
+moreDesc: true,
 bubbleShape: 'round', density: 'cozy', showTime: true, sendBtn: true,
 fontFamily: 'system', glass: true, glassLite: false,
 sendRing: true,
@@ -9130,6 +9131,7 @@ if (!(typeof a.accentK === 'number' && isFinite(a.accentK))) a.accentK = da.acce
 a.accentK = Math.min(100, Math.max(0, Math.round(a.accentK)));
 if (!['', 'inkbar', 'paper', 'tape', 'polaroid', 'plain'].includes(a.cardface)) a.cardface = da.cardface;
 if (typeof a.dark !== 'boolean') a.dark = da.dark;
+if (typeof a.moreDesc !== 'boolean') a.moreDesc = da.moreDesc;
 delete a.tone; delete a.toneFollow;
 if (a.fontFamily !== 'system') a.fontFamily = da.fontFamily;
 if (typeof a.customFontName !== 'string') a.customFontName = da.customFontName;
@@ -16399,7 +16401,7 @@ const local = i - u.start, facN = r.to - r.from;
 let pre = '';
 if (heads && r.gi !== lastGi) { lastGi = r.gi; pre = heads[r.gi] || ''; }
 if (local < facN) {
-const ci = r.from + local;
+const ci = local;
 return pre + _cardItemHTML(r.gi, ci, g.cards[ci], r.gi + ':' + ci, batch,
 '', heads ? '' : g.name, heads ? null : _cardsBindOf(g, presetOnly), presetOnly);
 }
@@ -18500,22 +18502,22 @@ subEl.textContent = look.bg ? '屋里已经铺了壁纸' : '推门进去看看 T
 subEl.classList.add('is-empty');
 }
 const photos = _chomePhotosOf(cid, o);
+const pf = (look.photoFrame === 'wood' || look.photoFrame === 'polaroid') ? look.photoFrame : '';
+const photoNote = (typeof look.photoNote === 'string') ? look.photoNote : '';
 if (phEl) {
+phEl.setAttribute('data-pframe', pf);
 phEl.innerHTML = photos.length
-? photos.map(src => `<span class="chome-photo"><img src="${escapeHTML(src)}" alt="" decoding="async"></span>`).join('')
+? photos.map((src, i) => `<span class="chome-photo chome-photo-${i}"><img src="${escapeHTML(src)}" alt="" decoding="async"></span>`).join('')
++ ((pf === 'polaroid' && photoNote) ? `<span class="chome-photo-note">${escapeHTML(photoNote)}</span>` : '')
 : `<span class="chome-house">${CHOME_HOUSE_SVG}</span>`;
 }
 const plant = look.plant || {};
-let allPhotos = 0;
-if (look.photosBy && typeof look.photosBy === 'object') {
-Object.keys(look.photosBy).forEach(k => { if (Array.isArray(look.photosBy[k])) allPhotos += look.photosBy[k].filter(Boolean).length; });
-}
-if (!allPhotos && Array.isArray(look.photos)) allPhotos = look.photos.filter(Boolean).length;
+const photoN = photos.length;
 const notes = Array.isArray(o.notes) ? o.notes.length : 0;
 if (metaEl) {
 metaEl.textContent = [
 plant && plant.n ? '花浇过 ' + plant.n + ' 次' : '',
-allPhotos ? '照片 ' + allPhotos + ' 张' : '',
+photoN ? '照片 ' + photoN + ' 张' : '',
 notes ? '门口纸条 ' + notes + ' 张' : ''
 ].filter(Boolean).join(' · ') || '还没布置，进去添点东西';
 }
@@ -29565,6 +29567,7 @@ name: '陪伴', sub: 'TA 会主动的', rows: [
 { where: '世界感知 → 此刻卡 · 多远', ico: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2" opacity=".55"/>', name: '距离感知', desc: '此刻卡里「你离 TA 多远」：出近/中/远几档，读的是模糊感觉不是定位；距离决定方位可判性（越远越常读不到），方位不反推距离。状态暂隐时不显示', nav: 'cjian' },
 { where: '世界感知 → 靠近那一刻', ico: '<path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/><path d="M8.5 11.5h2l1-1.5 1.5 3 1-1.5h2" opacity=".75"/>', name: '体感与触碰', desc: '他停了很久后靠近你那一刻：40% 读一次体感（身体那几档，词在【TA心里话·体感的话】）；感知命中时约 4% 触发一次触碰，动作词住在【TA心里话·触感】。随「靠近感知」总闸，不另设开关', nav: 'cjian' },
 { where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>', name: '世界感知设置', desc: '「更多 → 设置与 AI → 世界感知设置」那一页：TA 那边的时间（按联系人各记）∶ 感知卡四档（关/少/适中/勤）＋「现在发一张」∶ 状态暂隐 ∶ TA 开口时状态可能变 ∶ 自设池入口。这一页只调读数与开口，不替 TA 编内容', nav: '#cjset', more: { o: 39, tool: true, d: '时间 · 状态暂隐 · 感知卡' } },
+{ where: '更多 → 设置与 AI', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9.5h7M7 13h4"/><path d="M16.5 12.5l2.5 2.5-2.5 2.5" opacity=".55"/>', name: '开屏连接留言', desc: '打开网站停在开屏公告时抽不抽：总闸关＝不抽牌、不播放抽卡动画、也不发送连接留言；「抽字卡」与「抽塔罗牌 / 雷诺曼」可单独关，只剩一类。这一页只调开关，聊天里已有的记录一条不动', nav: '#connectdraw', more: { o: 40, tool: true, d: '开屏抽不抽 · 字卡 / 塔罗·雷诺曼' } },
 { where: '世界感知 → 方位卡', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l1.8 5.2 5.2 1.8-5.2 1.8L12 19.5l-1.8-5.2L5 12.5l5.2-1.8z"/><path d="M12 9.5v5M9.5 12h5"/>', name: '方位感知', desc: '世界感知页的罗盘卡：八方向＋身边＋读不到，读的是「模糊感觉」不是定位；距离越远越常读不到。与距离档只单向联动（距离决定方位可判性，方位不反推距离）；按「感知方位」当场重掷一次，平时走 15 分钟线', nav: 'cjian' },
 { where: '头像昵称 → 印象簿', ico: '<path d="M4 5h16v11H9l-5 4z"/><circle cx="12" cy="10" r="2.2"/><path d="M12 12.2v1.6"/>', name: 'TA 的印象', desc: '头像昵称页里 TA 的那本印象簿：你换一次头像或昵称，TA 会攒一句自己的看法；攒够后按概率在聊天里说出口，那句带「印象」小签。每人一本、按头像内容与昵称分开记，群聊不记；池子在【TA心里话 · 印象】。换一次到底留不留下这条印象＝TA 的设置 → 形象 →「TA 的印象」那格概率（按人一份，出厂 50%，填 0 ＝从不记也从不提）', nav: 'avatarlib' },
 { where: '世界感知 → 右上设置', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><path d="M12 3v1M21 12h-1M12 21v-1M3 12h1" opacity=".55"/>', name: '时间感知', desc: 'TA 那边的时间：此刻几点、哪一段天、日期星期，以及按时辰说出口的那句「时辰的话」。关掉＝这一位的世界感知时间卡只留一张「已关闭」说明、顶栏那枚「TA那边 HH:MM」、速览小框那行的时间与时段、TA 按时辰开口的那条线一并停；天气与其余读数不受影响（重开即原样回来）。按联系人各记各的：这一行改的是当前聊天这一位，开关本体在「更多 → 更多 → 设置与 AI → 世界感知设置」→「TA 那边的时间」（那里点开就是页面里选中的那一位）', sw: () => (typeof cjTimeOnOf === 'function' ? cjTimeOnOf(data.activeChat) : (data.cjian || {}).timeOn !== false), set: v => (typeof cjSetTimeOn === 'function' ? cjSetTimeOn(v, data.activeChat) : (data.cjian.timeOn = v)) },
@@ -30116,6 +30119,10 @@ if (typeof _cjOpenSet === 'function') { setTimeout(open, 80); return; }
 if (typeof ensureChunk === 'function') ensureChunk('cjian').then(ok => { if (ok) setTimeout(open, 80); });
 return;
 }
+if (nav === '#connectdraw') {
+if (typeof openConnectDrawSet === 'function') openConnectDrawSet();
+return;
+}
 if (nav === '#usage') { showView('bxusage'); return; }
 if (nav === '#about') { _hubGoDataFold('about'); return; }
 if (nav === '#plan') {
@@ -30156,7 +30163,7 @@ HUB_GROUPS.forEach(g => g.rows.forEach(r => { if (r.more && r.nav && !r.moreHide
 if (!rows.some(r => r.nav === 'cards')) {
 var _cardsRow = null;
 HUB_GROUPS.forEach(g => g.rows.forEach(r => { if (!_cardsRow && r.nav === 'cards' && r.name === '字卡库') _cardsRow = r; }));
-if (_cardsRow) rows.push({ nav: 'cards', name: _cardsRow.name, ico: _cardsRow.ico, more: { o: 1 } });
+if (_cardsRow) rows.push({ nav: 'cards', name: _cardsRow.name, ico: _cardsRow.ico, more: { o: 1, d: '我的分组与字卡 · 批量管理' } });
 }
 var byNav = {};
 rows.forEach(r => { if (!byNav[r.nav]) byNav[r.nav] = r; });
@@ -30181,12 +30188,12 @@ const mg = _moreManageOn();
 const regged = mg && (typeof featRegOf === 'function') && !!featRegOf(r.nav);
 const own = (typeof iconOwnGet === 'function') ? !!iconOwnGet(r.nav) : false;
 const _body = desc
-? `<span class="more-tx2"><b>${r.name}</b><small>${m.d || ''}</small></span>`
+? `<span class="more-tx2"><b>${r.name}</b>${m.d ? `<small>${m.d}</small>` : ''}</span>`
 : `<b>${r.name}</b>`;
 return `<button type="button" class="more-line${sm ? ' more-line-sm' : ''}${mg ? ' more-line-mg' : ''}${mg && !regged ? ' more-line-core' : ''}" data-view="${r.nav}"><span class="more-ico${own ? ' own' : ''}">${_hubIcoOwn(r.nav, _hubIco(m.i || r.ico))}</span>${_body}${m.b ? `<span class="unread-badge" id="${m.b}" hidden></span>` : ''}${regged ? '<span class="more-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>' : ''}</button>`;
 }
 function _moreExtraTilesHTML(extra) {
-return extra.map(r => _moreLineHTML(r, true)).join('');
+return extra.map(r => _moreLineHTML(r, true, true)).join('');
 }
 var _MORE_ICO_FB = {
 data: { name: '数据', sel: '#moreDataEntry .more-duo-ico', svg: '' },
@@ -30296,11 +30303,11 @@ const toolsGrp = $('#moreToolsTiles'), toolsWrap = $('#moreToolsWrap');
 if (toolsGrp) toolsGrp.innerHTML = sp.tools.map(r => _moreLineHTML(r, false, true)).join('');
 if (toolsWrap) toolsWrap.hidden = !sp.tools.length;
 const restTiles = $('#moreRestTiles');
-if (restTiles) restTiles.innerHTML = sp.main.map(r => _moreLineHTML(r)).join('');
+if (restTiles) restTiles.innerHTML = sp.main.map(r => _moreLineHTML(r, false, true)).join('');
 else {
 const mainHost = $('#moreMainTiles');
 const mainHtml = sp.main.length
-? `<div class="more-grp" data-more-grp="全部">${sp.main.map(r => _moreLineHTML(r)).join('')}</div>`
+? `<div class="more-grp" data-more-grp="全部">${sp.main.map(r => _moreLineHTML(r, false, true)).join('')}</div>`
 : `<div class="more-empty">${mg ? '能收的都收起来了——进「功能管理」能放回。' : '这一页暂时没有可列的功能。'}</div>`;
 if (mainHost) mainHost.innerHTML = mainHtml;
 else list.innerHTML = mainHtml;
@@ -37146,6 +37153,9 @@ delete b.dataset.apShadow;
 .forEach(function (k) { b.style.removeProperty(k); });
 }
 _apDarkApply();
+b.dataset.apMoredesc = (a.moreDesc === false) ? 'off' : 'on';
+const _moreDescEcho = document.getElementById('moreDescOn');
+if (_moreDescEcho) _moreDescEcho.checked = a.moreDesc !== false;
 const _cv = (_apDark() ? '' : _apCanvas());
 if (_cv) {
 const d = _canvasDerive(_cv);
@@ -38282,6 +38292,20 @@ applyAppearance();
 if (typeof showToast === 'function') showToast(_darkTgl.checked ? '深色模式已开启' : '已回到浅色');
 setTimeout(function () { flushSave(); }, 0);
 });
+const _moreDescTgl = $('#moreDescOn');
+if (_moreDescTgl) {
+_moreDescTgl.checked = !(data && data.appearance && data.appearance.moreDesc === false);
+if (_moreDescTgl.dataset.bound !== '1') {
+_moreDescTgl.dataset.bound = '1';
+_moreDescTgl.addEventListener('change', function () {
+data.appearance = data.appearance || {};
+data.appearance.moreDesc = !!_moreDescTgl.checked;
+applyAppearance();
+if (typeof showToast === 'function') showToast(_moreDescTgl.checked ? '更多页已显示功能说明' : '更多页说明已关闭，只显示名字');
+setTimeout(function () { flushSave(); }, 0);
+});
+}
+}
 const _gsOn = $('#gameSfxOn');
 if (_gsOn) _gsOn.addEventListener('change', e => { setGameSfx({ on: e.target.checked }); renderGameSfx(); });
 const _gsVol = $('#gameSfxVol');
@@ -38402,6 +38426,26 @@ const on = $('#cdOn'); if (on) on.checked = c.on !== false;
 const w = $('#cdWord'); if (w) w.checked = c.word !== false;
 const d = $('#cdDv'); if (d) d.checked = c.dv !== false;
 }
+function openConnectDrawSet() {
+renderConnectDrawSet();
+const m = $('#cdSetMask');
+if (m) m.hidden = false;
+}
+function closeConnectDrawSet() {
+const m = $('#cdSetMask');
+if (m) m.hidden = true;
+}
+(function () {
+if (window.__cdSetBound === '1') return;
+window.__cdSetBound = '1';
+document.addEventListener('click', e => {
+const t = e.target;
+if (!t || !t.closest) return;
+if (t.closest('#cdSetClose')) { closeConnectDrawSet(); return; }
+const m = $('#cdSetMask');
+if (m && e.target === m) closeConnectDrawSet();
+});
+})();
 document.addEventListener('change', e => {
 const t = e.target;
 if (!t || !t.id) return;
@@ -42290,20 +42334,29 @@ _bxUsagePageBind();
 function _lookSlimApply() {
 if (document.body.dataset.settingsSolo !== '1') return;
 const list = document.getElementById('settingsList');
-if (!list || list.dataset.lookSlim === '1') return;
+if (!list) return;
+if (list.dataset.lookSlim === '1') {
+const d0 = list.querySelector('.setting-card[data-fold="deskbg"]');
+if (d0) d0.classList.add('open');
+const f0 = list.querySelector('.setting-card[data-fold="light"]');
+if (f0) f0.classList.add('open');
+return;
+}
 list.dataset.lookSlim = '1';
 const sub = list.querySelector('.look-solo-head .g-sub') || document.querySelector('.look-solo-head .g-sub');
-if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃';
+if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃 · 更多页';
 const vibe = document.getElementById('vibeCard');
 const desk = list.querySelector('.setting-card[data-fold="deskbg"]');
 const frost = list.querySelector('.setting-card[data-fold="light"]');
 const darkCard = document.getElementById('darkModeOn') ? document.getElementById('darkModeOn').closest('.setting-card') : null;
+const moreDescCard = document.getElementById('moreDescCard');
 const resetCard = list.querySelector('.setting-card.ap-resetline');
 if (!vibe || !desk) return;
 vibe.classList.add('look-keep');
 desk.classList.add('look-keep');
 if (darkCard) darkCard.classList.add('look-keep');
 if (frost) frost.classList.add('look-keep');
+if (moreDescCard) moreDescCard.classList.add('look-keep');
 if (resetCard) resetCard.classList.add('look-keep');
 const vti = vibe.querySelector('.fold-ti'); if (vti) vti.textContent = '主题颜色';
 const vsum = vibe.querySelector('.fold-sum'); if (vsum) vsum.textContent = '选中、日期、链接';
@@ -42396,6 +42449,10 @@ place(desk);
 if (frost) {
 place(sec('卡片玻璃', '透多少 · 糊多强'));
 place(frost);
+}
+if (moreDescCard) {
+place(sec('更多页', '功能与设置行下面那行说明'));
+place(moreDescCard);
 }
 if (resetCard) place(resetCard);
 }
@@ -50842,8 +50899,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.4.5';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.4.5' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.4.8';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.4.8' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
