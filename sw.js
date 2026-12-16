@@ -473,74 +473,67 @@ async function codeMetaPut(key) {
 async function codeMetaDel(key) {
   try { const m = await caches.open(CODE_META); await m.delete(key); } catch (e) {}
 }
-// 流式校验＋落盘（2026-12-15）：一边把响应流交给 Cache API 写盘，一边只记总字节数与尾部 1KB；
-// 不在 JS 堆里囤全文、不 clone 成字符串——iOS 主屏幕 PWA 的 SW 堆很小，旧写法那份 2.5MB 文本＋克隆
-// 会把 SW 撑死（SW 一等死，页面那发 <script> 永远 pending＝「卡在开屏 74%，划不动」）。
-// 读完才判：长度 ≥ minLen 且核心件尾部带 __BOOT_OK__；不完整把刚写的缓存格删掉并回 false，完整写 meta 标记。
+// 2026-12-16：改成「整份读进 ArrayBuffer → 验 → 另建干净响应」，不再用自建 ReadableStream 透传／clone tee／
+// 原样回响应头。病根（iPhone 15 · iOS 27.2.1，Safari/Chrome/Edge/夸克四个浏览器同报）：页面那一发拿到的是
+// `new Response(stream,{headers:res.headers})`——原头里的 Content-Encoding:gzip / Content-Length(压缩后字节数)
+// 与已解码的流对不上，旧 WebKit 宽容吞下、iOS 27.2.1 的 WebKit 把它当截断件甚至让 <script> 永远 pending；
+// 缓存里躺的也是同一枚假头响应，于是每次重开都卡在开屏/白屏（换网无用）。校验不过＝不落盘、直接回 503，
+// 让 head.html 的 _bfFail 把「载入没完成」说清楚（与 #4806 同一把尺）。
+function _cleanCodeHeaders(res) {
+  var h = new Headers();
+  try { if (res && res.headers) res.headers.forEach(function (v, k) { h.set(k, v); }); } catch (e) {}
+  ['content-encoding', 'content-length', 'transfer-encoding'].forEach(function (k) { try { h.delete(k); } catch (e) {} });
+  return h;
+}
+function _bufHasBootMark(buf) {
+  if (!buf || typeof buf.byteLength !== 'number') return false;
+  var u8 = (buf instanceof Uint8Array) ? buf : new Uint8Array(buf);
+  var mark = '__BOOT_OK__';
+  var from = Math.max(0, u8.length - 1024);
+  outer:
+  for (var i = from; i <= u8.length - mark.length; i++) {
+    for (var j = 0; j < mark.length; j++) { if (u8[i + j] !== mark.charCodeAt(j)) continue outer; }
+    return true;
+  }
+  return false;
+}
+function _completeCodeBuf(key, buf, minLen) {
+  if (!buf || buf.byteLength < minLen) return false;
+  return !needsBootMark(key) || _bufHasBootMark(buf);
+}
+function _codeResponseFromBuf(buf, res) {
+  return new Response(buf, {
+    status: (res && res.status) || 200,
+    statusText: (res && res.statusText) || '',
+    headers: _cleanCodeHeaders(res)
+  });
+}
+// 落盘前校验（第 1 处：codeCacheFirst 预读后调这里；另两处＝syncNew／UPD_PREFETCH）：
+// 只读这一件的字节，长度 ≥ minLen 且核心件尾部带 __BOOT_OK__ 才写缓存＋meta；不完整删格并回 false。
 function streamValidatePut(code, key, res, minLen) {
-  return new Promise((resolve) => {
-    let done = false;
-    const fin = (v) => { if (!done) { done = true; resolve(v); } };
-    try {
-      if (!res || !res.ok || !res.body) { fin(false); return; }
-      const reader = res.body.getReader();
-      let total = 0, tail = new Uint8Array(0), guard = 0;
-      const stream = new ReadableStream({
-        pull(ctrl) {
-          return reader.read().then((r) => {
-            if (r.done) {
-              const tailTxt = new TextDecoder('utf-8').decode(tail);
-              guard = (total >= minLen && coreJsComplete(key, tailTxt)) ? 1 : 0;
-              ctrl.close();
-              return;
-            }
-            const u8 = (r.value instanceof Uint8Array) ? r.value : new Uint8Array(r.value);
-            total += u8.byteLength;
-            tail = _tailKeep(tail, u8, 1024);
-            ctrl.enqueue(u8);
-          }, (err) => { guard = 0; try { ctrl.error(err); } catch (e) {} });
-        },
-        cancel(reason) { guard = 0; try { reader.cancel(reason); } catch (e) {} }
+  return Promise.resolve().then(function () {
+    if (!res || !res.ok || typeof res.arrayBuffer !== 'function') return false;
+    return res.arrayBuffer().then(function (buf) {
+      if (!_completeCodeBuf(key, buf, minLen)) {
+        return Promise.resolve(code.delete(key)).catch(function () {}).then(function () {
+          return Promise.resolve(codeMetaDel(key)).catch(function () {}).then(function () { return false; });
+        });
+      }
+      return code.put(key, _codeResponseFromBuf(buf, res)).then(function () {
+        return codeMetaPut(key).then(function () { return true; });
       });
-      code.put(key, new Response(stream, { status: res.status, statusText: res.statusText, headers: res.headers }))
-        .then(() => {
-          if (guard === 1) return codeMetaPut(key).then(() => true);
-          return code.delete(key).catch(() => {}).then(() => false);
-        }, () => code.delete(key).catch(() => {}).then(() => false))
-        .then((v) => fin(v === true), () => fin(false));
-    } catch (e) { fin(false); }
+    });
+  }).catch(function () {
+    return Promise.resolve(code.delete(key)).catch(function () {}).then(function () {
+      return Promise.resolve(codeMetaDel(key)).catch(function () {}).then(function () { return false; });
+    });
   });
 }
 
-// 页面那一侧也要守住 #4806：流式转发的同时同样只留尾部 1KB；读完发现不是完整件＝把流 error 掉
-// （浏览器把这一发资源当失败，head.html 那条 _bfFail 才会说话），不把半截主件喂给脚本解析。
-// 只对「带收尾标记那一族」严格（needsBootMark）：小 css/开发逐件 js 不拿 50KB 下限去拦。
+// 页面那一侧：codeCacheFirst 已经把整份读完并验过（_completeCodeBuf），这里只把那份干净的缓冲响应交出去
+// ——不再包一层可读流。保留函数名与调用行（FIX-REGRESSION #4806/#4884 的锚点）。
 function pageGuardResponse(res, key, minLen) {
-  try {
-    if (!res || !res.body) return res;
-    const strict = needsBootMark(key);
-    const reader = res.body.getReader();
-    let total = 0, tail = new Uint8Array(0);
-    const stream = new ReadableStream({
-      pull(ctrl) {
-        return reader.read().then((r) => {
-          if (r.done) {
-            if (!strict) { ctrl.close(); return; }
-            const tailTxt = new TextDecoder('utf-8').decode(tail);
-            if (total >= minLen && coreJsComplete(key, tailTxt)) ctrl.close();
-            else { try { ctrl.error(new Error('Incomplete')); } catch (e) {} }
-            return;
-          }
-          const u8 = (r.value instanceof Uint8Array) ? r.value : new Uint8Array(r.value);
-          total += u8.byteLength;
-          tail = _tailKeep(tail, u8, 1024);
-          ctrl.enqueue(u8);
-        }, (err) => { try { ctrl.error(err); } catch (e) {} });
-      },
-      cancel(reason) { try { reader.cancel(reason); } catch (e) {} }
-    });
-    return new Response(stream, { status: res.status, statusText: res.statusText, headers: res.headers });
-  } catch (e) { return res; }
+  return res;
 }
 
 async function codeCacheFirst(request, event) {
@@ -557,14 +550,24 @@ async function codeCacheFirst(request, event) {
     }
   } catch (e) {}
   try {
-    const res = await fetch(request);
-    if (res && res.ok) {
+    const res0 = await fetch(request);
+    if (res0 && res0.ok) {
       const minLen = /\/lazy\.v[^/]+\./.test(key) ? 8000 : SYNC_MIN;   // 分片本来就小：50KB 那条下限会把它们全判成截断
-      // 流式透传（不 clone 成字符串、不等全文）：页面那发立刻能收字节；校验/写盘在背后跑
-      const copy = res.clone();
-      const job = streamValidatePut(code, key, copy, minLen);
-      if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(job); } catch (e) {} }
-      return pageGuardResponse(res, key, minLen);
+      let buf = null;
+      try { buf = await res0.arrayBuffer(); } catch (e) { buf = null; }
+      if (buf && _completeCodeBuf(key, buf, minLen)) {
+        // 缓存那一发用「已经读好的 buf」当载体（不再二次读网络）；页面那一发拿另一份新 Response。
+        // 两份响应头都去掉 Content-Encoding/Content-Length：body 已是解码后的原文，留着原头＝假话。
+        const carrier = { ok: true, status: res0.status, statusText: res0.statusText, headers: res0.headers,
+          arrayBuffer: function () { return Promise.resolve(buf); } };
+        const job = streamValidatePut(code, key, carrier, minLen);
+        if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(job); } catch (e) {} }
+        const res = _codeResponseFromBuf(buf, res0);
+        return pageGuardResponse(res, key, minLen);
+      }
+      try { await code.delete(key); } catch (e) {}
+      await codeMetaDel(key);
+      return new Response('Offline', { status: 503 });
     }
   } catch (e) {}
   return new Response('Offline', { status: 503 });

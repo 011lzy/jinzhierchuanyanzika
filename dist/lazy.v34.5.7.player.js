@@ -560,7 +560,7 @@ const t = plCur();
 const ls = (typeof plListenStat === 'function') ? plListenStat() : { totalAll: 0, totalCo: 0 };
 const lists = Array.isArray(p.playlists) ? p.playlists : [];
 const favs = (Array.isArray(p.favs) ? p.favs : []).map(plById).filter(Boolean);
-const meCid = data.activeChat || cid || '';
+const meCid = cid || data.activeChat || '';
 const names = c ? (_plName(cid) + ' & 我') : '一个人听';
 let tag = '';
 try { tag = (typeof _plFloatLrcLineNow === 'function') ? _plFloatLrcLineNow() : ''; } catch (e) {}
@@ -2684,16 +2684,18 @@ return null;
 }
 const list = plTracks().filter(plPlayable);
 if (!list.length) return null;
-if (p.mode === 'loopOne' && !byTa && plCur()) return null;
+const curPending = plCur() || plCur_;
+if (p.mode === 'loopOne' && !byTa && curPending) return null;
 if (p.mode === 'shuffle') {
-const c = plCur();
+const c = curPending;
 if (c && list.length > 1) {
 const rest = list.filter(t => t.id !== c.id);
 return rest[Math.floor(Math.random() * rest.length)];
 }
 return list[Math.floor(Math.random() * list.length)];
 }
-const i = list.findIndex(t => t.id === p.current);
+const curId = curPending ? curPending.id : p.current;
+const i = list.findIndex(t => t.id === curId);
 return list[(i + 1) % list.length];
 }
 function plNext(byTa, skipAuto) {
@@ -2748,7 +2750,7 @@ _preDone();
 var plWarm = null;
 function _plWarmDrop() { if (plWarm) { try { plWarm.src = ''; } catch (e) {} try { plWarm.load(); } catch (e2) {} plWarm = null; } }
 function _plPrevOf() {
-const p = _plRoot(), cur = plCur();
+const p = _plRoot(), cur = plCur() || plCur_;
 const rec = Array.isArray(p.recent) ? p.recent : [];
 for (let i = 0; i < rec.length; i++) {
 const x = rec[i];
@@ -3401,10 +3403,16 @@ function plmIsOpen() {
 const page = document.getElementById('plmPage');
 return !!(page && !page.hidden);
 }
+function _plmUnscroll() {
+const page = document.getElementById('plmPage');
+if (!page) return;
+if (page.scrollTop || page.scrollLeft) { page.scrollTop = 0; page.scrollLeft = 0; }
+}
 function plmOpen() {
 const page = document.getElementById('plmPage');
 if (!page) return;
 page.hidden = false;
+_plmUnscroll();
 page.dataset.sheet = '';
 plState.words = false; page.dataset.words = '';
 { const w = document.getElementById('plmWords'); if (w) w.hidden = true; }
@@ -3422,6 +3430,7 @@ const page = document.getElementById('plmPage');
 if (!page) return;
 const full = page.dataset.sheet === 'full';
 page.dataset.sheet = full ? '' : 'full';
+_plmUnscroll();
 const list = document.getElementById('plmChatList');
 if (list) list.scrollTop = list.scrollHeight;
 const fold = document.getElementById('plmFold');
@@ -3433,12 +3442,14 @@ renderPlmPage();
 }
 function _plmFaceHTML(c) {
 const av = c ? ((typeof chatAvatarOf === 'function') ? chatAvatarOf(c) : (c.avatar || '')) : '';
-if (av) return '<img src="' + escapeHTML(av) + '" alt="" decoding="async" onerror="this.remove()">';
+if (typeof avatarHTML === 'function') return avatarHTML(av);
+if (av) return '<img src="' + escapeHTML(av) + '" alt="头像" decoding="async" onerror="this.remove()">';
 return '<span class="plm-initial">' + escapeHTML(String((c && _plName(c.id)) || 'TA').trim().slice(0, 1) || 'T') + '</span>';
 }
 function _plmMyFaceHTML(cid) {
 const av = (typeof chatMyAvatar === 'function') ? chatMyAvatar(cid) : '';
-if (av) return '<img src="' + escapeHTML(av) + '" alt="" decoding="async" onerror="this.remove()">';
+if (typeof avatarHTML === 'function') return avatarHTML(av);
+if (av) return '<img src="' + escapeHTML(av) + '" alt="头像" decoding="async" onerror="this.remove()">';
 const nm = (typeof chatMyName === 'function') ? chatMyName(cid) : '';
 return '<span class="plm-initial">' + escapeHTML(String(nm || '我').trim().slice(0, 1) || '我') + '</span>';
 }
@@ -3481,7 +3492,7 @@ bg.innerHTML = pic ? '<img src="' + escapeHTML(pic) + '" alt="" decoding="async"
 function renderPlmPage() {
 const page = document.getElementById('plmPage');
 if (!page || page.hidden) return;
-const t = (typeof plCur === 'function') ? plCur() : null;
+const t = (typeof plCur === 'function') ? (plCur() || plCur_) : null;
 const cid = _plMChatCid();
 const c = cid ? ((data.contacts || []).find(x => x && x.id === cid) || null) : null;
 const cov = document.getElementById('plmCover');
@@ -3556,6 +3567,7 @@ const ti = document.querySelector('#plmPage .plmp-ti');
 if (ti) ti.textContent = plState.words ? '歌词' : '正在播放';
 const box = document.getElementById('plmWords');
 if (box) box.hidden = !plState.words;
+_plmUnscroll();
 if (!plState.words) return;
 const t = (typeof plCur === 'function') ? plCur() : null;
 if (!(plLrcLines && plLrcLines.length) && t) { try { plLrcEnsure(true); } catch (e) {} }
@@ -7132,6 +7144,12 @@ if (e.key !== 'Enter') return;
 e.preventDefault();
 Promise.resolve(plNcmSearch(e.target.value)).catch(() => {});
 });
+{ const pg = document.getElementById('plmPage');
+if (pg) {
+pg.addEventListener('scroll', _plmUnscroll, { passive: true });
+const pin = document.getElementById('plmInput');
+if (pin) pin.addEventListener('focusout', () => { _plmUnscroll(); setTimeout(_plmUnscroll, 60); setTimeout(_plmUnscroll, 280); }, { passive: true });
+} }
 }
 function _plAct(kind, el) {
 const p = _plRoot();

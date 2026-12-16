@@ -121,11 +121,13 @@
   
 
   html[data-dark=on],html[data-dark=on] body{background:#101114;color:#E9EAEF}
+   
+  html[data-dark=on] #ageGate{background:#101114;color:#E9EAEF}
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.4.8.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.4.8.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.5.7.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.5.7.js" fetchpriority="high"></script>
 
    
   <script>
@@ -392,7 +394,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.4.8.css','dist/app.v34.4.8.js'];
+      var BOOT_FILES = ['dist/app.v34.5.7.css','dist/app.v34.5.7.js'];
 
 
 
@@ -2925,7 +2927,7 @@
          
         <div class="look-solo-head">
           <div class="g-hi">外观</div>
-          <div class="g-sub">壁纸 · 卡片 · 颜色 · 图标与布局</div>
+          <div class="g-sub">壁纸 · 卡片 · 颜色 · 界面布局 · 图标</div>
         </div>
          
         <p class="set-scope">下面这些是<b>全站一份</b>、所有 TA 共用。只想改某一位——聊天页右上角 ⋮ →「TA 的设置」。</p>
@@ -3148,12 +3150,11 @@
         </div>
 
          
-        <div class="set-sec" data-tab="desk"><span>界面与图标</span><small>底栏怎么排 · 图标换成自己的图</small></div>
-        <div class="setting-card set-entry" data-tab="desk">
-          <button type="button" class="set-entry-row" id="layoutEntry" data-view="#layout"><span class="set-entry-tx"><strong>界面布局</strong><small>底部导航与聊天页顶栏怎么排</small></span></button>
+        <div class="setting-card set-entry" data-tab="desk" id="layoutEntryCard">
+          <button type="button" class="set-entry-row" id="layoutEntry" data-view="#layout"><span class="set-entry-tx"><strong>自定义底部导航与聊天页顶栏</strong><small>底栏最多 8 枚 · 顶栏最多 10 枚快捷位，名字两侧随意放</small></span></button>
         </div>
-        <div class="setting-card set-entry" data-tab="desk">
-          <button type="button" class="set-entry-row" id="iconEntry" data-view="#icons"><span class="set-entry-tx"><strong>图标</strong><small>底栏与更多页可以换成自己的图</small></span></button>
+        <div class="setting-card set-entry" data-tab="desk" id="iconEntryCard">
+          <button type="button" class="set-entry-row" id="iconEntry" data-view="#icons"><span class="set-entry-tx"><strong>换成自己的图标</strong><small>底栏、更多页与聊天页顶栏都可以换图，长按一格也能换</small></span></button>
         </div>
 
          
